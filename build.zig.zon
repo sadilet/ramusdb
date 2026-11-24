@@ -1,0 +1,13 @@
+.{
+    .name = .ramusdb,
+    .version = "0.0.0",
+    .fingerprint = 0xecea590f6873fdd0,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "vendor",
+    },
+}
