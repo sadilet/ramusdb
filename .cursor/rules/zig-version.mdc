@@ -1,3 +1,12 @@
 ---
+description: Use version-matched Zig documentation
 alwaysApply: true
 ---
+
+- Before writing or modifying Zig code, check the installed Zig version using `zig version`.
+- Use official Zig documentation matching the installed compiler version.
+- Official documentation: https://ziglang.org/documentation/
+- Do not assume APIs from older Zig versions are valid.
+- Verify build system APIs against the installed Zig version.
+- When uncertain, verify the API in official documentation or compiler source/examples.
+- Do not silently use outdated Zig syntax or APIs.

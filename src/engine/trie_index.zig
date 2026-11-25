@@ -1,0 +1,776 @@
+//! Persistent, reference-counted hash array mapped trie (HAMT) in Zig. This replaces
+//! the vendored C libhamt behind the `Index` abstraction (see `index.zig`).
+//!
+//! ## Structure
+//! A 64-bit hash of the key is consumed 5 bits per level, so every table has up to 32
+//! slots (level 12 only has 4 hash bits left, which is fine: it uses indices 0..15).
+//!   * A table is `{refs: u32, bitmap: u32, slots[popcount(bitmap)]}`.
+//!   * A slot is a tagged pointer: either an `Entry` (a key/value pair stored in ONE
+//!     allocation: `{refs, key_len, value_len, key bytes, value bytes}`) or a child
+//!     table. An entry is stored as high up as possible: it descends only when another
+//!     entry needs the same slot.
+//!   * After level 12 the hash is exhausted. Entries whose 64-bit hashes are equal end
+//!     up in a *bucket*: a node at level 13 that stores its entries in a plain list
+//!     (`bitmap` holds the count) and is searched linearly. Hash collisions therefore
+//!     cost time, never correctness.
+//!   * Canonical form: a table other than the root never consists of a single entry;
+//!     such a table is replaced by its entry in the parent. Deleting keys thus gives
+//!     back the same shape as never having inserted them.
+//!
+//! ## Persistence and reference counting
+//! A `Root` is `{node, len}`: an immutable version, copyable by value. `set` and
+//! `delete` never modify anything reachable from the old root. They copy the tables on
+//! the path to the changed key (path copying) and share everything else: the new tables
+//! hold an extra reference to every sibling table and entry they point at.
+//!   * `refs` of a table counts the slots of other tables plus the owners (`Root`s)
+//!     pointing at it. `refs` of an entry counts the slots pointing at it.
+//!   * `release` drops an owner's reference; whatever reaches zero is freed, and
+//!     freeing a table releases its slots in turn, so superseded versions are
+//!     reclaimed immediately and exactly. There is no garbage collector and no arena.
+//!   * Allocation failure is an ordinary `error.OutOfMemory`: on error nothing leaks,
+//!     the old root is untouched and no reference count is left changed. The order of
+//!     allocations inside each operation guarantees this (see `insertAt`).
+//!
+//! ## Costs
+//! Reads touch no counters. A write on a path of depth d allocates d tables, copies
+//! their slots and does one reference-count increment per copied slot (up to 32 per
+//! level, on memory that may be cold); `release` of the old version does the matching
+//! decrements. Deleting a large branch frees everything only it owned in one call.
+//!
+//! Single-threaded: reference counts are plain integers.
+
+const std = @import("std");
+const Allocator = std.mem.Allocator;
+const Alignment = std.mem.Alignment;
+
+const TrieIndex = @This();
+
+/// A complete, immutable version of the index. Cheap to copy; the engine keeps one
+/// owned reference per branch (see `index.zig`). `node == null` is the empty index.
+pub const Root = struct {
+    node: ?*Node,
+    len: usize,
+};
+
+pub const HashFn = *const fn (seed: u64, key: []const u8) u64;
+
+pub const Options = struct {
+    /// Mixed into every hash. Different seeds give different shapes, so a client
+    /// cannot prepare keys that collide without knowing it.
+    seed: u64 = 0,
+    /// Replaceable so tests can force collisions. Must be deterministic.
+    hash_fn: HashFn = defaultHash,
+};
+
+fn defaultHash(seed: u64, key: []const u8) u64 {
+    return std.hash.Wyhash.hash(seed, key);
+}
+
+/// Allocation counters, exact and cumulative, plus root reference bookkeeping. Unlike
+/// the arena-based predecessor these go down again: `liveBytes` is what is allocated
+/// right now, and equals what is reachable from the live roots (checked by
+/// `checkRefcounts`).
+pub const Stats = struct {
+    allocs: usize = 0,
+    alloc_bytes: usize = 0,
+    frees: usize = 0,
+    freed_bytes: usize = 0,
+    /// Root references handed out: `emptyRoot`, `set`, `delete` and `retain`.
+    root_refs_acquired: usize = 0,
+    /// Root references given back via `release`.
+    root_refs_released: usize = 0,
+
+    pub fn liveBytes(s: Stats) usize {
+        return s.alloc_bytes - s.freed_bytes;
+    }
+
+    pub fn liveAllocs(s: Stats) usize {
+        return s.allocs - s.frees;
+    }
+
+    /// References handed out and not yet released.
+    pub fn liveRootRefs(s: Stats) usize {
+        return s.root_refs_acquired - s.root_refs_released;
+    }
+};
+
+// --- layout --------------------------------------------------------------------------
+
+/// Levels 0..12 are tables; level 13 means "hash exhausted": a bucket.
+const bucket_level = 13;
+
+const node_align: Alignment = .of(Node);
+const entry_align: Alignment = .of(Entry);
+
+/// Header of a table or bucket; the slots follow it in the same allocation.
+const Node = extern struct {
+    refs: u32,
+    /// Table: bit i set = the slot for hash fragment i exists (slots are stored
+    /// compactly, ordered by fragment). Bucket: number of entries.
+    bits: u32,
+
+    fn byteSize(n_slots: usize) usize {
+        return @sizeOf(Node) + n_slots * @sizeOf(Slot);
+    }
+
+    fn slots(node: *Node, n_slots: usize) []Slot {
+        const base: [*]Slot = @ptrCast(@alignCast(@as([*]u8, @ptrCast(node)) + @sizeOf(Node)));
+        return base[0..n_slots];
+    }
+
+    fn slotCount(node: *const Node, level: u32) usize {
+        return if (level >= bucket_level) node.bits else @popCount(node.bits);
+    }
+};
+
+/// A key and its value in a single allocation.
+const Entry = extern struct {
+    refs: u32,
+    key_len: u32,
+    value_len: u32,
+
+    fn byteSize(e: *const Entry) usize {
+        return @sizeOf(Entry) + e.key_len + e.value_len;
+    }
+
+    fn key(e: *const Entry) []const u8 {
+        const base: [*]const u8 = @ptrCast(e);
+        return (base + @sizeOf(Entry))[0..e.key_len];
+    }
+
+    fn value(e: *const Entry) []const u8 {
+        const base: [*]const u8 = @ptrCast(e);
+        return (base + @sizeOf(Entry) + e.key_len)[0..e.value_len];
+    }
+};
+
+/// Tagged pointer: low bit set = `*Entry`, clear = `*Node`. Entries are 4-aligned and
+/// nodes 8-aligned, so bit 0 is free in both.
+const Slot = extern struct {
+    raw: usize,
+
+    fn fromEntry(e: *Entry) Slot {
+        return .{ .raw = @intFromPtr(e) | 1 };
+    }
+
+    fn fromNode(n: *Node) Slot {
+        return .{ .raw = @intFromPtr(n) };
+    }
+
+    fn isEntry(s: Slot) bool {
+        return s.raw & 1 != 0;
+    }
+
+    fn entry(s: Slot) *Entry {
+        std.debug.assert(s.isEntry());
+        return @ptrFromInt(s.raw & ~@as(usize, 1));
+    }
+
+    fn node(s: Slot) *Node {
+        std.debug.assert(!s.isEntry());
+        return @ptrFromInt(s.raw);
+    }
+};
+
+/// The 5 hash bits that select the slot at `level` (0..12).
+fn fragment(h: u64, level: u32) u5 {
+    std.debug.assert(level < bucket_level);
+    return @truncate(h >> @as(u6, @intCast(level * 5)));
+}
+
+fn refOverflow() noreturn {
+    @panic("RamusDB: reference count overflow");
+}
+
+fn retainNode(node: *Node) void {
+    node.refs = std.math.add(u32, node.refs, 1) catch refOverflow();
+}
+
+fn retainEntry(entry: *Entry) void {
+    entry.refs = std.math.add(u32, entry.refs, 1) catch refOverflow();
+}
+
+fn retainSlot(slot: Slot) void {
+    if (slot.isEntry()) retainEntry(slot.entry()) else retainNode(slot.node());
+}
+
+/// Copies `src` into `dst`, taking a reference to every slot copied.
+fn copyRetain(dst: []Slot, src: []const Slot) void {
+    std.debug.assert(dst.len == src.len);
+    for (dst, src) |*d, s| {
+        retainSlot(s);
+        d.* = s;
+    }
+}
+
+// --- index -----------------------------------------------------------------------------
+
+gpa: Allocator,
+seed: u64,
+hash_fn: HashFn,
+stats: Stats,
+
+pub fn create(gpa: Allocator) Allocator.Error!*TrieIndex {
+    return createWithOptions(gpa, .{});
+}
+
+pub fn createWithOptions(gpa: Allocator, options: Options) Allocator.Error!*TrieIndex {
+    const self = try gpa.create(TrieIndex);
+    self.* = .{
+        .gpa = gpa,
+        .seed = options.seed,
+        .hash_fn = options.hash_fn,
+        .stats = .{},
+    };
+    return self;
+}
+
+/// Frees the index. Every root must have been released first: this asserts that
+/// nothing is left allocated (a leak check that works in every allocator).
+pub fn deinit(self: *TrieIndex) void {
+    std.debug.assert(self.stats.liveRootRefs() == 0);
+    std.debug.assert(self.stats.liveBytes() == 0);
+    const gpa = self.gpa;
+    gpa.destroy(self);
+}
+
+/// The empty index. The caller owns one reference (see `release`). Allocates nothing.
+pub fn emptyRoot(self: *TrieIndex) Root {
+    self.stats.root_refs_acquired += 1;
+    return .{ .node = null, .len = 0 };
+}
+
+/// Adds a reference to `root` for a new owner (for example a new branch sharing the
+/// same version). O(1). Every reference must be given back with `release`.
+pub fn retain(self: *TrieIndex, root: Root) void {
+    if (root.node) |node| retainNode(node);
+    self.stats.root_refs_acquired += 1;
+}
+
+/// Gives back one reference to `root`. Everything that no other version shares is
+/// freed now; the caller must not use `root` (or slices read from it) afterwards
+/// unless it holds another reference to the same version.
+pub fn release(self: *TrieIndex, root: Root) void {
+    std.debug.assert(self.stats.root_refs_released < self.stats.root_refs_acquired);
+    self.stats.root_refs_released += 1;
+    if (root.node) |node| self.releaseNode(node, 0);
+}
+
+/// True if both roots are the very same version (same table). Cheap; for tests.
+pub fn sameVersion(a: Root, b: Root) bool {
+    return a.node == b.node;
+}
+
+/// Number of keys in `root`. O(1).
+pub fn len(self: *const TrieIndex, root: Root) usize {
+    _ = self;
+    return root.len;
+}
+
+/// Returns the value for `key` in `root`, or null. The slice stays valid while the
+/// caller holds a reference to `root`.
+pub fn get(self: *const TrieIndex, root: Root, key: []const u8) ?[]const u8 {
+    var node = root.node orelse return null;
+    const h = self.hash_fn(self.seed, key);
+    var level: u32 = 0;
+    while (true) {
+        if (level >= bucket_level) {
+            for (node.slots(node.bits)) |slot| {
+                const e = slot.entry();
+                if (std.mem.eql(u8, e.key(), key)) return e.value();
+            }
+            return null;
+        }
+        const bit = @as(u32, 1) << fragment(h, level);
+        if (node.bits & bit == 0) return null;
+        const slot = node.slots(@popCount(node.bits))[@popCount(node.bits & (bit - 1))];
+        if (slot.isEntry()) {
+            const e = slot.entry();
+            return if (std.mem.eql(u8, e.key(), key)) e.value() else null;
+        }
+        node = slot.node();
+        level += 1;
+    }
+}
+
+/// Returns a new root equal to `root` with `key` set to `value`. `root` is unchanged
+/// and still owned by the caller; the returned root is a new reference owned by the
+/// caller. Key and value bytes are copied. On error nothing has changed.
+pub fn set(self: *TrieIndex, root: Root, key: []const u8, value: []const u8) Allocator.Error!Root {
+    const entry = try self.newEntry(key, value);
+    // `insertAt` does not consume `entry` when it fails.
+    errdefer self.freeEntry(entry);
+
+    var added = false;
+    const node = try self.insertAt(root.node, 0, self.hash_fn(self.seed, key), entry, &added);
+    self.stats.root_refs_acquired += 1;
+    return .{ .node = node, .len = root.len + @intFromBool(added) };
+}
+
+/// Returns a new root equal to `root` without `key`. `root` is unchanged and still
+/// owned by the caller; the returned root is a new reference owned by the caller. If
+/// `key` is absent no version is created: the result is `root` itself with an extra
+/// reference. On error nothing has changed.
+pub fn delete(self: *TrieIndex, root: Root, key: []const u8) Allocator.Error!Root {
+    const node = root.node orelse {
+        self.retain(root);
+        return root;
+    };
+    switch (try self.removeAt(node, 0, self.hash_fn(self.seed, key), key)) {
+        .not_found => {
+            self.retain(root);
+            return root;
+        },
+        .empty => {
+            self.stats.root_refs_acquired += 1;
+            return .{ .node = null, .len = root.len - 1 };
+        },
+        .node => |new| {
+            self.stats.root_refs_acquired += 1;
+            return .{ .node = new, .len = root.len - 1 };
+        },
+        // Only returned for levels above the root.
+        .entry => unreachable,
+    }
+}
+
+// --- allocation ----------------------------------------------------------------------
+
+fn alloc(self: *TrieIndex, comptime alignment: Alignment, size: usize) Allocator.Error![*]u8 {
+    const memory = try self.gpa.alignedAlloc(u8, alignment, size);
+    self.stats.allocs += 1;
+    self.stats.alloc_bytes += size;
+    return memory.ptr;
+}
+
+fn free(self: *TrieIndex, comptime alignment: Alignment, ptr: [*]u8, size: usize) void {
+    const memory: []align(alignment.toByteUnits()) u8 = @alignCast(ptr[0..size]);
+    self.gpa.free(memory);
+    self.stats.frees += 1;
+    self.stats.freed_bytes += size;
+}
+
+/// An uninitialized node with room for `n_slots`; `refs` is 1 (the creator's).
+fn allocNode(self: *TrieIndex, n_slots: usize) Allocator.Error!*Node {
+    const ptr = try self.alloc(node_align, Node.byteSize(n_slots));
+    const node: *Node = @ptrCast(@alignCast(ptr));
+    node.* = .{ .refs = 1, .bits = 0 };
+    return node;
+}
+
+/// Frees the memory of a node without touching its slots (they must not have been
+/// filled, or must belong to someone else).
+fn freeNode(self: *TrieIndex, node: *Node, n_slots: usize) void {
+    self.free(node_align, @ptrCast(node), Node.byteSize(n_slots));
+}
+
+/// A new entry with `refs == 1`, owned by whoever stores it into a slot.
+fn newEntry(self: *TrieIndex, key: []const u8, value: []const u8) Allocator.Error!*Entry {
+    // Lengths are stored as u32. A key or value of 4 GiB or more cannot be stored.
+    const max = std.math.maxInt(u32);
+    if (key.len > max or value.len > max) return error.OutOfMemory;
+    const size = @sizeOf(Entry) + key.len + value.len;
+    const ptr = try self.alloc(entry_align, size);
+    const entry: *Entry = @ptrCast(@alignCast(ptr));
+    entry.* = .{ .refs = 1, .key_len = @intCast(key.len), .value_len = @intCast(value.len) };
+    const key_dst = ptr + @sizeOf(Entry);
+    @memcpy(key_dst[0..key.len], key);
+    const value_dst = key_dst + key.len;
+    @memcpy(value_dst[0..value.len], value);
+    return entry;
+}
+
+fn freeEntry(self: *TrieIndex, entry: *Entry) void {
+    self.free(entry_align, @ptrCast(entry), entry.byteSize());
+}
+
+fn releaseEntry(self: *TrieIndex, entry: *Entry) void {
+    std.debug.assert(entry.refs > 0);
+    entry.refs -= 1;
+    if (entry.refs == 0) self.freeEntry(entry);
+}
+
+/// Drops one reference to `node` (at `level`); frees it and releases its slots when
+/// that was the last one. Recursion depth is at most `bucket_level + 1`.
+fn releaseNode(self: *TrieIndex, node: *Node, level: u32) void {
+    std.debug.assert(node.refs > 0);
+    node.refs -= 1;
+    if (node.refs != 0) return;
+    const n = node.slotCount(level);
+    for (node.slots(n)) |slot| {
+        if (slot.isEntry()) self.releaseEntry(slot.entry()) else self.releaseNode(slot.node(), level + 1);
+    }
+    self.freeNode(node, n);
+}
+
+// --- insertion -----------------------------------------------------------------------
+
+/// Returns a new node (owned, `refs == 1`) equal to `old` (null = empty table) with
+/// `entry` stored. `entry` carries one reference that, on success, becomes the slot's;
+/// on failure it is NOT consumed and the caller still owns it. `added` is set to
+/// whether the key is new.
+///
+/// Ordering rule that makes failure safe: each level allocates its own node first,
+/// then recurses, then (infallibly) fills the node and takes references. No reference
+/// is taken, and `entry` is not stored anywhere, before the last fallible step.
+fn insertAt(self: *TrieIndex, old: ?*Node, level: u32, h: u64, entry: *Entry, added: *bool) Allocator.Error!*Node {
+    if (level >= bucket_level) return self.insertBucket(old.?, entry, added);
+
+    const old_bits: u32 = if (old) |o| o.bits else 0;
+    const n: usize = @popCount(old_bits);
+    const bit = @as(u32, 1) << fragment(h, level);
+    const pos: usize = @popCount(old_bits & (bit - 1));
+    const src: []const Slot = if (old) |o| o.slots(n) else &.{};
+
+    if (old_bits & bit == 0) {
+        // Free slot: store the entry here.
+        const new = try self.allocNode(n + 1);
+        new.bits = old_bits | bit;
+        const dst = new.slots(n + 1);
+        copyRetain(dst[0..pos], src[0..pos]);
+        dst[pos] = .fromEntry(entry);
+        copyRetain(dst[pos + 1 ..], src[pos..]);
+        added.* = true;
+        return new;
+    }
+
+    const existing = src[pos];
+    const new = try self.allocNode(n);
+    errdefer self.freeNode(new, n);
+
+    const replacement: Slot = blk: {
+        if (existing.isEntry()) {
+            const other = existing.entry();
+            if (std.mem.eql(u8, other.key(), entry.key())) {
+                // Same key: the new entry replaces the old one in this version.
+                added.* = false;
+                break :blk .fromEntry(entry);
+            }
+            // Two different keys want this slot: push both one level down.
+            const other_hash = self.hash_fn(self.seed, other.key());
+            const child = try self.makePair(level + 1, other, other_hash, entry, h);
+            added.* = true;
+            break :blk .fromNode(child);
+        }
+        const child = try self.insertAt(existing.node(), level + 1, h, entry, added);
+        break :blk .fromNode(child);
+    };
+
+    new.bits = old_bits;
+    const dst = new.slots(n);
+    copyRetain(dst[0..pos], src[0..pos]);
+    dst[pos] = replacement;
+    copyRetain(dst[pos + 1 ..], src[pos + 1 ..]);
+    return new;
+}
+
+/// A new subtree (owned) holding the existing entry `a` (a reference is added) and
+/// the new entry `b` (its reference is consumed), which have different keys.
+fn makePair(self: *TrieIndex, level: u32, a: *Entry, a_hash: u64, b: *Entry, b_hash: u64) Allocator.Error!*Node {
+    if (level >= bucket_level) {
+        // Equal 64-bit hashes: a bucket.
+        const node = try self.allocNode(2);
+        node.bits = 2;
+        retainEntry(a);
+        const slots = node.slots(2);
+        slots[0] = .fromEntry(a);
+        slots[1] = .fromEntry(b);
+        return node;
+    }
+
+    const fa = fragment(a_hash, level);
+    const fb = fragment(b_hash, level);
+    if (fa == fb) {
+        const node = try self.allocNode(1);
+        errdefer self.freeNode(node, 1);
+        const child = try self.makePair(level + 1, a, a_hash, b, b_hash);
+        node.bits = @as(u32, 1) << fa;
+        node.slots(1)[0] = .fromNode(child);
+        return node;
+    }
+
+    const node = try self.allocNode(2);
+    node.bits = (@as(u32, 1) << fa) | (@as(u32, 1) << fb);
+    retainEntry(a);
+    const slots = node.slots(2);
+    slots[0] = .fromEntry(if (fa < fb) a else b);
+    slots[1] = .fromEntry(if (fa < fb) b else a);
+    return node;
+}
+
+fn insertBucket(self: *TrieIndex, old: *Node, entry: *Entry, added: *bool) Allocator.Error!*Node {
+    const n: usize = old.bits;
+    const src = old.slots(n);
+    for (src, 0..) |slot, i| {
+        if (!std.mem.eql(u8, slot.entry().key(), entry.key())) continue;
+        const new = try self.allocNode(n);
+        new.bits = old.bits;
+        const dst = new.slots(n);
+        copyRetain(dst[0..i], src[0..i]);
+        dst[i] = .fromEntry(entry);
+        copyRetain(dst[i + 1 ..], src[i + 1 ..]);
+        added.* = false;
+        return new;
+    }
+    const new = try self.allocNode(n + 1);
+    new.bits = old.bits + 1;
+    const dst = new.slots(n + 1);
+    copyRetain(dst[0..n], src);
+    dst[n] = .fromEntry(entry);
+    added.* = true;
+    return new;
+}
+
+// --- removal -------------------------------------------------------------------------
+
+const Removal = union(enum) {
+    /// The key is not in this subtree; nothing was allocated.
+    not_found,
+    /// The subtree became empty.
+    empty,
+    /// The subtree now consists of this single entry, which the parent should store
+    /// directly (canonical form). A borrowed pointer: it is kept alive by the old
+    /// version and the parent takes its own reference when it stores it.
+    entry: *Entry,
+    /// A new node (owned, `refs == 1`) replacing the subtree.
+    node: *Node,
+};
+
+fn removeAt(self: *TrieIndex, old: *Node, level: u32, h: u64, key: []const u8) Allocator.Error!Removal {
+    if (level >= bucket_level) return self.removeBucket(old, key);
+
+    const n: usize = @popCount(old.bits);
+    const bit = @as(u32, 1) << fragment(h, level);
+    if (old.bits & bit == 0) return .not_found;
+    const pos: usize = @popCount(old.bits & (bit - 1));
+    const src = old.slots(n);
+    const existing = src[pos];
+
+    if (existing.isEntry()) {
+        if (!std.mem.eql(u8, existing.entry().key(), key)) return .not_found;
+        return self.withoutSlot(old, level, n, pos, bit);
+    }
+
+    switch (try self.removeAt(existing.node(), level + 1, h, key)) {
+        .not_found => return .not_found,
+        .empty => return self.withoutSlot(old, level, n, pos, bit),
+        .node => |child| {
+            const new = self.replaceSlot(old, n, pos, .fromNode(child)) catch |err| {
+                self.releaseNode(child, level + 1);
+                return err;
+            };
+            return .{ .node = new };
+        },
+        .entry => |e| {
+            // The child collapsed into one entry. If that leaves this table with only
+            // that entry, collapse it too (unless it is the root).
+            if (n == 1 and level > 0) return .{ .entry = e };
+            const new = try self.replaceSlot(old, n, pos, .fromEntry(e));
+            retainEntry(e);
+            return .{ .node = new };
+        },
+    }
+}
+
+/// `old` without the slot at `pos`, as a removal result for a table at `level`.
+fn withoutSlot(self: *TrieIndex, old: *Node, level: u32, n: usize, pos: usize, bit: u32) Allocator.Error!Removal {
+    if (n == 1) return .empty;
+    const src = old.slots(n);
+    if (n == 2 and level > 0 and src[1 - pos].isEntry()) return .{ .entry = src[1 - pos].entry() };
+
+    const new = try self.allocNode(n - 1);
+    new.bits = old.bits & ~bit;
+    const dst = new.slots(n - 1);
+    copyRetain(dst[0..pos], src[0..pos]);
+    copyRetain(dst[pos..], src[pos + 1 ..]);
+    return .{ .node = new };
+}
+
+/// A copy of `old` with the slot at `pos` set to `slot`. The copy takes references to
+/// the other slots; the reference `slot` carries (or that the caller adds afterwards)
+/// is the caller's business.
+fn replaceSlot(self: *TrieIndex, old: *Node, n: usize, pos: usize, slot: Slot) Allocator.Error!*Node {
+    const new = try self.allocNode(n);
+    new.bits = old.bits;
+    const src = old.slots(n);
+    const dst = new.slots(n);
+    copyRetain(dst[0..pos], src[0..pos]);
+    dst[pos] = slot;
+    copyRetain(dst[pos + 1 ..], src[pos + 1 ..]);
+    return new;
+}
+
+fn removeBucket(self: *TrieIndex, old: *Node, key: []const u8) Allocator.Error!Removal {
+    const n: usize = old.bits;
+    const src = old.slots(n);
+    for (src, 0..) |slot, i| {
+        if (!std.mem.eql(u8, slot.entry().key(), key)) continue;
+        if (n == 1) return .empty;
+        if (n == 2) return .{ .entry = src[1 - i].entry() };
+        const new = try self.allocNode(n - 1);
+        new.bits = old.bits - 1;
+        const dst = new.slots(n - 1);
+        copyRetain(dst[0..i], src[0..i]);
+        copyRetain(dst[i..], src[i + 1 ..]);
+        return .{ .node = new };
+    }
+    return .not_found;
+}
+
+// --- measurement and verification --------------------------------------------------
+
+/// What is reachable from a set of roots, measured by walking the tables. Sizes are
+/// requested bytes (allocator rounding is not included).
+pub const Census = struct {
+    /// Roots passed in (repeats counted) and the distinct versions among them.
+    roots: usize = 0,
+    distinct_roots: usize = 0,
+    /// Distinct tables (and buckets) and their slots reachable from any root. A table
+    /// shared by several roots is counted once.
+    tables: usize = 0,
+    rows: usize = 0,
+    /// What the same roots would need if each had a private copy: every root's
+    /// reachable tables counted for that root alone.
+    unshared_tables: usize = 0,
+    unshared_rows: usize = 0,
+    /// Distinct entries (key and value stored together) and their requested bytes.
+    entries: usize = 0,
+    entry_bytes: usize = 0,
+    /// Requested bytes of the distinct tables.
+    table_bytes: usize = 0,
+
+    /// Size of everything reachable from the roots.
+    pub fn liveBytes(self: Census) usize {
+        return self.table_bytes + self.entry_bytes;
+    }
+
+    /// Table slots that more than one root reaches through the same table.
+    pub fn sharedRows(self: Census) usize {
+        return self.unshared_rows - self.rows;
+    }
+};
+
+const AddrSet = std.AutoHashMapUnmanaged(usize, void);
+
+const CensusWalker = struct {
+    gpa: Allocator,
+    census: *Census,
+    seen_in_root: AddrSet = .empty,
+    seen_overall: AddrSet = .empty,
+    entries: AddrSet = .empty,
+
+    fn deinit(w: *CensusWalker) void {
+        w.seen_in_root.deinit(w.gpa);
+        w.seen_overall.deinit(w.gpa);
+        w.entries.deinit(w.gpa);
+    }
+
+    fn walk(w: *CensusWalker, node: *Node, level: u32) Allocator.Error!void {
+        if ((try w.seen_in_root.getOrPut(w.gpa, @intFromPtr(node))).found_existing) return;
+        const n = node.slotCount(level);
+        w.census.unshared_tables += 1;
+        w.census.unshared_rows += n;
+        if (!(try w.seen_overall.getOrPut(w.gpa, @intFromPtr(node))).found_existing) {
+            w.census.tables += 1;
+            w.census.rows += n;
+            w.census.table_bytes += Node.byteSize(n);
+        }
+        // Always descend into a table new to this root, even if another root already
+        // reached it: the per-root totals need the full subtree.
+        for (node.slots(n)) |slot| {
+            if (slot.isEntry()) {
+                const e = slot.entry();
+                if (!(try w.entries.getOrPut(w.gpa, @intFromPtr(e))).found_existing) {
+                    w.census.entries += 1;
+                    w.census.entry_bytes += e.byteSize();
+                }
+            } else {
+                try w.walk(slot.node(), level + 1);
+            }
+        }
+    }
+};
+
+/// Walks every table reachable from `roots` (read-only) and reports sizes and how much
+/// is shared. O(total rows x roots): for tests and reports, not for the hot path.
+pub fn census(self: *const TrieIndex, roots: []const Root) Allocator.Error!Census {
+    var result: Census = .{ .roots = roots.len };
+    var walker: CensusWalker = .{ .gpa = self.gpa, .census = &result };
+    defer walker.deinit();
+    var distinct: AddrSet = .empty;
+    defer distinct.deinit(self.gpa);
+
+    for (roots) |root| {
+        const node = root.node orelse {
+            if (!(try distinct.getOrPut(self.gpa, 0)).found_existing) result.distinct_roots += 1;
+            continue;
+        };
+        if (!(try distinct.getOrPut(self.gpa, @intFromPtr(node))).found_existing) result.distinct_roots += 1;
+        walker.seen_in_root.clearRetainingCapacity();
+        try walker.walk(node, 0);
+    }
+    return result;
+}
+
+pub const CheckError = Allocator.Error || error{
+    /// A stored reference count differs from the number of references found.
+    RefcountMismatch,
+    /// Memory is allocated that no root can reach (a leak), or the reverse.
+    LiveBytesMismatch,
+};
+
+const Tally = struct { expected: u32, actual: u32, bytes: usize };
+
+const Checker = struct {
+    gpa: Allocator,
+    map: std.AutoHashMapUnmanaged(usize, Tally) = .empty,
+
+    fn deinit(c: *Checker) void {
+        c.map.deinit(c.gpa);
+    }
+
+    /// Records one reference to `node` and, the first time it is seen, descends.
+    fn visitNode(c: *Checker, node: *Node, level: u32) Allocator.Error!void {
+        const gop = try c.map.getOrPut(c.gpa, @intFromPtr(node));
+        if (gop.found_existing) {
+            gop.value_ptr.expected += 1;
+            return;
+        }
+        const n = node.slotCount(level);
+        gop.value_ptr.* = .{ .expected = 1, .actual = node.refs, .bytes = Node.byteSize(n) };
+        for (node.slots(n)) |slot| {
+            if (slot.isEntry()) try c.visitEntry(slot.entry()) else try c.visitNode(slot.node(), level + 1);
+        }
+    }
+
+    fn visitEntry(c: *Checker, entry: *Entry) Allocator.Error!void {
+        const gop = try c.map.getOrPut(c.gpa, @intFromPtr(entry));
+        if (gop.found_existing) {
+            gop.value_ptr.expected += 1;
+        } else {
+            gop.value_ptr.* = .{ .expected = 1, .actual = entry.refs, .bytes = entry.byteSize() };
+        }
+    }
+};
+
+/// Verifies the whole structure against `roots`, which must be exactly the roots in
+/// use (one element per owner). Checks that
+///   * every table and entry has a reference count equal to the number of references
+///     found (owners plus slots pointing at it), and
+///   * the bytes allocated right now equal the bytes reachable from the roots, so
+///     nothing is leaked and nothing reachable has been freed.
+/// For tests: it is O(reachable size) and allocates.
+pub fn checkRefcounts(self: *const TrieIndex, roots: []const Root) CheckError!void {
+    var checker: Checker = .{ .gpa = self.gpa };
+    defer checker.deinit();
+    for (roots) |root| {
+        if (root.node) |node| try checker.visitNode(node, 0);
+    }
+    var reachable: usize = 0;
+    var it = checker.map.valueIterator();
+    while (it.next()) |tally| {
+        if (tally.expected != tally.actual) return error.RefcountMismatch;
+        reachable += tally.bytes;
+    }
+    if (reachable != self.stats.liveBytes()) return error.LiveBytesMismatch;
+}

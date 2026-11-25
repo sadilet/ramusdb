@@ -1,0 +1,64 @@
+--- a/src/hamt.c
++++ b/src/hamt.c
+@@ -120,14 +120,14 @@
+ 
+ static int get_pos(uint32_t sparse_index, uint32_t bitmap)
+ {
+-    return get_popcount(bitmap & ((1 << sparse_index) - 1));
++    return get_popcount(bitmap & ((1u << sparse_index) - 1u));
+ }
+ 
+ static inline bool has_index(const struct hamt_node *anchor, size_t index)
+ {
+     assert(anchor && "anchor must not be NULL");
+     assert(index < 32 && "index must not be larger than 31");
+-    return INDEX(anchor) & (1 << index);
++    return INDEX(anchor) & (1u << index);
+ }
+ 
+ struct hamt_node *table_allocate(const struct hamt *h, size_t size)
+@@ -170,7 +170,7 @@
+     assert(!is_value(VALUE(anchor)) && "URGS");
+     table_free(h, TABLE(anchor), n_rows);
+     TABLE(anchor) = new_table;
+-    INDEX(anchor) |= (1 << index);
++    INDEX(anchor) |= (1u << index);
+     return anchor;
+ }
+ 
+@@ -188,7 +188,7 @@
+         new_table = table_allocate(h, n_rows - 1);
+         if (!new_table)
+             return NULL; /* mem allocation error */
+-        new_index = INDEX(anchor) & ~(1 << index);
++        new_index = INDEX(anchor) & ~(1u << index);
+         memcpy(&new_table[0], &TABLE(anchor)[0],
+                pos * sizeof(struct hamt_node));
+         memcpy(&new_table[pos], &TABLE(anchor)[pos + 1],
+@@ -266,7 +266,7 @@
+ {
+     /* calculate position in new table */
+     uint32_t ix = hash_get_index(hash);
+-    uint32_t new_index = INDEX(anchor) | (1 << ix);
++    uint32_t new_index = INDEX(anchor) | (1u << ix);
+     int pos = get_pos(ix, new_index);
+     /* extend table */
+     size_t n_rows = get_popcount(INDEX(anchor));
+@@ -305,7 +305,7 @@
+     uint32_t x_next_index = hash_get_index(x_next_hash);
+     while (x_next_index == next_index) {
+         TABLE(anchor) = table_allocate(h, 1);
+-        INDEX(anchor) = (1 << next_index);
++        INDEX(anchor) = (1u << next_index);
+         next_hash = hash_next(next_hash);
+         x_next_hash = hash_next(x_next_hash);
+         next_index = hash_get_index(next_hash);
+@@ -315,7 +315,7 @@
+     /* the hashes are different, let's allocate a table with two
+      * entries to store the existing and new values */
+     TABLE(anchor) = table_allocate(h, 2);
+-    INDEX(anchor) = (1 << next_index) | (1 << x_next_index);
++    INDEX(anchor) = (1u << next_index) | (1u << x_next_index);
+     /* determine the proper position in the allocated table */
+     int x_pos = get_pos(x_next_index, INDEX(anchor));
+     int pos = get_pos(next_index, INDEX(anchor));

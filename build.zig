@@ -4,36 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    // libhamt (vendored C library). Only the adapter touches these declarations,
-    // via `@import("hamt_c")`.
-    const hamt_c = b.addTranslateC(.{
-        .root_source_file = b.path("vendor/hamt/include/hamt.h"),
-        .target = target,
-        .optimize = optimize,
-    });
-    hamt_c.addIncludePath(b.path("vendor/hamt/include"));
-
-    const root_module = b.createModule(.{
-        .root_source_file = b.path("src/main.zig"),
-        .target = target,
-        .optimize = optimize,
-        .link_libc = true,
-        .imports = &.{
-            .{ .name = "hamt_c", .module = hamt_c.createModule() },
-        },
-    });
-    root_module.addIncludePath(b.path("vendor/hamt/include"));
-    root_module.addCSourceFiles(.{
-        .root = b.path("vendor/hamt/src"),
-        .files = &.{"hamt.c"},
-        // libhamt builds bitmasks with signed ints: `1 << index` and
-        // `(1 << index) - 1` with index up to 31. Both are undefined behavior in C
-        // (and trap under Zig's default Debug UBSan) but it does mean the intended
-        // 32-bit pattern. -fwrapv makes the overflow defined wraparound and
-        // -fno-sanitize=shift silences the shift check; all other sanitizers stay on.
-        // See vendor/hamt/VENDORED.md.
-        .flags = &.{ "-std=c11", "-fwrapv", "-fno-sanitize=shift" },
-    });
+    const root_module = createModule(b, "src/main.zig", target, optimize);
 
     const exe = b.addExecutable(.{
         .name = "ramusdb",
@@ -47,9 +18,52 @@ pub fn build(b: *std.Build) void {
     run_cmd.step.dependOn(b.getInstallStep());
     run_cmd.addPassthruArgs();
 
+    // The network server (RESP2). `zig build server -- --port 6380`. The test suite
+    // reaches the server code through src/main.zig; this only builds the executable.
+    const server_exe = b.addExecutable(.{
+        .name = "ramusdb-server",
+        .root_module = createModule(b, "src/server_main.zig", target, optimize),
+    });
+    b.installArtifact(server_exe);
+    const server_step = b.step("server", "Run the RamusDB server (arguments after --)");
+    const server_cmd = b.addRunArtifact(server_exe);
+    server_step.dependOn(&server_cmd.step);
+    server_cmd.step.dependOn(b.getInstallStep());
+    server_cmd.addPassthruArgs();
+
+    // Memory usage report. Not installed; run with `zig build memreport`.
+    const memreport = b.addExecutable(.{
+        .name = "memreport",
+        .root_module = createModule(b, "src/memreport.zig", target, optimize),
+    });
+    const memreport_step = b.step("memreport", "Print memory usage and sharing measurements");
+    memreport_step.dependOn(&b.addRunArtifact(memreport).step);
+
+    // Time and real-memory benchmark. Run with `zig build bench -Doptimize=ReleaseFast`:
+    // timings from Debug builds mean nothing.
+    const bench = b.addExecutable(.{
+        .name = "bench",
+        .root_module = createModule(b, "src/bench.zig", target, optimize),
+    });
+    const bench_step = b.step("bench", "Run the time and memory benchmark");
+    bench_step.dependOn(&b.addRunArtifact(bench).step);
+
     // All tests are reachable from src/main.zig (see its `test` block).
     const unit_tests = b.addTest(.{ .root_module = root_module });
     const run_unit_tests = b.addRunArtifact(unit_tests);
     const test_step = b.step("test", "Run all tests");
     test_step.dependOn(&run_unit_tests.step);
+}
+
+fn createModule(
+    b: *std.Build,
+    root_source_file: []const u8,
+    target: std.Build.ResolvedTarget,
+    optimize: std.builtin.Optimize,
+) *std.Build.Module {
+    return b.createModule(.{
+        .root_source_file = b.path(root_source_file),
+        .target = target,
+        .optimize = optimize,
+    });
 }
