@@ -36,8 +36,12 @@
 //! tables, copies their slots and does one reference-count increment per copied slot
 //! (up to 32 per level, on memory that may be cold); `release` of the old version does
 //! the matching decrements. An exclusive existing-key update via `tryUpdateInPlace`
-//! allocates only the new entry. Deleting a large branch frees everything only it
-//! owned in one call.
+//! allocates only the new entry. An exclusive delete via `tryDeleteInPlace` allocates at
+//! most one table (none when a table collapses into its parent) and touches no sibling
+//! reference count. An exclusive insert of a new key via `trySetInPlace` /
+//! `tryInsertInPlace` allocates the entry plus one table (a free slot or a bucket) or the
+//! pair tables of a split, rebuilds only the terminal table and touches no sibling
+//! reference count. Deleting a large branch frees everything only it owned in one call.
 //!
 //! Single-threaded: reference counts are plain integers.
 
@@ -85,6 +89,14 @@ pub const Stats = struct {
     in_place_updates: usize = 0,
     /// `tryUpdateInPlace` returned ineligible (shared path or missing key).
     in_place_fallbacks: usize = 0,
+    /// Successful in-place deletions of an existing key (see `tryDeleteInPlace`).
+    in_place_deletes: usize = 0,
+    /// `tryDeleteInPlace` proved the key absent along an exclusively owned path.
+    in_place_delete_misses: usize = 0,
+    /// `tryDeleteInPlace` returned ineligible (some node on the path is shared).
+    in_place_delete_fallbacks: usize = 0,
+    /// Successful in-place insertions of a new key (see `trySetInPlace`).
+    in_place_inserts: usize = 0,
 
     pub fn liveBytes(s: Stats) usize {
         return s.alloc_bytes - s.freed_bytes;
@@ -412,6 +424,374 @@ pub fn tryUpdateInPlace(self: *TrieIndex, root: Root, key: []const u8, value: []
         node = child;
         level += 1;
     }
+}
+
+/// Result of `tryDeleteInPlace`.
+pub const DeleteInPlaceResult = enum {
+    /// The key existed on an exclusively owned path and was removed. `root.node` and
+    /// `root.len` were updated; no new root reference was acquired.
+    removed,
+    /// The key is absent, established while walking an exclusively owned path (or the
+    /// root is empty). Nothing changed.
+    absent,
+    /// Some table on the walked path has `refs > 1`. The tree is untouched; the caller
+    /// should fall back to `delete` (persistent) and `release` the old root.
+    ineligible,
+};
+
+/// One table (or bucket) on the path walked by `tryDeleteInPlace`.
+const PathStep = struct {
+    node: *Node,
+    /// Slot of the next step, or, at the last step, of the entry being removed.
+    pos: usize,
+    /// Number of slots (bucket: number of entries).
+    n: usize,
+
+    /// If removing the slot at `pos` leaves exactly one entry, and canonical form says
+    /// that entry must move up into the parent, returns it. Never at the root.
+    fn collapsesTo(step: PathStep, level: u32) ?*Entry {
+        if (step.n != 2 or level == 0) return null;
+        const sibling = step.node.slots(2)[1 - step.pos];
+        return if (sibling.isEntry()) sibling.entry() else null;
+    }
+};
+
+/// Consuming, ownership-aware removal of `key` from `root`, allowed only when every
+/// table/bucket from the root down to the entry's table has `refs == 1`.
+///
+/// Like `tryUpdateInPlace` this is not part of the persistent API: it mutates the
+/// version `root` points at, so it is sound only for a caller that abandons that
+/// version (the engine's branch write). Unlike an update it changes shapes, so it
+/// takes `*Root` and updates `node` (the root table may be replaced or vanish) and
+/// `len`. The root keeps its one reference; no reference is acquired or released.
+///
+/// Ownership criterion: the same top-down `refs == 1` chain as `tryUpdateInPlace`. The
+/// removed entry's own `refs` is irrelevant (other versions may still hold it); it is
+/// released exactly once. A miss is only reported (`.absent`) along an exclusive path;
+/// when a shared table is met first the result is `.ineligible`.
+///
+/// Structural effects, all matching what `delete` would build (canonical form):
+///   * the entry's table has more than 2 slots, or 2 slots with a table sibling, or is
+///     the root: replaced by a table with one slot less. Survivors are *moved* (the
+///     old table is freed without releasing its slots);
+///   * the table would be left with one entry (non-root; buckets with 2 entries
+///     likewise): the table is freed and that entry moves up into the parent slot.
+///     A parent that is then itself a non-root table with a single slot is freed
+///     too and the entry moves further up, over any number of levels;
+///   * the table held only the entry (or a chain that collapsed to nothing): it
+///     vanishes and the parent loses the slot, with the same rules one level up;
+///   * the root loses its last entry: `root.node = null`.
+/// Only the topmost changed table can need memory, so at most ONE allocation is made.
+///
+/// Failure atomicity: the walk and the plan are read-only and that one allocation
+/// happens before anything is written. On `error.OutOfMemory` the tree and `root` are
+/// unchanged. The remaining steps cannot fail.
+pub fn tryDeleteInPlace(self: *TrieIndex, root: *Root, key: []const u8) Allocator.Error!DeleteInPlaceResult {
+    const root_node = root.node orelse {
+        self.stats.in_place_delete_misses += 1;
+        return .absent;
+    };
+    const h = self.hash_fn(self.seed, key);
+
+    // Phase 1 (read-only): walk down, proving ownership of every table on the way.
+    var path: [bucket_level + 1]PathStep = undefined;
+    var node = root_node;
+    var level: u32 = 0;
+    const leaf: u32 = walk: while (true) {
+        if (node.refs != 1) {
+            self.stats.in_place_delete_fallbacks += 1;
+            return .ineligible;
+        }
+        if (level >= bucket_level) {
+            const n: usize = node.bits;
+            for (node.slots(n), 0..) |slot, i| {
+                if (!std.mem.eql(u8, slot.entry().key(), key)) continue;
+                path[level] = .{ .node = node, .pos = i, .n = n };
+                break :walk level;
+            }
+            self.stats.in_place_delete_misses += 1;
+            return .absent;
+        }
+
+        const bit = @as(u32, 1) << fragment(h, level);
+        if (node.bits & bit == 0) {
+            self.stats.in_place_delete_misses += 1;
+            return .absent;
+        }
+        const n: usize = @popCount(node.bits);
+        const pos: usize = @popCount(node.bits & (bit - 1));
+        path[level] = .{ .node = node, .pos = pos, .n = n };
+        const slot = node.slots(n)[pos];
+        if (slot.isEntry()) {
+            if (std.mem.eql(u8, slot.entry().key(), key)) break :walk level;
+            self.stats.in_place_delete_misses += 1;
+            return .absent;
+        }
+        node = slot.node();
+        level += 1;
+    };
+
+    // Phase 2 (read-only): decide how far the change reaches. `top` ends up as the
+    // level of the topmost table that is rewritten; levels below it disappear.
+    const Plan = enum { empty, entry, shrink, replace };
+    var survivor: *Entry = undefined;
+    var plan: Plan = .shrink;
+    if (path[leaf].n == 1) {
+        plan = .empty;
+    } else if (path[leaf].collapsesTo(leaf)) |e| {
+        survivor = e;
+        plan = .entry;
+    }
+    var top: u32 = leaf;
+    climb: while (true) {
+        switch (plan) {
+            .shrink, .replace => break :climb,
+            .empty => {
+                if (top == 0) break :climb; // the root itself is left empty
+                top -= 1;
+                if (path[top].n == 1) continue :climb;
+                if (path[top].collapsesTo(top)) |e| {
+                    survivor = e;
+                    plan = .entry;
+                } else {
+                    plan = .shrink;
+                }
+            },
+            .entry => {
+                std.debug.assert(top > 0); // an entry only collapses upwards from level > 0
+                top -= 1;
+                if (!(path[top].n == 1 and top > 0)) plan = .replace;
+            },
+        }
+    }
+
+    // Phase 3: the only fallible step. Nothing has been written yet.
+    var new_node: *Node = undefined;
+    if (plan == .shrink) new_node = try self.allocNode(path[top].n - 1);
+
+    // Phase 4 (infallible): move ownership, then free what is gone.
+    const leaf_step = path[leaf];
+    const removed = leaf_step.node.slots(leaf_step.n)[leaf_step.pos].entry();
+    var first_gone: u32 = top + 1;
+    switch (plan) {
+        .shrink => {
+            const step = path[top];
+            const src = step.node.slots(step.n);
+            const dst = new_node.slots(step.n - 1);
+            new_node.bits = if (top >= bucket_level)
+                @intCast(step.n - 1)
+            else
+                step.node.bits & ~(@as(u32, 1) << fragment(h, top));
+            @memcpy(dst[0..step.pos], src[0..step.pos]);
+            @memcpy(dst[step.pos..], src[step.pos + 1 ..]);
+            if (top == 0) {
+                root.node = new_node;
+            } else {
+                path[top - 1].node.slots(path[top - 1].n)[path[top - 1].pos] = .fromNode(new_node);
+            }
+            self.freeNode(step.node, step.n); // slots were moved, not released
+        },
+        .replace => path[top].node.slots(path[top].n)[path[top].pos] = .fromEntry(survivor),
+        .empty => {
+            root.node = null;
+            first_gone = 0;
+        },
+        .entry => unreachable,
+    }
+    for (first_gone..leaf + 1) |lvl| self.freeNode(path[lvl].node, path[lvl].n);
+
+    self.releaseEntry(removed);
+    root.len -= 1;
+    self.stats.in_place_deletes += 1;
+    return .removed;
+}
+
+/// Result of `tryInsertInPlace` and `trySetInPlace`.
+pub const SetInPlaceResult = enum {
+    /// A new key was added to the exclusively owned version. `root.node` and `root.len`
+    /// were updated; no new root reference was acquired.
+    inserted,
+    /// (`trySetInPlace` only.) The key existed on an exclusively owned path and its
+    /// entry was replaced, as `tryUpdateInPlace` does.
+    updated,
+    /// (`tryInsertInPlace` only.) The key exists on an exclusively owned path; nothing
+    /// was changed.
+    exists,
+    /// Some table on the walked path has `refs > 1`. The tree is untouched; the caller
+    /// should fall back to `set` (persistent) and `release` the old root.
+    ineligible,
+};
+
+/// Consuming, ownership-aware insertion of a NEW key; the in-place counterpart of
+/// `set` for a key that is not there yet. Returns `.exists` (changing nothing) if the
+/// key is already present on an exclusive path. Everything else is described at
+/// `setInPlace`.
+pub fn tryInsertInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8) Allocator.Error!SetInPlaceResult {
+    return self.setInPlace(root, key, value, .insert_only);
+}
+
+/// Consuming, ownership-aware write of `key`: replaces the entry of an existing key
+/// (`.updated`, exactly what `tryUpdateInPlace` does) or adds a new key (`.inserted`).
+/// One walk decides which, so a new key does not pay for a failed update probe first.
+/// This is what `Engine.set` calls. Everything else is described at `setInPlace`.
+pub fn trySetInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8) Allocator.Error!SetInPlaceResult {
+    return self.setInPlace(root, key, value, .upsert);
+}
+
+const SetMode = enum { insert_only, upsert };
+
+/// Where the walk of `setInPlace` ended.
+const SetTerminal = enum {
+    /// The slot for the key's fragment is free: the table gains a slot.
+    free_slot,
+    /// The slot holds a different entry: both go one level down (`makePair`).
+    split,
+    /// The slot or bucket entry holds this very key.
+    found,
+    /// Hash exhausted and the key is not in the bucket: the bucket gains an entry.
+    bucket_append,
+};
+
+/// Shared body of `tryInsertInPlace` and `trySetInPlace`. Like `tryDeleteInPlace` it
+/// is not part of the persistent API: it mutates the version `root` points at, so it
+/// is sound only for a caller that abandons that version (the engine's branch write).
+/// It takes `*Root` because the root table can be replaced (or appear, for an empty
+/// version) and `len` changes. The root keeps its one reference; none is acquired.
+///
+/// Ownership criterion: the same top-down `refs == 1` chain as `tryDeleteInPlace`,
+/// checked on every table down to and including the one that is changed (the root
+/// table's `refs == 1` means this caller is its only `Root` holder; a child's means
+/// exactly one parent slot points at it). The key's own entry `refs` is irrelevant. An
+/// empty version is trivially exclusive. If a shared table is met first the result is
+/// `.ineligible`, even if the key turns out to be absent further down.
+///
+/// Structural cases, all producing exactly the shape the persistent `set` builds:
+///   * free slot in the terminal table: ONE new table with one more slot replaces it in
+///     its parent; the old slots are *moved* (the old table is freed without
+///     releasing them), so no sibling reference count is touched;
+///   * slot holds another entry: `makePair` builds the pair table (a chain of
+///     one-slot tables while the hash fragments agree, a bucket when the hash is
+///     exhausted) and the terminal table keeps its size: the slot is just overwritten.
+///     The existing entry's reference moves from the old slot into the pair;
+///   * hash-exhausted bucket without the key: one bucket with one more entry replaces
+///     it (as for a free slot);
+///   * empty version: the new one-slot table becomes the root.
+/// Only the terminal table is ever replaced, never its ancestors.
+///
+/// Failure atomicity: the walk is read-only; the entry and every table are allocated
+/// before anything is written, and a failure frees what was allocated. On
+/// `error.OutOfMemory` the tree and `root` are unchanged. The remaining steps cannot
+/// fail. At most 1 + 1 allocations (entry + table) for a free slot or bucket append,
+/// 1 + k (entry + k pair tables) for a split, 1 for an update.
+fn setInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8, comptime mode: SetMode) Allocator.Error!SetInPlaceResult {
+    const h = self.hash_fn(self.seed, key);
+
+    const root_node = root.node orelse {
+        // Empty version: the new table is the root.
+        const entry = try self.newEntry(key, value);
+        errdefer self.freeEntry(entry);
+        const node = try self.allocNode(1);
+        node.bits = @as(u32, 1) << fragment(h, 0);
+        node.slots(1)[0] = .fromEntry(entry);
+        root.node = node;
+        root.len = 1;
+        self.stats.in_place_inserts += 1;
+        return .inserted;
+    };
+
+    // Phase 1 (read-only): walk down, proving ownership of every table on the way. Only the
+    // terminal table (`last`) and its parent (`parent`, to swap in a rebuilt terminal table)
+    // are needed afterwards, so just those two steps are kept.
+    var parent: PathStep = undefined;
+    var last: PathStep = undefined;
+    var node = root_node;
+    var level: u32 = 0;
+    var terminal: SetTerminal = undefined;
+    walk: while (true) {
+        if (node.refs != 1) {
+            self.stats.in_place_fallbacks += 1;
+            return .ineligible;
+        }
+        parent = last;
+        if (level >= bucket_level) {
+            const n: usize = node.bits;
+            last = .{ .node = node, .pos = n, .n = n };
+            terminal = .bucket_append;
+            for (node.slots(n), 0..) |slot, i| {
+                if (!std.mem.eql(u8, slot.entry().key(), key)) continue;
+                last.pos = i;
+                terminal = .found;
+                break;
+            }
+            break :walk;
+        }
+        const bit = @as(u32, 1) << fragment(h, level);
+        const n: usize = @popCount(node.bits);
+        const pos: usize = @popCount(node.bits & (bit - 1));
+        last = .{ .node = node, .pos = pos, .n = n };
+        if (node.bits & bit == 0) {
+            terminal = .free_slot;
+            break :walk;
+        }
+        const slot = node.slots(n)[pos];
+        if (slot.isEntry()) {
+            terminal = if (std.mem.eql(u8, slot.entry().key(), key)) .found else .split;
+            break :walk;
+        }
+        node = slot.node();
+        level += 1;
+    }
+
+    // Phases 2 and 3: allocate everything, then apply without any way to fail.
+    switch (terminal) {
+        .found => {
+            if (mode == .insert_only) return .exists;
+            const old_entry = last.node.slots(last.n)[last.pos].entry();
+            const new_entry = try self.newEntry(key, value);
+            last.node.slots(last.n)[last.pos] = .fromEntry(new_entry);
+            self.releaseEntry(old_entry);
+            self.stats.in_place_updates += 1;
+            return .updated;
+        },
+        .split => {
+            const slots = last.node.slots(last.n);
+            const other = slots[last.pos].entry();
+            const other_hash = self.hash_fn(self.seed, other.key());
+            const entry = try self.newEntry(key, value);
+            errdefer self.freeEntry(entry);
+            const child = try self.makePair(level + 1, other, other_hash, entry, h);
+            slots[last.pos] = .fromNode(child);
+            // `makePair` took a reference for the pair; the one the old slot held is gone.
+            std.debug.assert(other.refs >= 2);
+            other.refs -= 1;
+        },
+        .free_slot, .bucket_append => {
+            const entry = try self.newEntry(key, value);
+            errdefer self.freeEntry(entry);
+            const new = try self.allocNode(last.n + 1);
+            const src = last.node.slots(last.n);
+            const dst = new.slots(last.n + 1);
+            if (terminal == .free_slot) {
+                new.bits = last.node.bits | (@as(u32, 1) << fragment(h, level));
+                @memcpy(dst[0..last.pos], src[0..last.pos]);
+                dst[last.pos] = .fromEntry(entry);
+                @memcpy(dst[last.pos + 1 ..], src[last.pos..]);
+            } else {
+                new.bits = @intCast(last.n + 1);
+                @memcpy(dst[0..last.n], src);
+                dst[last.n] = .fromEntry(entry);
+            }
+            if (level == 0) {
+                root.node = new;
+            } else {
+                parent.node.slots(parent.n)[parent.pos] = .fromNode(new);
+            }
+            self.freeNode(last.node, last.n); // slots were moved, not released
+        },
+    }
+    root.len += 1;
+    self.stats.in_place_inserts += 1;
+    return .inserted;
 }
 
 /// Returns a new root equal to `root` without `key`. `root` is unchanged and still

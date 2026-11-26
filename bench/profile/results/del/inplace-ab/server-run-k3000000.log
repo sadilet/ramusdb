@@ -1,0 +1,27 @@
+{"target": "ramus-base", "clients": 1, "rep": 1, "ops_per_sec": 567205.8, "p50_us": 27.007, "p99_us": 47.103, "duration_s": 5.2891}
+{"target": "ramus-inplace", "clients": 1, "rep": 1, "ops_per_sec": 813906.5, "p50_us": 18.047, "p99_us": 37.119, "duration_s": 3.6859}
+{"target": "redis", "clients": 1, "rep": 1, "ops_per_sec": 718399.6, "p50_us": 21.119, "p99_us": 36.095, "duration_s": 4.1759}
+{"target": "ramus-base", "clients": 8, "rep": 1, "ops_per_sec": 546892.5, "p50_us": 161.791, "p99_us": 1171.455, "duration_s": 5.4855}
+{"target": "ramus-inplace", "clients": 8, "rep": 1, "ops_per_sec": 920888.0, "p50_us": 106.495, "p99_us": 573.439, "duration_s": 3.2577}
+{"target": "redis", "clients": 8, "rep": 1, "ops_per_sec": 1310460.3, "p50_us": 93.183, "p99_us": 186.367, "duration_s": 2.2893}
+{"target": "ramus-inplace", "clients": 1, "rep": 2, "ops_per_sec": 794088.8, "p50_us": 18.047, "p99_us": 37.119, "duration_s": 3.7779}
+{"target": "redis", "clients": 1, "rep": 2, "ops_per_sec": 661711.3, "p50_us": 24.063, "p99_us": 39.167, "duration_s": 4.5337}
+{"target": "ramus-base", "clients": 1, "rep": 2, "ops_per_sec": 526081.8, "p50_us": 29.055, "p99_us": 47.103, "duration_s": 5.7025}
+{"target": "ramus-inplace", "clients": 8, "rep": 2, "ops_per_sec": 916344.2, "p50_us": 106.495, "p99_us": 569.343, "duration_s": 3.2739}
+{"target": "redis", "clients": 8, "rep": 2, "ops_per_sec": 1308297.2, "p50_us": 95.231, "p99_us": 189.439, "duration_s": 2.2931}
+{"target": "ramus-base", "clients": 8, "rep": 2, "ops_per_sec": 542445.1, "p50_us": 145.407, "p99_us": 1392.639, "duration_s": 5.5305}
+{"target": "redis", "clients": 1, "rep": 3, "ops_per_sec": 675692.7, "p50_us": 24.063, "p99_us": 37.119, "duration_s": 4.4399}
+{"target": "ramus-base", "clients": 1, "rep": 3, "ops_per_sec": 529481.6, "p50_us": 29.055, "p99_us": 51.199, "duration_s": 5.6659}
+{"target": "ramus-inplace", "clients": 1, "rep": 3, "ops_per_sec": 784670.9, "p50_us": 18.047, "p99_us": 37.119, "duration_s": 3.8233}
+{"target": "redis", "clients": 8, "rep": 3, "ops_per_sec": 1286177.5, "p50_us": 95.231, "p99_us": 196.607, "duration_s": 2.3325}
+{"target": "ramus-base", "clients": 8, "rep": 3, "ops_per_sec": 536435.6, "p50_us": 164.863, "p99_us": 1187.839, "duration_s": 5.5925}
+{"target": "ramus-inplace", "clients": 8, "rep": 3, "ops_per_sec": 887599.4, "p50_us": 107.007, "p99_us": 622.591, "duration_s": 3.3799}
+summary keys=3000000 reps=3 (median ops/s, spread = (max-min)/median):
+  c=1 ramus-base     median      529,482  range 526,082..567,206  spread  7.8%  p50 29us p99 47us
+  c=1 ramus-inplace  median      794,089  range 784,671..813,906  spread  3.7%  p50 18us p99 37us
+  c=1 redis          median      675,693  range 661,711..718,400  spread  8.4%  p50 24us p99 37us
+  c=1 inplace/base = 1.50   inplace/redis = 1.18   base/redis = 0.78
+  c=8 ramus-base     median      542,445  range 536,436..546,892  spread  1.9%  p50 162us p99 1188us
+  c=8 ramus-inplace  median      916,344  range 887,599..920,888  spread  3.6%  p50 106us p99 573us
+  c=8 redis          median    1,308,297  range 1,286,178..1,310,460  spread  1.9%  p50 95us p99 189us
+  c=8 inplace/base = 1.69   inplace/redis = 0.70   base/redis = 0.41

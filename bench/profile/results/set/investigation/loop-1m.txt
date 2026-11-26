@@ -1,0 +1,4 @@
+# optimize=fast link_libc=true init.gpa is SmpAllocator=false
+# sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+loop ready n=1000000 batch=100000; inserting fresh keys, restoring with in-place DEL
+loop done: 17900000 inserts, 666.4 ns/insert (timed part only)

@@ -33,6 +33,8 @@ test {
     _ = @import("tests/branch_isolation_test.zig");
     _ = @import("tests/memory_test.zig");
     _ = @import("tests/inplace_test.zig");
+    _ = @import("tests/inplace_del_test.zig");
+    _ = @import("tests/inplace_insert_test.zig");
     _ = @import("tests/resp_test.zig");
     _ = @import("tests/commands_test.zig");
     _ = @import("tests/server_test.zig");

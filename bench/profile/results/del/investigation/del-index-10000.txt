@@ -1,0 +1,20 @@
+# del_profile n=10000 del_batch=1000 probe=10000 optimize=fast reps=7
+# methodology: DEL-hit reps delete 1000 distinct keys (every 10th), then re-SET only those keys
+# keys=16B values=64B; median of 7; alloc counters cover measured ops only (no warm in counters)
+
+  UPDATE existing (Engine.set, exclusive)                 57.3 ns/op (min 56.9, max 57.8)  allocs 1.000  frees 1.000  bytes 92.0  freed 92.0
+  GET existing (Engine.get)                               16.1 ns/op (min 16.0, max 16.3)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  DEL miss (Engine.del)                                   25.7 ns/op (min 25.0, max 26.1)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  DEL hit exclusive (Engine.del, 10% batch)              255.0 ns/op (min 231.0, max 263.3)  [timing only; see alloc window]
+  DEL hit exclusive alloc window                         234.0 ns/op (single batch)          allocs 3.025  frees 4.257  bytes 601.0  freed 704.8
+  DEL hit exclusive (Index.delete+release)               231.3 ns/op (min 218.4, max 239.2)
+  DEL hit Index alloc window                           allocs 3.025  frees 4.257  bytes 601.0  freed 704.8
+  LOWER BOUND exclusive DEL (get + 1 table + entry alloc/free)    53.0 ns/op (min 52.8, max 55.1)
+  SPLIT: Index.delete only (old roots kept alive)        107.0 ns/op (min 105.1, max 126.3)
+  SPLIT: release of the superseded roots (frees)         132.8 ns/op (min 131.5, max 139.3)
+  DEL hit, fully shared root (first DEL per fork)        118.0 ns/op (min 108.6, max 135.3)  allocs 3.030  frees 0.000  bytes 604.3  freed 0.0  [B=1000 forks, 1 DEL each]
+      (for reference) deleteBranch per fork              136.7 ns/op (min 131.1, max 141.6)  [deleteBranch of a fork with 1 private path]
+  DEL hit, sustained on a fork (10% batch)               186.9 ns/op (min 182.4, max 194.0)  allocs 3.025  frees 2.350  bytes 601.0  freed 548.7
+  DEL+reSET same key pair (exclusive)                    320.8 ns/op (min 316.5, max 325.8)  allocs 7.000  frees 7.000  bytes 1252.0  freed 1252.0  [pair cost]
+
+# done liveBytes=1037208 dbsize=10000

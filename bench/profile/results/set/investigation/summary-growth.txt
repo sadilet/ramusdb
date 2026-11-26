@@ -1,0 +1,5 @@
+ids [      0,     100)   340.4 ns/insert [33.3%] allocs 2.75 frees 1.42 bytes 300 (runs 5)
+ids [    100,    1000)   249.3 ns/insert [30.8%] allocs 3.43 frees 2.12 bytes 480 (runs 5)
+ids [   1000,   10000)   288.7 ns/insert [16.5%] allocs 4.11 frees 2.88 bytes 665 (runs 5)
+ids [  10000,  100000)   409.8 ns/insert [ 9.7%] allocs 4.80 frees 3.47 bytes 848 (runs 5)
+ids [ 100000, 1000000)   555.6 ns/insert [ 2.1%] allocs 5.41 frees 4.10 bytes 1007 (runs 5)

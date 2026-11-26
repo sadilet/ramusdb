@@ -1,0 +1,21 @@
+
+engine.del: 683 self samples
+     304  44.5%  trie_index.tryDeleteInPlace
+     206  30.2%  malloc/free
+     128  18.7%  mem* (bzero/memmove/memset)
+      22   3.2%  engine.del
+      14   2.0%  mem.eql__func_22
+       8   1.2%  hash.wyhash.Wyhash.hash
+       1   0.1%  heap.c_allocator_impl.alloc
+
+engine.set: 3827 self samples
+    1357  35.5%  trie_index.insertAt
+    1071  28.0%  malloc/free
+     980  25.6%  trie_index.releaseNode
+     251   6.6%  trie_index.tryUpdateInPlace
+      98   2.6%  mem* (bzero/memmove/memset)
+      35   0.9%  hash.wyhash.Wyhash.hash
+      12   0.3%  mem.eql__func_22
+      11   0.3%  engine.set
+       5   0.1%  heap.c_allocator_impl.alloc
+       3   0.1%  trie_index.makePair

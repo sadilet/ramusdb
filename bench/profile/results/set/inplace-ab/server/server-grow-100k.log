@@ -1,0 +1,40 @@
+{"scenario": "grow-100k", "target": "base", "clients": 1, "rep": 1, "ops_per_sec": 692602.3, "p50_us": 20.095, "p99_us": 84.479, "duration_s": 0.4331, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 1, "rep": 1, "ops_per_sec": 922092.4, "p50_us": 15.039, "p99_us": 66.047, "duration_s": 0.3253, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 1, "rep": 1, "ops_per_sec": 681702.0, "p50_us": 21.119, "p99_us": 85.503, "duration_s": 0.4401, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 8, "rep": 1, "ops_per_sec": 755981.7, "p50_us": 123.391, "p99_us": 741.375, "duration_s": 0.3968, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 8, "rep": 1, "ops_per_sec": 1190452.6, "p50_us": 78.335, "p99_us": 446.463, "duration_s": 0.252, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 8, "rep": 1, "ops_per_sec": 1237618.7, "p50_us": 93.183, "p99_us": 290.815, "duration_s": 0.2424, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 1, "rep": 2, "ops_per_sec": 891374.2, "p50_us": 14.015, "p99_us": 73.215, "duration_s": 0.3366, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 1, "rep": 2, "ops_per_sec": 700685.7, "p50_us": 20.095, "p99_us": 78.335, "duration_s": 0.4282, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 1, "rep": 2, "ops_per_sec": 731810.8, "p50_us": 19.071, "p99_us": 79.359, "duration_s": 0.4099, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 8, "rep": 2, "ops_per_sec": 1190934.6, "p50_us": 77.311, "p99_us": 458.751, "duration_s": 0.2519, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 8, "rep": 2, "ops_per_sec": 1173819.1, "p50_us": 102.399, "p99_us": 311.295, "duration_s": 0.2556, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 8, "rep": 2, "ops_per_sec": 774297.5, "p50_us": 118.271, "p99_us": 782.335, "duration_s": 0.3874, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 1, "rep": 3, "ops_per_sec": 689585.4, "p50_us": 21.119, "p99_us": 77.311, "duration_s": 0.435, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 1, "rep": 3, "ops_per_sec": 728992.3, "p50_us": 19.071, "p99_us": 87.039, "duration_s": 0.4115, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 1, "rep": 3, "ops_per_sec": 927982.4, "p50_us": 14.015, "p99_us": 69.119, "duration_s": 0.3233, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 8, "rep": 3, "ops_per_sec": 1257397.7, "p50_us": 91.135, "p99_us": 311.295, "duration_s": 0.2386, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 8, "rep": 3, "ops_per_sec": 777169.9, "p50_us": 116.223, "p99_us": 806.911, "duration_s": 0.386, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 8, "rep": 3, "ops_per_sec": 1138934.9, "p50_us": 79.359, "p99_us": 485.375, "duration_s": 0.2634, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 1, "rep": 4, "ops_per_sec": 722461.6, "p50_us": 19.071, "p99_us": 84.479, "duration_s": 0.4152, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 1, "rep": 4, "ops_per_sec": 817198.2, "p50_us": 15.039, "p99_us": 61.183, "duration_s": 0.3671, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 1, "rep": 4, "ops_per_sec": 590547.7, "p50_us": 22.015, "p99_us": 85.503, "duration_s": 0.508, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 8, "rep": 4, "ops_per_sec": 762311.3, "p50_us": 122.367, "p99_us": 741.375, "duration_s": 0.3935, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 8, "rep": 4, "ops_per_sec": 1164438.1, "p50_us": 79.359, "p99_us": 471.039, "duration_s": 0.2576, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 8, "rep": 4, "ops_per_sec": 1254852.1, "p50_us": 92.159, "p99_us": 288.767, "duration_s": 0.2391, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 1, "rep": 5, "ops_per_sec": 928585.6, "p50_us": 14.015, "p99_us": 67.071, "duration_s": 0.3231, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 1, "rep": 5, "ops_per_sec": 689880.4, "p50_us": 20.095, "p99_us": 89.087, "duration_s": 0.4349, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 1, "rep": 5, "ops_per_sec": 578681.4, "p50_us": 20.095, "p99_us": 88.063, "duration_s": 0.5184, "early": true}
+{"scenario": "grow-100k", "target": "new", "clients": 8, "rep": 5, "ops_per_sec": 1158386.1, "p50_us": 79.359, "p99_us": 477.183, "duration_s": 0.259, "early": true}
+{"scenario": "grow-100k", "target": "redis", "clients": 8, "rep": 5, "ops_per_sec": 838192.5, "p50_us": 117.247, "p99_us": 446.463, "duration_s": 0.3579, "early": true}
+{"scenario": "grow-100k", "target": "base", "clients": 8, "rep": 5, "ops_per_sec": 474064.0, "p50_us": 147.455, "p99_us": 1490.943, "duration_s": 0.6328, "early": true}
+
+summary reps=5: median ops/s, spread=(max-min)/median, median window
+  grow-100k   c=1 base   median     722,462  range 578,681..731,811  spread 21.2%  p50 19us p99 84us  window 0.42s
+  grow-100k   c=1 new    median     922,092  range 817,198..928,586  spread 12.1%  p50 14us p99 67us  window 0.33s
+  grow-100k   c=1 redis  median     689,585  range 590,548..700,686  spread 16.0%  p50 21us p99 86us  window 0.43s
+  grow-100k   c=1 new/base = 1.28  base/redis = 1.05  new/redis = 1.34
+  grow-100k   c=8 base   median     762,311  range 474,064..777,170  spread 39.8%  p50 122us p99 782us  window 0.39s
+  grow-100k   c=8 new    median   1,164,438  range 1,138,935..1,190,935  spread  4.5%  p50 79us p99 471us  window 0.26s
+  grow-100k   c=8 redis  median   1,237,619  range 838,192..1,257,398  spread 33.9%  p50 93us p99 311us  window 0.24s
+  grow-100k   c=8 new/base = 1.53  base/redis = 0.62  new/redis = 0.94

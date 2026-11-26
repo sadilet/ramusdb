@@ -10,10 +10,19 @@
 //!   get(root, key) ?[]const u8
 //!   set(root, key, value) !Root  (owned reference; copies key and value; always path-copies)
 //!   tryUpdateInPlace(root, key, value) !InPlaceResult
-//!       Consuming-style update for a uniquely owned path (see trie_index.zig). The
-//!       engine uses this before `set` for existing-key writes; `set` itself stays
-//!       purely persistent so a borrowed input root remains an unchanged snapshot.
+//!       Consuming-style update for a uniquely owned path (see trie_index.zig). `set`
+//!       itself stays purely persistent so a borrowed input root remains an unchanged
+//!       snapshot.
+//!   trySetInPlace(*root, key, value) !SetInPlaceResult
+//!       Consuming write for a uniquely owned path (see trie_index.zig): replaces an
+//!       existing key (.updated) or adds a new one (.inserted) in a single walk, and
+//!       updates the caller's `Root`. `tryInsertInPlace` is the insert-only variant
+//!       (.exists for a present key). The engine tries `trySetInPlace` before `set`.
 //!   delete(root, key) !Root      (owned reference; the same version if key is absent)
+//!   tryDeleteInPlace(*root, key) !DeleteInPlaceResult
+//!       Consuming removal for a uniquely owned path (see trie_index.zig); it updates
+//!       the caller's `Root` in place. The engine tries it before `delete`; `delete`
+//!       itself stays purely persistent.
 //!   len(root) usize
 //!   retain(root)                 release(root)
 //!

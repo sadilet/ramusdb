@@ -1,0 +1,18 @@
+# optimize=fast link_libc=true init.gpa is SmpAllocator=false
+# sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+# set_profile timing n=0 batch=10 reps=2001 (rep 0 discarded) optimize=fast allocator=libc
+# keys=16B values=64B; each batch inserts fresh ids (never reused in this process); tree restored to n keys after each batch
+
+  growth from empty (Engine.set of ids 0..n, one pass; includes every table growth):
+  INSERT new key, exclusive (Engine.set)                      45.9 ns/op (min 41.6, max 591.7)  allocs 2.004  frees 0.778  bytes 136.2  freed 33.4  inplace_inserts 20010 inplace_updates 0 fallbacks 0
+  INSERT new key, persistent (Index.set + release old)        58.4 ns/op (min 41.7, max 4720.8)  allocs 2.137  frees 0.910  bytes 143.4  freed 40.6
+  SPLIT: Index.set only (old roots kept alive)                37.5 ns/op (min 25.0, max 1887.5)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  SPLIT: release of the superseded roots                      16.7 ns/op (min 8.3, max 712.5)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  INSERT new key, in place (Index.tryInsertInPlace, exclusive root)    37.5 ns/op (min 33.3, max 325.0)  allocs 2.004  frees 0.778  bytes 136.2  freed 33.4
+  INSERT new key, fully shared root (1 SET per fork)          29.2 ns/op (min 20.8, max 41.7)  allocs 2.000  frees 0.000  bytes 108.0  freed 0.0
+  INSERT new key, sustained on a fork (parent alive)          45.8 ns/op (min 37.5, max 83.3)  allocs 2.004  frees 0.778  bytes 136.2  freed 33.4
+  INSERT new key, parent after branching (fork alive)         45.8 ns/op (min 37.5, max 670.8)  allocs 2.004  frees 0.778  bytes 136.2  freed 33.4
+  INSERT new key, after dropping the fork (exclusive again)    50.0 ns/op (min 37.5, max 687.5)  allocs 2.010  frees 0.704  bytes 170.0  freed 65.1
+  MODEL lower bound, in-place insert (walk + 1 table + 1 entry)    25.0 ns/op (min 25.0, max 366.7)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0  [hypothetical, not an implementation]
+
+# done n=0 liveBytes=0 dbsize=0

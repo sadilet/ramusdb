@@ -1,0 +1,26 @@
+
+## n = 100,000  (runs: base 5, new 5)
+operation                                            base ns  spread    new ns  spread  speedup   allocs/frees/bytes/freed per op (base -> new)   in-place hit/miss/fb (new)
+GET existing (Engine.get)                               18.3      4%      18.8     12%    0.97x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+UPDATE existing (Engine.set, exclusive)                 72.4      9%      71.4     10%    1.01x   1.00/1.00/92/92 -> 1.00/1.00/92/92   -
+DEL miss (Engine.del)                                   34.2     11%      31.6     10%    1.08x   0.00/0.00/0/0 -> 0.00/0.00/0/0   (0, 700000, 0)
+DEL hit exclusive (Engine.del, 10% batch)              408.3      9%      90.7     11%    4.50x   - -> -   -
+DEL hit exclusive alloc window                         390.7     14%      96.1     15%    4.07x   3.78/5.03/805/909 -> 0.76/2.01/38/142   (10000, 0, 0)
+DEL hit exclusive (Index.delete+release)               393.9      9%     401.8      8%    0.98x   - -> -   -
+DEL hit, fully shared root (first DEL per fork)        194.4      9%     194.5      7%    1.00x   3.81/0.00/809/0 -> 3.81/0.00/809/0   (0, 0, 10000)
+DEL hit, sustained on a fork (10% batch)               341.0      8%     309.9     10%    1.10x   3.78/3.03/805/757 -> 3.31/2.56/683/635   (1727, 0, 8273)
+DEL+reSET same key pair (exclusive)                    467.8     12%     300.8      9%    1.56x   9.00/9.00/1700/1700 -> 6.00/6.00/924/924   -
+DEL drain (all keys, shrinking tree)                   368.4    204%      99.8     10%    3.69x   3.40/4.72/722/827 -> 0.69/2.01/52/158   (100000, 0, 0)
+
+## n = 1,000,000  (runs: base 5, new 5)
+operation                                            base ns  spread    new ns  spread  speedup   allocs/frees/bytes/freed per op (base -> new)   in-place hit/miss/fb (new)
+GET existing (Engine.get)                               37.2     36%      36.3     21%    1.02x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+UPDATE existing (Engine.set, exclusive)                 98.8    129%      91.8     12%    1.08x   1.00/1.00/92/92 -> 1.00/1.00/92/92   -
+DEL miss (Engine.del)                                   62.9     10%      58.6     10%    1.07x   0.00/0.00/0/0 -> 0.00/0.00/0/0   (0, 700000, 0)
+DEL hit exclusive (Engine.del, 10% batch)              731.1      8%     163.3      8%    4.48x   - -> -   -
+DEL hit exclusive alloc window                         720.5      9%     139.5     17%    5.16x   4.23/5.62/959/1065 -> 0.62/2.01/69/175   (100000, 0, 0)
+DEL hit exclusive (Index.delete+release)               710.7      8%     723.1      6%    0.98x   - -> -   -
+DEL hit, fully shared root (first DEL per fork)        467.8      8%     480.7      7%    0.97x   4.25/0.00/964/0 -> 4.25/0.00/964/0   (0, 0, 100000)
+DEL hit, sustained on a fork (10% batch)               651.7      7%     518.8      7%    1.26x   4.23/3.70/959/902 -> 3.28/2.75/710/653   (30890, 0, 69110)
+DEL+reSET same key pair (exclusive)                    691.5     14%     465.1      6%    1.49x   10.00/10.00/2068/2068 -> 6.00/6.00/1092/1092   -
+DEL drain (all keys, shrinking tree)                   682.3     47%     240.6      5%    2.84x   4.03/5.34/884/989 -> 0.70/2.01/60/165   (1000000, 0, 0)

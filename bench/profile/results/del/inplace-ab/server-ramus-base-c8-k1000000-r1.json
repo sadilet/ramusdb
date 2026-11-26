@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 7397, "workload": "del", "read_pct": 0, "clients": 8, "pipeline": 16, "keys": 1000000, "key_size": 16, "value_size": 64, "warmup_s": 1.000, "duration_s": 20.000, "seed": 1, "run_id": "delip", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": true, "termination_reason": "key_budget", "planned_duration_s": 20.000, "actual_duration_s": 1.4857, "successful_ops": 1000000,
+   "budget": {"applies": true, "key_budget": 1000000, "memory_budget_bytes": 0, "effective_key_limit": 1000000, "keys_issued": 1000000, "bytes_issued": 80000000, "limit_reached": "key_budget", "warmup_truncated": true}},
+ "warmup": {"ok_ops": 100000, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 1.000},
+ "measure": {
+  "total_ops": 1000000, "ok_ops": 1000000, "failed_ops": 0, "duration_s": 1.4857, "ops_per_sec": 673075.2, "attempted_ops_per_sec": 673075.2,
+  "by_op": {"get": {"ok": 0, "failed": 0}, "set": {"ok": 0, "failed": 0}, "del": {"ok": 1000000, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 0},
+  "error_samples": [],
+  "latency_us": {"count": 1000000, "avg": 189.954, "min": 23.000, "p50": 135.167, "p95": 528.383, "p99": 892.927, "p99_9": 1581.055, "max": 27227.000},
+  "timeline": [{"t": 1.01, "ops_per_sec": 650608.2}]
+ },
+ "client": {"threads": 8, "cpu_seconds": 0.769, "cpu_percent_of_one_core": 51.7},
+ "dataset": {"needed": true, "keys": 1000000, "populated": 1100000, "populate_failed": 0, "populate_s": 0.730, "verify_pct": 100, "verify_checked": 1000000, "verify_failed": 0, "verify_s": 0.237, "digest": "810b9c0fadfbed3f", "digest_match": true},
+ "post_verify": {"done": true, "checked": 199636, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

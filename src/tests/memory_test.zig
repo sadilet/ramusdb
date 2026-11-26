@@ -137,6 +137,7 @@ test "overwriting keys does not grow memory: superseded versions are freed" {
     const n = 1000;
     try fill(&engine, main, n);
     const live_after_fill = engine.index.stats.liveBytes();
+    const allocated_before = engine.index.stats.alloc_bytes;
 
     // Overwrite every key five times with a value of the same length.
     var kb: [32]u8 = undefined;
@@ -153,8 +154,9 @@ test "overwriting keys does not grow memory: superseded versions are freed" {
     try testing.expectEqual(c.liveBytes(), engine.index.stats.liveBytes());
     // Only the value lengths changed the size, never the number of writes.
     try testing.expect(engine.index.stats.liveBytes() < live_after_fill + n * 4);
-    // Yet a lot was allocated along the way: all of it went back.
-    try testing.expect(engine.index.stats.alloc_bytes > 10 * engine.index.stats.liveBytes());
+    // Yet a lot was allocated along the way (five fresh entries per key; the fill itself
+    // is mostly in place and no longer counts): all of it went back.
+    try testing.expect(engine.index.stats.alloc_bytes - allocated_before > 2 * engine.index.stats.liveBytes());
     try testing.expectEqual(engine.index.stats.liveAllocs(), engine.index.stats.allocs - engine.index.stats.frees);
 }
 

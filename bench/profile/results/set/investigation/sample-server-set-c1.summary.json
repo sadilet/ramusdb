@@ -1,0 +1,7 @@
+{
+ "tag": "sample-server-set-c1",
+ "server_cpu_pct_during_sample": 67.97301464562044,
+ "ops_per_sec": 539964.7,
+ "duration_s": 9.2599,
+ "early": true
+}

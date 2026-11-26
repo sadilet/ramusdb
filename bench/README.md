@@ -13,6 +13,7 @@ bench/
   conf/redis.conf       the Redis configuration used (persistence off)
   profiles/*.json       smoke | mini | quick | standard | full matrices
   tests/                correctness tests of the load generator itself
+  profile/              SET / UPDATE / DEL before-after runs, harnesses, raw results (see profile/README.md)
   build/                (generated) rbench + RamusDB binaries      -- git-ignored
   results/              (generated) one directory per benchmark run -- git-ignored
 ```
@@ -24,6 +25,49 @@ measures time with `clock_gettime`. Python is used for everything where speed is
 irrelevant: launching servers, the matrix, repetitions, metadata, reports. Neither needs a
 package manager; a C compiler (`cc`, `clang`, `gcc`) and Python 3.8+ are enough. Go was
 not installed and a Zig client would depend on the very new `std.Io` API.
+
+## Results: in-place SET and DEL
+
+Operations per second (higher is better), 1,000,000-key tree. "Before" is RamusDB without the
+in-place path for that operation (SET: before in-place insert; DEL: before in-place delete),
+"after" is the current tree. Each row ran in one session, with Redis alongside.
+
+| Workload | Clients | RamusDB before | RamusDB after | Redis |
+|---|---:|---:|---:|---:|
+| SET, new keys | 1 | 617k | 981k | 709k |
+| SET, new keys | 8 | 627k | 1,118k | 1,260k |
+| DEL | 1 | 667k | 911k | 766k |
+| DEL | 8 | 671k | 1,018k | 1,402k |
+
+With one client RamusDB is now ahead of Redis on both; with eight it is behind (SET 0.89x, DEL 0.73x).
+UPDATE of existing keys was made in-place earlier. It is not in the table: it was measured before
+and after only once, on a 100,000-key set without Redis (800k to 1,000k with 1 client, 751k to 1,522k
+with 8), and in the 1,000,000-key runs its 5 repetitions spread by 7-25%, too much to rank it against Redis.
+
+**Workload.** `rbench` (C, [`client/rbench.c`](client/rbench.c)) over loopback TCP, pipeline depth 16, 16-byte keys,
+64-byte values, a fresh server process for every run. SET: load 1,000,000 keys, then insert 1,000,000 new
+keys (every SET adds a key). DEL: load 1,000,000 keys, delete each once. Both windows end when the keys are
+used up and last 0.7-1.6 s. Each figure is the median of 5 runs; the order of the servers rotates between
+runs. The fastest and slowest of the 5 runs are 2-9% apart (Redis DEL with 8 clients: 20%).
+
+**Environment.** Apple A18 Pro (2 performance + 4 efficiency cores), 8 GB, macOS 26.6, Zig 0.17.1 `ReleaseFast`;
+Redis 8.12.0 with persistence off and one I/O thread ([`conf/redis.conf`](conf/redis.conf)). Client and servers
+share the machine.
+
+**Caveat.** These are local benchmarks on one small machine. Absolute numbers depend on the hardware and the workload
+(key and value sizes, tree size, number of clients), and a re-run on the same machine moves them by several percent.
+The in-place paths apply when a branch exclusively owns the tables it changes; a mutation on tables shared with
+another branch still copies the path ([`LIMITATIONS.md`](../LIMITATIONS.md), L66).
+
+Raw per-run JSON: [`profile/results/set/inplace-ab/server/`](profile/results/set/inplace-ab/server/) (SET) and
+[`profile/results/del/inplace-ab/`](profile/results/del/inplace-ab/) (DEL). To repeat them, and for the before/after
+setup, the index-level harnesses and the profiling tools, see [`profile/README.md`](profile/README.md):
+
+```sh
+python3 bench/ramusbench.py build                                      # rbench, once
+bench/profile/server_bench.py run grow-1m --reps 5                     # SET, current ramus-fast build and Redis
+bench/profile/server_bench.py run del-1m --reps 5                      # DEL
+```
 
 ## Quick start
 

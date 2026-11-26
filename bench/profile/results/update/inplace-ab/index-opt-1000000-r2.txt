@@ -1,0 +1,10 @@
+# compare_update label=optimized n=1000000 ops/rep=200000 optimize=fast
+UPDATE_ns_op_median 117.2
+UPDATE_ns_op_min 114.3
+UPDATE_ns_op_max 145.1
+allocs_per_update 1.000
+frees_per_update 1.000
+bytes_per_update 92.0
+in_place_updates 1600000
+in_place_fallbacks 0
+in_place_rate 1.0000

@@ -96,17 +96,27 @@ test "after the sharing branch is deleted, exclusivity returns and in-place resu
     try expectValue(&engine, main, "k", "v2");
 }
 
-test "insert of a new key never uses in-place" {
+test "insert of a new key on an exclusive path is in place; on a shared path it falls back" {
     var engine = try Engine.init(testing.allocator);
     defer engine.deinit();
 
     try engine.set(main, "a", "1");
-    const before = engine.index.stats;
+    var before = engine.index.stats;
     try engine.set(main, "b", "2");
     try testing.expectEqual(@as(usize, 0), engine.index.stats.in_place_updates - before.in_place_updates);
-    try testing.expectEqual(@as(usize, 1), engine.index.stats.in_place_fallbacks - before.in_place_fallbacks);
+    try testing.expectEqual(@as(usize, 1), engine.index.stats.in_place_inserts - before.in_place_inserts);
+    try testing.expectEqual(@as(usize, 0), engine.index.stats.in_place_fallbacks - before.in_place_fallbacks);
     try expectValue(&engine, main, "a", "1");
     try expectValue(&engine, main, "b", "2");
+
+    // Shared root: the persistent path runs and counts as a fallback.
+    try engine.createBranch("snap", main);
+    before = engine.index.stats;
+    try engine.set(main, "c", "3");
+    try testing.expectEqual(@as(usize, 0), engine.index.stats.in_place_inserts - before.in_place_inserts);
+    try testing.expectEqual(@as(usize, 1), engine.index.stats.in_place_fallbacks - before.in_place_fallbacks);
+    try testing.expect(engine.index.get(rootOf(&engine, "snap"), "c") == null);
+    try expectValue(&engine, main, "c", "3");
 }
 
 test "Index.set remains a pure snapshot API even when the root is uniquely owned" {

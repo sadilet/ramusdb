@@ -1,0 +1,7 @@
+# optimize=fast link_libc=true init.gpa is SmpAllocator=false
+# sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+  Wyhash 16 B key (hash alone, key formatting subtracted)  6.12 ns  (with formatting 13.88, formatting alone 7.77)
+  entry-sized block: alloc 92 B + copy key/value + free (hot, same block)  23.8 ns
+  table-sized block: alloc 64 B + fill + free (hot, same block)  24.0 ns
+  table-sized block: alloc 64 B + fill, 500k kept live  11.2 ns;  free of those (in allocation order)  10.8 ns
+  entry-sized block: alloc 92 B + copy, 500k kept live  11.3 ns;  free of those (in allocation order)  10.9 ns

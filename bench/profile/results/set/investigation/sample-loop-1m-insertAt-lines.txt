@@ -1,0 +1,13 @@
+trie_index.insertAt self samples under engine.set: 1357
+  562  41.4%  line 755: copyRetain(dst[0..pos], src[0..pos]);
+  402  29.6%  line 757: copyRetain(dst[pos + 1 ..], src[pos + 1 ..]);
+  103   7.6%  line 756: dst[pos] = replacement;
+   75   5.5%  line 724: copyRetain(dst[0..pos], src[0..pos]);
+   74   5.5%  line 0: ?
+   70   5.2%  line 726: copyRetain(dst[pos + 1 ..], src[pos..]);
+   17   1.3%  line 732: const new = try self.allocNode(n);
+   12   0.9%  line 749: const child = try self.insertAt(existing.node(), level + 1, h, entry, added);
+   10   0.7%  line 719: if (old_bits & bit == 0) {
+    9   0.7%  line 710: fn insertAt(self: *TrieIndex, old: ?*Node, level: u32, h: u64, entry: *Entry, added: *bool) Allocator.Error!*Node {
+    6   0.4%  line 753: new.bits = old_bits;
+    4   0.3%  line 721: const new = try self.allocNode(n + 1);

@@ -1,0 +1,591 @@
+Analysis of sampling ramusdb-server (pid 29608) every 1 millisecond
+Process:         ramusdb-server [29608]
+Path:            /Users/USER/*/ramusdb-server
+Load Address:    0x102cac000
+Identifier:      ramusdb-server
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  python3.10 [29582]
+Target Type:     live task
+
+Date/Time:       2026-11-27 01:17:59.803 +0200
+Launch Time:     2026-11-27 01:17:57.165 +0200
+OS Version:      macOS 26.6 (25G72)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         23.3M
+Physical footprint (peak):  131.6M
+Idle exit:                  untracked
+----
+
+Call graph:
+    1612 Thread_226821   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1612 start  (in dyld) + 6992  [0x18046c4e4]
+    +   1612 main  (in ramusdb-server) + 820  [0x102cb18ec]  start.zig:754
+    +     1612 server_main.main  (in ramusdb-server) + 5660  [0x102caed84]  server_main.zig:65
+    +       1612 Io.Threaded.netAcceptPosix  (in ramusdb-server) + 124  [0x102ce9d08]  Threaded.zig:12890
+    +         1612 __accept  (in libsystem_kernel.dylib) + 8  [0x1807fc6cc]
+    1612 Thread_226849
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   434 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 434 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   :   434 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   199 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 199 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   199 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     199 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   116 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 116 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   116 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     116 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   32 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 10 server.commands.cmdDel  (in ramusdb-server) + 900,444,...  [0x102cf3e30,0x102cf3c68,...]  commands.zig:108
+    +     !   : 6 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260  [0x180659040]
+    +     !   : | 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 336  [0x180653aa0]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    +     !   : | + 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18065ab80]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    +     !   : | +   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 208  [0x18065b9b8]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 424  [0x18065a848]
+    +     !   : 6 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 6 _xzm_free  (in libsystem_malloc.dylib) + 1232,120,...  [0x1806545e8,0x180654190,...]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 120,808  [0x180654190,0x180654440]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : |   1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 0  [0x18066b870]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : | 1 mem.eql__func_130  (in ramusdb-server) + 0  [0x102ccd088]  mem.zig:803
+    +     !   : | 1 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : |   1 mem.eql__func_130  (in ramusdb-server) + 56  [0x102ccd0c0]  mem.zig:803
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 76  [0x102cc9204]  wyhash.zig:182
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1496  [0x102cf4084]  commands.zig:108
+    +     !   : | 1 _platform_memmove  (in libsystem_platform.dylib) + 436  [0x180841514]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1524  [0x102cf40a0]  commands.zig:108
+    +     !   : | 1 _platform_memmove  (in libsystem_platform.dylib) + 428  [0x18084150c]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 580  [0x18065435c]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+    +     !   :   1 server.resp.writeInteger  (in ramusdb-server) + 40  [0x102ced694]  resp.zig:260
+    +     !   22 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 22 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   22 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     22 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    +     !   9 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !   : 9 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !   :   9 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    +     !   6 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 780,1084,...  [0x102cea984,0x102ceaab4,...]  Io.zig:1389
+    +     !   1 server.commands.cmdDel  (in ramusdb-server) + 168  [0x102cf3b54]  commands.zig:0
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226850
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   464 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 463 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   : | 463 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   : 1 Io.Threaded.operate  (in ramusdb-server) + 2556  [0x102ce70b4]  Threaded.zig:0
+    +     !   169 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 169 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   169 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     169 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   110 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 110 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   109 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :   | 109 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   :   1 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1023
+    +     !   34 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 12 server.commands.cmdDel  (in ramusdb-server) + 900,428,...  [0x102cf3e30,0x102cf3c58,...]  commands.zig:108
+    +     !   : 8 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260,284  [0x180659040,0x180659058]
+    +     !   : | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    +     !   : | + ! 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 208  [0x18065b9b8]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    +     !   : | +   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588  [0x18065adcc]
+    +     !   : | 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 188  [0x180653218]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 352  [0x18065a800]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 692,960  [0x1806543cc,0x1806544d8]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : |   1 __bzero  (in libsystem_platform.dylib) + 0  [0x180841030]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1524  [0x102cf40a0]  commands.zig:108
+    +     !   : | 1 DYLD-STUB$$memcpy  (in ramusdb-server) + 4  [0x102cf92c8]
+    +     !   : | 1 _platform_memmove  (in libsystem_platform.dylib) + 204  [0x18084142c]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 304,996  [0x180654248,0x1806544fc]
+    +     !   : 1 _xzm_free  (in libsystem_malloc.dylib) + 1568  [0x180654738]
+    +     !   : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18065a9d0]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 148  [0x102cf3b40]  commands.zig:0
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102cc9354]  wyhash.zig:195
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : | 1 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : |   1 mem.eql__func_130  (in ramusdb-server) + 240  [0x102ccd178]  mem.zig:803
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : |   1 __bzero  (in libsystem_platform.dylib) + 0  [0x180841030]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+    +     !   :   1 server.resp.writeInteger  (in ramusdb-server) + 148  [0x102ced700]  resp.zig:260
+    +     !   :     1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 316  [0x102cdba40]  Writer.zig:1694
+    +     !   :       1 _platform_memmove  (in libsystem_platform.dylib) + 444  [0x18084151c]
+    +     !   26 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 26 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   26 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     26 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    +     !   9 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !   : 9 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !   :   9 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    +     !   7 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 1088,1020,...  [0x102ceaab8,0x102ceaa74,...]  Io.zig:1389
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226851
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   423 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 423 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   :   423 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   172 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 172 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   172 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     172 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   142 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 142 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   142 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     142 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   44 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 16 server.commands.cmdDel  (in ramusdb-server) + 444,900,...  [0x102cf3c68,0x102cf3e30,...]  commands.zig:108
+    +     !   : 9 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 6 _xzm_free  (in libsystem_malloc.dylib) + 352,636,...  [0x180654278,0x180654394,...]
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : | + 2 __bzero  (in libsystem_platform.dylib) + 0  [0x180841030]
+    +     !   : | 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102cf9630]
+    +     !   : 8 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260,284  [0x180659040,0x180659058]
+    +     !   : | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    +     !   : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 188  [0x18065ac3c]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1904  [0x18065b6ec]
+    +     !   : | 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x180653950]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 560  [0x18065a8d0]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : | 3 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : |   3 mem.eql__func_130  (in ramusdb-server) + 56,216,...  [0x102ccd0c0,0x102ccd160,...]  mem.zig:803
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1496  [0x102cf4084]  commands.zig:108
+    +     !   : | 2 _platform_memmove  (in libsystem_platform.dylib) + 420,436  [0x180841504,0x180841514]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 580,780  [0x18065435c,0x180654424]
+    +     !   : 1 _xzm_free  (in libsystem_malloc.dylib) + 1380  [0x18065467c]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102cc9354]  wyhash.zig:195
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 268  [0x102cf3bb8]  commands.zig:108
+    +     !   : | 1 server.commands.cmdDel  (in ramusdb-server) + 268  [0x102cf3bb8]  commands.zig:108
+    +     !   : |   1 mem.eql__func_130  (in ramusdb-server) + 56  [0x102ccd0c0]  mem.zig:803
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+    +     !   :   1 server.resp.writeInteger  (in ramusdb-server) + 148  [0x102ced700]  resp.zig:260
+    +     !   :     1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 0  [0x102cdb904]  Writer.zig:1641
+    +     !   22 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 22 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   22 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     22 __sendmsg  (in libsystem_kernel.dylib) + 8  [0x1807f9980]
+    +     !   9 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !   : 9 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !   :   9 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    +     !   7 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848,912,...  [0x102cea9c8,0x102ceaa08,...]  Io.zig:1389
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226852
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   451 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 451 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   :   451 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   154 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 154 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   154 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     154 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   131 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 131 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   131 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     131 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   34 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 12 server.commands.cmdDel  (in ramusdb-server) + 984,900,...  [0x102cf3e84,0x102cf3e30,...]  commands.zig:108
+    +     !   : 7 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 5 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,260,...  [0x180659058,0x180659040,...]
+    +     !   : | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : |   2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 328  [0x18065b0c4]
+    +     !   : 4 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 3 _xzm_free  (in libsystem_malloc.dylib) + 260,196  [0x18065421c,0x1806541dc]
+    +     !   : | 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102cf9630]
+    +     !   : 4 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 3 _xzm_free  (in libsystem_malloc.dylib) + 1240,564  [0x1806545f0,0x18065434c]
+    +     !   : | 1 _free  (in libsystem_malloc.dylib) + 28  [0x180663cec]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+    +     !   : | 3 _xzm_free  (in libsystem_malloc.dylib) + 320,656,...  [0x180654258,0x1806543a8,...]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 52  [0x102cc91ec]  wyhash.zig:181
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102cc9354]  wyhash.zig:195
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1496  [0x102cf4084]  commands.zig:108
+    +     !   : | 1 _platform_memmove  (in libsystem_platform.dylib) + 436  [0x180841514]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+    +     !   :   1 server.resp.writeInteger  (in ramusdb-server) + 148  [0x102ced700]  resp.zig:260
+    +     !   :     1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 180  [0x102cdb9b8]  Writer.zig:1664
+    +     !   27 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 27 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   27 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     27 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    +     !   11 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 1084,1372,...  [0x102ceaab4,0x102ceabd4,...]  Io.zig:1389
+    +     !   10 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !   : 10 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !   :   10 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    +     !   1 server.commands.cmdDel  (in ramusdb-server) + 168  [0x102cf3b54]  commands.zig:0
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226853
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   471 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 471 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   :   471 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   155 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 155 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   155 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     155 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   116 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 116 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   116 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     116 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   35 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 10 server.commands.cmdDel  (in ramusdb-server) + 444,800,...  [0x102cf3c68,0x102cf3dcc,...]  commands.zig:108
+    +     !   : 7 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,260  [0x180659058,0x180659040]
+    +     !   : | 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 324  [0x180653a94]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    +     !   : | + 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 128  [0x18065ac00]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    +     !   : | +   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 992  [0x18065af60]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 388  [0x18065a824]
+    +     !   : 6 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 5 _xzm_free  (in libsystem_malloc.dylib) + 196,320,...  [0x1806541dc,0x180654258,...]
+    +     !   : | 1 _xzm_xzone_madvise_batch  (in libsystem_malloc.dylib) + 456  [0x18065c098]
+    +     !   : |   1 xzm_reclaim_mark_free_locked  (in libsystem_malloc.dylib) + 232  [0x18063b9dc]
+    +     !   : |     1 mach_vm_reclaim_ring_resize  (in libsystem_kernel.dylib) + 88  [0x180806fc4]
+    +     !   : |       1 mach_vm_deferred_reclamation_buffer_resize  (in libsystem_kernel.dylib) + 140  [0x18081c500]
+    +     !   : |         1 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x1808065a4]
+    +     !   : |           1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1807f3c34]
+    +     !   : 4 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 300,656  [0x180654244,0x1806543a8]
+    +     !   : | 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x18065c9f8]
+    +     !   : | + 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44  [0x18065b870]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : |   1 __bzero  (in libsystem_platform.dylib) + 0  [0x180841030]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 684,780  [0x1806543c4,0x180654424]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : |   1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x180841144]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 0  [0x102cc91b8]  wyhash.zig:178
+    +     !   : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 60  [0x102cc91f4]  wyhash.zig:182
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : | 2 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   : |   1 mem.eql__func_130  (in ramusdb-server) + 284  [0x102ccd1a4]  mem.zig:0
+    +     !   : |   1 mem.eql__func_130  (in ramusdb-server) + 256  [0x102ccd188]  mem.zig:803
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+    +     !   :   1 server.resp.writeInteger  (in ramusdb-server) + 216  [0x102ced744]  resp.zig:260
+    +     !   :     1 _platform_memmove  (in libsystem_platform.dylib) + 452  [0x180841524]
+    +     !   20 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 20 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   20 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     20 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    +     !   15 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 1084,5076,...  [0x102ceaab4,0x102ceba4c,...]  Io.zig:1389
+    +     !   7 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !     7 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !       7 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226854
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   471 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 471 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   :   471 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   158 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 158 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   158 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     158 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   126 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 126 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   126 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     126 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   36 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 13 server.commands.cmdDel  (in ramusdb-server) + 444,900,...  [0x102cf3c68,0x102cf3e30,...]  commands.zig:108
+    +     !   : 6 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 3 _xzm_free  (in libsystem_malloc.dylib) + 580,992,...  [0x18065435c,0x1806544f8,...]
+    +     !   : | 1 _free  (in libsystem_malloc.dylib) + 36  [0x180663cf4]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : | + 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18066b87c]
+    +     !   : | 1 _xzm_xzone_madvise_batch  (in libsystem_malloc.dylib) + 456  [0x18065c098]
+    +     !   : |   1 xzm_reclaim_mark_free_locked  (in libsystem_malloc.dylib) + 232  [0x18063b9dc]
+    +     !   : |     1 mach_vm_reclaim_ring_resize  (in libsystem_kernel.dylib) + 88  [0x180806fc4]
+    +     !   : |       1 mach_vm_deferred_reclamation_buffer_resize  (in libsystem_kernel.dylib) + 140  [0x18081c500]
+    +     !   : |         1 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x1808065a4]
+    +     !   : |           1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1807f3c34]
+    +     !   : 5 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : | + 2 _platform_memset  (in libsystem_platform.dylib) + 180,188  [0x180841144,0x18084114c]
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 0,800  [0x180654118,0x180654438]
+    +     !   : | 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102cf9630]
+    +     !   : 4 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x180653230]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    +     !   : | +   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 84  [0x18065abd4]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 416  [0x18065a840]
+    +     !   : | 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260  [0x180659040]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1524  [0x102cf40a0]  commands.zig:108
+    +     !   : | 3 _platform_memmove  (in libsystem_platform.dylib) + 436,24  [0x180841514,0x180841378]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+    +     !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 120,336  [0x180654190,0x180654268]
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 268  [0x102cf3bb8]  commands.zig:108
+    +     !   : | 1 mem.eql__func_130  (in ramusdb-server) + 40  [0x102ccd0b0]  mem.zig:803
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 324  [0x102cf3bf0]  commands.zig:108
+    +     !   : | 1 engine.trie_index.defaultHash  (in ramusdb-server) + 0  [0x102cf6ea0]  trie_index.zig:71
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   :   1 server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+    +     !   :     1 mem.eql__func_130  (in ramusdb-server) + 260  [0x102ccd18c]  mem.zig:803
+    +     !   20 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 20 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   20 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     20 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    +     !   5 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !   : 5 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !   :   5 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    +     !   3 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 1076,1104,...  [0x102ceaaac,0x102ceaac8,...]  Io.zig:1389
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226855
+    + 1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    +   1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    +     819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+    +     ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+    +     !   484 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+    +     !   : 484 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+    +     !   :   484 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    +     !   144 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+    +     !   : 144 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   144 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     144 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   116 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+    +     !   : 116 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+    +     !   :   116 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+    +     !   :     116 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    +     !   31 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+    +     !   : 12 server.commands.cmdDel  (in ramusdb-server) + 444,800,...  [0x102cf3c68,0x102cf3dcc,...]  commands.zig:108
+    +     !   : 5 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+    +     !   : | 5 _xzm_free  (in libsystem_malloc.dylib) + 172,780,...  [0x1806541c4,0x180654424,...]
+    +     !   : 4 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+    +     !   : | 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,312  [0x180659058,0x180659074]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    +     !   : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    +     !   : | +   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18065b988]
+    +     !   : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 28  [0x18065a6bc]
+    +     !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+    +     !   : | 1 _free  (in libsystem_malloc.dylib) + 76  [0x180663d1c]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    +     !   : | + 1 _platform_memset  (in libsystem_platform.dylib) + 112  [0x180841100]
+    +     !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 800  [0x180654438]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+    +     !   : | 2 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102cc9354]  wyhash.zig:195
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1496  [0x102cf4084]  commands.zig:108
+    +     !   : | 2 _platform_memmove  (in libsystem_platform.dylib) + 12,436  [0x18084136c,0x180841514]
+    +     !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+    +     !   : | 1 server.resp.writeInteger  (in ramusdb-server) + 148  [0x102ced700]  resp.zig:260
+    +     !   : | + 1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 24  [0x102cdb91c]  Writer.zig:1641
+    +     !   : | 1 server.resp.writeInteger  (in ramusdb-server) + 128  [0x102ced6ec]  resp.zig:260
+    +     !   : 1 server.commands.cmdDel  (in ramusdb-server) + 324  [0x102cf3bf0]  commands.zig:108
+    +     !   :   1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 0  [0x102cc91b8]  wyhash.zig:178
+    +     !   30 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+    +     !   : 30 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+    +     !   :   30 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+    +     !   :     30 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    +     !   8 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 1344,1084,...  [0x102ceabb8,0x102ceaab4,...]  Io.zig:1389
+    +     !   6 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+    +     !     6 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+    +     !       6 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    +     793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+    +       793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    1612 Thread_226856
+      1612 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+        1612 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+          819 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+          ! 819 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+          !   450 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+          !   : 450 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+          !   :   450 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+          !   197 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+          !   : 197 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+          !   :   197 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+          !   :     197 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+          !   100 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+          !   : 100 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+          !   :   100 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+          !   :     100 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+          !   36 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+          !   : 12 server.commands.cmdDel  (in ramusdb-server) + 900,800,...  [0x102cf3e30,0x102cf3dcc,...]  commands.zig:108
+          !   : 10 server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+          !   : | 8 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260,88,...  [0x180659040,0x180658f94,...]
+          !   : | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+          !   : |   2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 60,328  [0x18065afb8,0x18065b0c4]
+          !   : 4 server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+          !   : | 4 _xzm_free  (in libsystem_malloc.dylib) + 352,28,...  [0x180654278,0x180654134,...]
+          !   : 3 server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+          !   : | 2 _xzm_free  (in libsystem_malloc.dylib) + 172,220  [0x1806541c4,0x1806541f4]
+          !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+          !   : |   1 _platform_memset  (in libsystem_platform.dylib) + 176  [0x180841140]
+          !   : 2 server.commands.cmdDel  (in ramusdb-server) + 148  [0x102cf3b40]  commands.zig:0
+          !   : 2 server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+          !   : | 1 server.resp.writeInteger  (in ramusdb-server) + 0  [0x102ced66c]  resp.zig:259
+          !   : | 1 server.resp.writeInteger  (in ramusdb-server) + 148  [0x102ced700]  resp.zig:260
+          !   : |   1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 316  [0x102cdba40]  Writer.zig:1694
+          !   : |     1 _platform_memmove  (in libsystem_platform.dylib) + 12  [0x18084136c]
+          !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1524  [0x102cf40a0]  commands.zig:108
+          !   : | 1 _platform_memmove  (in libsystem_platform.dylib) + 436  [0x180841514]
+          !   : 1 server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+          !   : | 1 _xzm_free  (in libsystem_malloc.dylib) + 580  [0x18065435c]
+          !   : 1 server.commands.cmdGet  (in ramusdb-server) + 220  [0x102cf6110]  commands.zig:90
+          !   23 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+          !   : 23 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+          !   :   23 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+          !   :     23 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+          !   9 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 988,1084,...  [0x102ceaa54,0x102ceaab4,...]  Io.zig:1389
+          !   4 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+          !     4 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+          !       4 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+          793 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+            793 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+
+Total number in stack (recursive counted multiple, when >=5):
+        24       __ulock_wait2  (in libsystem_kernel.dylib) + 0  [0x180801c90]
+        23       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x180654118]
+        16       Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102cb2c74]  Threaded.zig:1011
+        16       Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102ce7290]  Threaded.zig:2566
+        11       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x180841360]
+        10       _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+        10       server.commands.cmdDel  (in ramusdb-server) + 828  [0x102cf3de8]  commands.zig:108
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 0  [0x102cea678]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102cec104]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102cec5d4]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102cec644]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102cec674]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102cec690]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102cea9c8]  Io.zig:1389
+        8       Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102ce83f0]  Threaded.zig:555
+        8       Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102ce7138]  Threaded.zig:2580
+        8       Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102ce6ec8]  Threaded.zig:2638
+        8       Io.Threaded.operate  (in ramusdb-server) + 812  [0x102ce69e4]  Threaded.zig:2629
+        8       Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102ceca1c]  net.zig:1460
+        8       Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102ce7f10]  Thread.zig:753
+        8       Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 424  [0x102ce7f70]  Thread.zig:753
+        8       __recvmsg  (in libsystem_kernel.dylib) + 0  [0x1807f87c4]
+        8       __sendmsg  (in libsystem_kernel.dylib) + 0  [0x1807f9978]
+        8       __ulock_wake  (in libsystem_kernel.dylib) + 0  [0x1807f5bc4]
+        8       _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+        8       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+        8       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0  [0x180658f3c]
+        8       mem.eql__func_130  (in ramusdb-server) + 0  [0x102ccd088]  mem.zig:803
+        8       server.commands.cmdDel  (in ramusdb-server) + 0  [0x102cf3aac]  commands.zig:108
+        8       server.commands.cmdDel  (in ramusdb-server) + 1252  [0x102cf3f90]  commands.zig:108
+        8       server.commands.cmdDel  (in ramusdb-server) + 1616  [0x102cf40fc]  commands.zig:108
+        8       server.commands.cmdDel  (in ramusdb-server) + 1848  [0x102cf41e4]  commands.zig:108
+        8       thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+        7       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 0  [0x18065a6a0]
+        7       server.commands.cmdDel  (in ramusdb-server) + 1908  [0x102cf4220]  commands.zig:112
+        6       _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18065ab80]
+        6       server.commands.cmdDel  (in ramusdb-server) + 1752  [0x102cf4184]  commands.zig:108
+        6       server.commands.cmdDel  (in ramusdb-server) + 88  [0x102cf3b04]  commands.zig:108
+        5       server.resp.writeInteger  (in ramusdb-server) + 148  [0x102ced700]  resp.zig:260
+
+Sort by top of stack, same collapsed (when >= 5):
+        __ulock_wait2  (in libsystem_kernel.dylib)        8648
+        __recvmsg  (in libsystem_kernel.dylib)        3647
+        __accept  (in libsystem_kernel.dylib)        1612
+        __sendmsg  (in libsystem_kernel.dylib)        190
+        server.commands.cmdDel  (in ramusdb-server)        102
+        Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server)        66
+        _xzm_free  (in libsystem_malloc.dylib)        61
+        __ulock_wake  (in libsystem_kernel.dylib)        59
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        29
+        _platform_memmove  (in libsystem_platform.dylib)        15
+        mem.eql__func_130  (in ramusdb-server)        11
+        hash.wyhash.Wyhash.hash  (in ramusdb-server)        10
+        _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib)        7
+        _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        6
+        __bzero  (in libsystem_platform.dylib)        5
+        _platform_memset  (in libsystem_platform.dylib)        5
+        _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        5
+
+Binary Images:
+       0x102cac000 -        0x102d05067 +ramusdb-server (0) <42A54A20-569F-3BB5-94C9-842593F658BF> /Users/*/ramusdb-server
+       0x1803c4000 -        0x180416b4b  libobjc.A.dylib (951.7) <40277974-D20C-3EC8-B25C-43AE30D8CC60> /usr/lib/libobjc.A.dylib
+       0x180417000 -        0x18044bd58  libdyld.dylib (1387) <634959D0-592E-349C-B549-B91F2FF09858> /usr/lib/system/libdyld.dylib
+       0x18044c000 -        0x1804ff4ff  dyld (1.0.0 - 1387) <DF42DD9D-AD11-33A7-8849-9AD5DF30A274> /usr/lib/dyld
+       0x180500000 -        0x180503228  libsystem_blocks.dylib (96) <A712B95E-BCEE-3F12-9F9B-58E6C2060E53> /usr/lib/system/libsystem_blocks.dylib
+       0x180504000 -        0x18055855f  libxpc.dylib (3102.160.5) <40BBE226-77D4-332E-9DA8-F0B5BACFB86D> /usr/lib/system/libxpc.dylib
+       0x180559000 -        0x1805799ff  libsystem_trace.dylib (1861.160.4) <E043667E-AD01-3228-837F-A381F32F2B30> /usr/lib/system/libsystem_trace.dylib
+       0x18057a000 -        0x1806285f7  libcorecrypto.dylib (1922.160.10) <D54389FC-4078-370D-A863-9FEF16E00DFD> /usr/lib/system/libcorecrypto.dylib
+       0x180629000 -        0x180679257  libsystem_malloc.dylib (812.160.5) <971CDCFE-4D20-300E-A1D6-EC8672FDD258> /usr/lib/system/libsystem_malloc.dylib
+       0x18067a000 -        0x1806c123f  libdispatch.dylib (1542.160.2) <243E06A0-7BFF-3C3F-8A9B-D7732729B361> /usr/lib/system/libdispatch.dylib
+       0x1806c2000 -        0x1806c4ffb  libsystem_featureflags.dylib (103) <5E7CDBD5-44AB-34C0-A0F5-FC72F6116CDC> /usr/lib/system/libsystem_featureflags.dylib
+       0x1806c5000 -        0x1807461e7  libsystem_c.dylib (1752.160.4) <FDC4E366-5C14-3A1E-BC35-D933D28CDCF3> /usr/lib/system/libsystem_c.dylib
+       0x180747000 -        0x1807d7ae7  libc++.1.dylib (2100.43) <C6DC2145-7B94-3E01-ADE5-96A6C2D078BC> /usr/lib/libc++.1.dylib
+       0x1807d8000 -        0x1807f275f  libc++abi.dylib (2100.43) <DDE77B06-5E25-380B-85B7-BA1A27D09021> /usr/lib/libc++abi.dylib
+       0x1807f3000 -        0x1808302e7  libsystem_kernel.dylib (12377.161.13) <7CFB3A10-ADB2-32C4-99B5-922A111B3224> /usr/lib/system/libsystem_kernel.dylib
+       0x180831000 -        0x18083db3b  libsystem_pthread.dylib (539.100.4) <12342372-0084-37A5-9EA6-2E4DC940C685> /usr/lib/system/libsystem_pthread.dylib
+       0x18083e000 -        0x180846963  libsystem_platform.dylib (375.120.2) <4C6BD0FE-25F2-38D8-BE5C-24DAC1DEDCFB> /usr/lib/system/libsystem_platform.dylib
+       0x180847000 -        0x1808766eb  libsystem_info.dylib (600) <7402662E-F235-3F48-BB65-F64C8CF0F2BB> /usr/lib/system/libsystem_info.dylib
+       0x184814000 -        0x18481de5f  libsystem_darwin.dylib (1752.160.4) <A095E4FE-0EE1-34DF-B00A-7D349FBC55E0> /usr/lib/system/libsystem_darwin.dylib
+       0x184c7f000 -        0x184c911b6  libsystem_notify.dylib (348.160.3) <F9B1BAFF-4D09-3A1F-839B-189C21EB5FBB> /usr/lib/system/libsystem_notify.dylib
+       0x186f50000 -        0x186f6af7b  libsystem_networkextension.dylib (2226.160.6) <01D14A9E-16DC-372C-8AA8-CC7AD39E797F> /usr/lib/system/libsystem_networkextension.dylib
+       0x186fed000 -        0x187004fdf  libsystem_asl.dylib (406) <FF57F6FA-F3A1-343D-815D-57B769D31445> /usr/lib/system/libsystem_asl.dylib
+       0x188ba6000 -        0x188bae387  libsystem_symptoms.dylib (2169.160.3) <CE07A0DF-31B6-3528-B7CE-91CAD89AA519> /usr/lib/system/libsystem_symptoms.dylib
+       0x18ce4b000 -        0x18ce835b7  libsystem_containermanager.dylib (725.160.3) <2E14025A-52C2-361D-8A8F-5DD45825A2C9> /usr/lib/system/libsystem_containermanager.dylib
+       0x18e25d000 -        0x18e2615d7  libsystem_configuration.dylib (1405.160.3) <A14ED142-2F56-33A6-A23C-EEB8417DC90E> /usr/lib/system/libsystem_configuration.dylib
+       0x18e262000 -        0x18e26899f  libsystem_sandbox.dylib (2680.160.6) <6592D3CE-38C6-3C08-9EA5-75D64F37993F> /usr/lib/system/libsystem_sandbox.dylib
+       0x18f8bd000 -        0x18f8c01fb  libquarantine.dylib (196.160.2) <78C5B827-8152-358D-90E9-B02F02A68B17> /usr/lib/system/libquarantine.dylib
+       0x19005c000 -        0x190062d03  libsystem_coreservices.dylib (191.5.1) <F335DA14-69E8-336E-85A3-11EE239255F0> /usr/lib/system/libsystem_coreservices.dylib
+       0x1905eb000 -        0x190628a77  libsystem_m.dylib (3312.100.1) <3739A40F-2C17-3503-92D6-098141E56E89> /usr/lib/system/libsystem_m.dylib
+       0x19062a000 -        0x19062d527  libmacho.dylib (1387) <3E43AF47-AD89-3BB4-82B9-A9533F4334DF> /usr/lib/system/libmacho.dylib
+       0x190647000 -        0x1906543a7  libcommonCrypto.dylib (600035) <72D94140-1281-3886-971B-37C810403C03> /usr/lib/system/libcommonCrypto.dylib
+       0x190655000 -        0x19065eca3  libunwind.dylib (2100.2) <B21A1015-83D4-31D8-BA41-88688962D9A6> /usr/lib/system/libunwind.dylib
+       0x190667000 -        0x190671bef  libcopyfile.dylib (240.160.2.0.1) <58F425CF-7D4F-34FD-9620-706A2A7F8BDC> /usr/lib/system/libcopyfile.dylib
+       0x190672000 -        0x190675987  libcompiler_rt.dylib (103.3) <D60A9B54-A909-3FD5-93B9-3F38BE0A2BE8> /usr/lib/system/libcompiler_rt.dylib
+       0x190676000 -        0x19067a78b  libsystem_collections.dylib (1752.160.4) <BDA28F78-F479-3C22-B9C7-4ABCB6801592> /usr/lib/system/libsystem_collections.dylib
+       0x19067b000 -        0x19067e4cf  libsystem_secinit.dylib (168.100.7) <C85AF062-AA9B-35BB-904C-C055B2C21602> /usr/lib/system/libsystem_secinit.dylib
+       0x19067f000 -        0x190681bf7  libremovefile.dylib (85.100.6) <DA9C2B48-7A9C-32EA-888D-6C7AEB5250E6> /usr/lib/system/libremovefile.dylib
+       0x190682000 -        0x190682f27  libkeymgr.dylib (31) <18EFA1CE-C535-3EAC-BC2C-7955593B7382> /usr/lib/system/libkeymgr.dylib
+       0x190683000 -        0x19068be37  libsystem_dnssd.dylib (2881.160.4) <2C4C3043-008E-3BD8-BC29-AB9AD235DBA9> /usr/lib/system/libsystem_dnssd.dylib
+       0x19068c000 -        0x19069109b  libcache.dylib (95) <EA7C2E0B-52BF-3D45-9A33-38F54A535452> /usr/lib/system/libcache.dylib
+       0x190692000 -        0x190693ce3  libSystem.B.dylib (1356) <4CC4CAD6-45A6-361E-9343-DE636A0B5C02> /usr/lib/libSystem.B.dylib
+       0x28463b000 -        0x284642349  libRosetta.dylib (367.9) <F41D814B-FE1F-311A-A778-5F0699628188> /usr/lib/libRosetta.dylib
+       0x28624e000 -        0x286251a4b  libsystem_darwindirectory.dylib (122) <6C03D78B-BFAB-3C7A-B713-50881791EE08> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x286252000 -        0x28625c39b  libsystem_eligibility.dylib (319.160.17) <A279E124-8499-3FFC-A788-655070028F97> /usr/lib/system/libsystem_eligibility.dylib
+       0x28625d000 -        0x28626488b  libsystem_sanitizers.dylib (26.1) <C92FAEE5-DAED-3340-96B3-0C42B005ADF9> /usr/lib/system/libsystem_sanitizers.dylib
+       0x286265000 -        0x286265bb7  libsystem_trial.dylib (474.2.18.2) <2FF186A6-F448-38CD-9A30-8B5B1AEFCA10> /usr/lib/system/libsystem_trial.dylib

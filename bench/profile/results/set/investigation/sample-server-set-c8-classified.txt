@@ -1,0 +1,20 @@
+threads in sample: 9; connection threads: 8; samples per connection thread: [2942, 2942, 2942, 2942, 2942, 2942, 2942, 2942]
+connection-thread self samples: 23536
+    16419  69.8%  mutex wait (parked)
+     4209  17.9%  recv (waiting for the client)
+      767   3.3%  malloc/free
+      747   3.2%  index: insertAt
+      539   2.3%  send
+      448   1.9%  index: releaseNode
+      114   0.5%  other: __ulock_wake
+      107   0.5%  other: server.commands.cmdSet
+       69   0.3%  other: Io.Group.concurrent__func_43.TypeErased.start
+       52   0.2%  mem* (copy/zero)
+       26   0.1%  hash / key compare
+        9   0.0%  other: server.resp.writeLine
+        9   0.0%  other: Io.Threaded.operate
+        8   0.0%  other: Io.Threaded.futexWait
+        5   0.0%  other: heap.c_allocator_impl.alloc
+        3   0.0%  index: makePair
+
+connection-thread time: mutex-parked 69.8%  recv 17.9%  send 2.3%  index+allocator compute 8.7%  other (parse/format/dispatch) 1.4%

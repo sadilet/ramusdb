@@ -1,0 +1,40 @@
+{"scenario": "update-1m", "target": "base", "clients": 1, "rep": 1, "ops_per_sec": 843299.2, "p50_us": 17.023, "p99_us": 45.055, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 1, "rep": 1, "ops_per_sec": 865678.4, "p50_us": 17.023, "p99_us": 34.047, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 1, "rep": 1, "ops_per_sec": 671550.4, "p50_us": 23.039, "p99_us": 39.167, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 8, "rep": 1, "ops_per_sec": 1086084.8, "p50_us": 83.455, "p99_us": 491.519, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 8, "rep": 1, "ops_per_sec": 1087355.2, "p50_us": 83.455, "p99_us": 495.615, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 8, "rep": 1, "ops_per_sec": 1151566.4, "p50_us": 109.055, "p99_us": 210.943, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 1, "rep": 2, "ops_per_sec": 717220.8, "p50_us": 19.071, "p99_us": 63.231, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 1, "rep": 2, "ops_per_sec": 626728.0, "p50_us": 26.111, "p99_us": 46.079, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 1, "rep": 2, "ops_per_sec": 742016.0, "p50_us": 19.071, "p99_us": 51.199, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 8, "rep": 2, "ops_per_sec": 1067465.6, "p50_us": 85.503, "p99_us": 505.855, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 8, "rep": 2, "ops_per_sec": 1091840.0, "p50_us": 114.175, "p99_us": 235.519, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 8, "rep": 2, "ops_per_sec": 1071032.0, "p50_us": 84.479, "p99_us": 497.663, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 1, "rep": 3, "ops_per_sec": 523497.6, "p50_us": 27.007, "p99_us": 80.383, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 1, "rep": 3, "ops_per_sec": 730742.4, "p50_us": 21.119, "p99_us": 43.007, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 1, "rep": 3, "ops_per_sec": 724531.2, "p50_us": 20.095, "p99_us": 49.151, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 8, "rep": 3, "ops_per_sec": 964473.6, "p50_us": 119.295, "p99_us": 354.303, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 8, "rep": 3, "ops_per_sec": 940305.6, "p50_us": 90.111, "p99_us": 598.015, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 8, "rep": 3, "ops_per_sec": 1016742.4, "p50_us": 87.039, "p99_us": 528.383, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 1, "rep": 4, "ops_per_sec": 742980.8, "p50_us": 21.119, "p99_us": 39.167, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 1, "rep": 4, "ops_per_sec": 756964.8, "p50_us": 20.095, "p99_us": 38.143, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 1, "rep": 4, "ops_per_sec": 593155.2, "p50_us": 26.111, "p99_us": 48.127, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 8, "rep": 4, "ops_per_sec": 1051012.8, "p50_us": 85.503, "p99_us": 511.999, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 8, "rep": 4, "ops_per_sec": 1042356.8, "p50_us": 86.015, "p99_us": 520.191, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 8, "rep": 4, "ops_per_sec": 1069272.0, "p50_us": 117.247, "p99_us": 231.423, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 1, "rep": 5, "ops_per_sec": 736206.4, "p50_us": 22.015, "p99_us": 41.215, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 1, "rep": 5, "ops_per_sec": 595819.2, "p50_us": 26.111, "p99_us": 48.127, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 1, "rep": 5, "ops_per_sec": 743913.6, "p50_us": 21.119, "p99_us": 41.215, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "new", "clients": 8, "rep": 5, "ops_per_sec": 1022908.8, "p50_us": 87.039, "p99_us": 528.383, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "redis", "clients": 8, "rep": 5, "ops_per_sec": 1073260.8, "p50_us": 117.247, "p99_us": 226.303, "duration_s": 10.0, "early": false}
+{"scenario": "update-1m", "target": "base", "clients": 8, "rep": 5, "ops_per_sec": 1043678.4, "p50_us": 86.015, "p99_us": 522.239, "duration_s": 10.0, "early": false}
+
+summary reps=5: median ops/s, spread=(max-min)/median, median window
+  update-1m   c=1 base   median     742,981  range 730,742..843,299  spread 15.1%  p50 21us p99 43us  window 10.00s
+  update-1m   c=1 new    median     736,206  range 717,221..865,678  spread 20.2%  p50 20us p99 41us  window 10.00s
+  update-1m   c=1 redis  median     595,819  range 523,498..671,550  spread 24.8%  p50 26us p99 48us  window 10.00s
+  update-1m   c=1 new/base = 0.99  base/redis = 1.25  new/redis = 1.24
+  update-1m   c=8 base   median   1,051,013  range 940,306..1,086,085  spread 13.9%  p50 86us p99 512us  window 10.00s
+  update-1m   c=8 new    median   1,042,357  range 1,016,742..1,087,355  spread  6.8%  p50 86us p99 520us  window 10.00s
+  update-1m   c=8 redis  median   1,073,261  range 964,474..1,151,566  spread 17.4%  p50 117us p99 231us  window 10.00s
+  update-1m   c=8 new/base = 0.99  base/redis = 0.98  new/redis = 0.97

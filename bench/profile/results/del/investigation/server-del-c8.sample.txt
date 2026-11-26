@@ -1,0 +1,1433 @@
+Analysis of sampling ramusdb-server (pid 6234) every 1 millisecond
+Process:         ramusdb-server [6234]
+Path:            /Users/USER/*/ramusdb-server
+Load Address:    0x102e5c000
+Identifier:      ramusdb-server
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  python3.10 [6209]
+Target Type:     live task
+
+Date/Time:       2026-11-26 22:10:06.823 +0200
+Launch Time:     2026-11-26 22:10:00.917 +0200
+OS Version:      macOS 26.6 (25G72)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         346.0M
+Physical footprint (peak):  379.3M
+Idle exit:                  untracked
+----
+
+Call graph:
+    1485 Thread_42408   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1485 start  (in dyld) + 6992  [0x18046c4e4]
+    +   1485 main  (in ramusdb-server) + 820  [0x102e618e8]  start.zig:754
+    +     1485 server_main.main  (in ramusdb-server) + 5656  [0x102e5ed80]  server_main.zig:65
+    +       1485 Io.Threaded.netAcceptPosix  (in ramusdb-server) + 124  [0x102e99d04]  Threaded.zig:12890
+    +         1485 __accept  (in libsystem_kernel.dylib) + 8  [0x1807fc6cc]
+    1485 Thread_42431
+    + 1484 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1484 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1484 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1484 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       816 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 816 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   816 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     816 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       319 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 319 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   319 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     319 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       167 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 167 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       :   167 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    + !       127 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 89 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 78 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 67 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 55 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 25 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 11 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 5 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! : 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 220,660,...  [0x18065ac5c,0x18065ae14,...]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44  [0x18065b914]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 292  [0x18065b0a0]
+    + !       : | + ! : | + 3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 52,88,...  [0x180658f70,0x180658f94,...]
+    + !       : | + ! : | + 2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 188,212  [0x180653218,0x180653230]
+    + !       : | + ! : | + 1 malloc  (in libsystem_malloc.dylib) + 0  [0x180629ce8]
+    + !       : | + ! : | 8 engine.trie_index.replaceSlot  (in ramusdb-server) + 160,192,...  [0x102ea41d0,0x102ea41f0,...]  trie_index.zig:704
+    + !       : | + ! : | 5 engine.trie_index.replaceSlot  (in ramusdb-server) + 260,292,...  [0x102ea4234,0x102ea4254,...]  trie_index.zig:706
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 19 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 16 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 11 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : | 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 36,44  [0x18065b90c,0x18065b914]
+    + !       : | + ! : | + ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 84,184  [0x18065afd0,0x18065b034]
+    + !       : | + ! : | + ! 3 DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+    + !       : | + ! : | + ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324,388  [0x18065a7e4,0x18065a824]
+    + !       : | + ! : | + ! 2 heap.c_allocator_impl.alloc  (in ramusdb-server) + 16  [0x102ea8278]  heap.zig:0
+    + !       : | + ! : | + 5 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 436  [0x102ea3e94]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 468  [0x102ea3eb4]  trie_index.zig:658
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! : 7 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200  [0x102ea41f0,0x102ea41f8]  trie_index.zig:704
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 260,300  [0x102ea4234,0x102ea425c]  trie_index.zig:706
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : |   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : |     1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 260  [0x18065ac84]
+    + !       : | + ! : 3 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | +   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 224  [0x102ea4388]  trie_index.zig:691
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 320  [0x102ea43e8]  trie_index.zig:692
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 436  [0x102ea3e94]  trie_index.zig:0
+    + !       : | + ! 12 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + !   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + !   | 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 200  [0x180653a18]
+    + !       : | + !   | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 348  [0x18065a7fc]
+    + !       : | + !   | 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 128  [0x180658fbc]
+    + !       : | + !   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200  [0x102ea41f0,0x102ea41f8]  trie_index.zig:704
+    + !       : | + !   2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 800  [0x18065a9c0]
+    + !       : | + !   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + !   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+    + !       : | + 10 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! 6 engine.trie_index.replaceSlot  (in ramusdb-server) + 200,220  [0x102ea41f8,0x102ea420c]  trie_index.zig:704
+    + !       : | + ! 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 16  [0x18065ab90]
+    + !       : | + ! : 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 76  [0x180658f88]
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 312  [0x102ea4268]  trie_index.zig:706
+    + !       : | + 1 engine.trie_index.removeAt  (in ramusdb-server) + 528  [0x102ea3ef0]  trie_index.zig:0
+    + !       : | 10 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + 7 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 288,572,...  [0x18065a7c0,0x18065a8dc,...]
+    + !       : | + ! 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 232,256  [0x180659024,0x18065903c]
+    + !       : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 64  [0x18065abc0]
+    + !       : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + !   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + !     1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 200  [0x18065ac48]
+    + !       : | + 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,312  [0x102ea4254,0x102ea4268]  trie_index.zig:706
+    + !       : | + 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 220  [0x102ea420c]  trie_index.zig:704
+    + !       : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 364  [0x102ea429c]  trie_index.zig:0
+    + !       : 36 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : | 35 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + 27 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! 24 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : 14 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | 7 engine.trie_index.releaseNode  (in ramusdb-server) + 152,124  [0x102e9e244,0x102e9e228]  trie_index.zig:508
+    + !       : | + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 172  [0x102e9e258]  trie_index.zig:508
+    + !       : | + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 636,1232  [0x180654394,0x1806545e8]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | +   1 _platform_memset  (in libsystem_platform.dylib) + 176  [0x180841140]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 28,924  [0x180654134,0x1806544b4]
+    + !       : | + ! : | 1 _free  (in libsystem_malloc.dylib) + 0  [0x180663cd0]
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! 1 _xzm_free  (in libsystem_malloc.dylib) + 1368  [0x180654670]
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! 2 _xzm_free  (in libsystem_malloc.dylib) + 336,684  [0x180654268,0x1806543c4]
+    + !       : | + ! 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | 1 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 80  [0x102e9e1fc]  trie_index.zig:506
+    + !       : 2 server.commands.cmdDel  (in ramusdb-server) + 488  [0x102ea3c90]  commands.zig:112
+    + !       :   1 server.resp.writeInteger  (in ramusdb-server) + 0  [0x102e9d668]  resp.zig:259
+    + !       :   1 server.resp.writeInteger  (in ramusdb-server) + 216  [0x102e9d740]  resp.zig:260
+    + !       :     1 _platform_memmove  (in libsystem_platform.dylib) + 436  [0x180841514]
+    + !       40 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 40 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       :   40 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       :     40 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    + !       13 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !       : 13 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !       :   13 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    + !       2 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 5632,7880  [0x102e9bc74,0x102e9c53c]  Io.zig:1389
+    + 1 ???  (in <unknown binary>)  [0x103457630]
+    +   1 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    +     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 348  [0x180659098]
+    1485 Thread_42432
+    + 1477 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1477 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1477 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1477 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       816 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 816 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   816 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     816 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       315 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 315 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   315 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     315 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       163 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 161 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       : | 161 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    + !       : 1 Io.Threaded.operate  (in ramusdb-server) + 2556  [0x102e970b0]  Threaded.zig:0
+    + !       : 1 Io.Threaded.operate  (in ramusdb-server) + 748  [0x102e969a0]  Threaded.zig:2629
+    + !       :   1 _tlv_get_addr  (in libdyld.dylib) + 0  [0x180434388]
+    + !       132 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 86 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 78 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 63 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 46 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 24 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 15 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 6 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! : 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 660,32  [0x18065ae14,0x18065aba0]
+    + !       : | + ! : | + ! 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 664  [0x18065ae18]
+    + !       : | + ! : | + ! 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 216  [0x18065b9c0]
+    + !       : | + ! : | + 5 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,52,...  [0x180658f94,0x180658f70,...]
+    + !       : | + ! : | + 3 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212,112  [0x180653230,0x1806531cc]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : | +   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18065abf0]
+    + !       : | + ! : | 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 300,292,...  [0x102ea425c,0x102ea4254,...]  trie_index.zig:706
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 160,220  [0x102ea41d0,0x102ea420c]  trie_index.zig:704
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 12 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 11 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 7 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 5 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 4 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : | 4 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,76,...  [0x18065b914,0x18065b934,...]
+    + !       : | + ! : | + ! : 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18065b9cc]
+    + !       : | + ! : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 288  [0x18065a7c0]
+    + !       : | + ! : | + ! 1 heap.c_allocator_impl.alloc  (in ramusdb-server) + 0  [0x102ea8268]  heap.zig:211
+    + !       : | + ! : | + 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 292  [0x102ea43cc]  trie_index.zig:692
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : |     1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : |       1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : |         1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 660  [0x18065ae14]
+    + !       : | + ! : 6 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + !   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 56  [0x18065abb8]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 328  [0x18065a7e8]
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 192  [0x102ea41f0]  trie_index.zig:704
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 260  [0x102ea4234]  trie_index.zig:706
+    + !       : | + ! : 2 engine.trie_index.removeAt  (in ramusdb-server) + 208,544  [0x102ea3db0,0x102ea3f00]  trie_index.zig:0
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 284  [0x102ea43c4]  trie_index.zig:691
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! 17 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + !   8 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,300,...  [0x102ea4254,0x102ea425c,...]  trie_index.zig:706
+    + !       : | + !   5 engine.trie_index.replaceSlot  (in ramusdb-server) + 200,192  [0x102ea41f8,0x102ea41f0]  trie_index.zig:704
+    + !       : | + !   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + !   | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + !   | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + !   | +   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 416  [0x18065ad20]
+    + !       : | + !   | 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 348  [0x180659098]
+    + !       : | + !   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 800  [0x18065a9c0]
+    + !       : | + !   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + 14 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! 8 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 84,252,...  [0x18065a6f4,0x18065a79c,...]
+    + !       : | + ! : 2 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0,76  [0x1806630bc,0x180663108]
+    + !       : | + ! : 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192  [0x180653a10]
+    + !       : | + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 200  [0x18065ac48]
+    + !       : | + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! :   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! :     1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 0  [0x18065b8e8]
+    + !       : | + ! 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 192  [0x102ea41f0]  trie_index.zig:704
+    + !       : | + ! 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 300,312  [0x102ea425c,0x102ea4268]  trie_index.zig:706
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + 1 engine.trie_index.removeAt  (in ramusdb-server) + 284  [0x102ea3dfc]  trie_index.zig:654
+    + !       : | 8 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : |   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : |   ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : |   ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : |   ! :   2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 128,220  [0x18065ac00,0x18065ac5c]
+    + !       : |   ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18065ae30]
+    + !       : |   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 200  [0x102ea41f8]  trie_index.zig:704
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 300  [0x102ea425c]  trie_index.zig:706
+    + !       : 42 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : | 39 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + 33 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! 28 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : 20 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | 5 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : | 4 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | + 3 _xzm_free  (in libsystem_malloc.dylib) + 264,580  [0x180654220,0x18065435c]
+    + !       : | + ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | +   1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x180841144]
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | + 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 152  [0x102e9e244]  trie_index.zig:508
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 152  [0x102e9e244]  trie_index.zig:508
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 1568  [0x180654738]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! : 4 engine.trie_index.releaseNode  (in ramusdb-server) + 20,16,...  [0x102e9e1c0,0x102e9e1bc,...]  trie_index.zig:0
+    + !       : | + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | + 2 _platform_memset  (in libsystem_platform.dylib) + 160  [0x180841130]
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 164  [0x1806541bc]
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : | + ! : 1 _free  (in libsystem_malloc.dylib) + 36  [0x180663cf4]
+    + !       : | + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! :   1 __bzero  (in libsystem_platform.dylib) + 24  [0x180841048]
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! 2 _xzm_free  (in libsystem_malloc.dylib) + 164,780  [0x1806541bc,0x180654424]
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:503
+    + !       : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   2 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x1806544fc]
+    + !       : |   1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : |     1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18084111c]
+    + !       : 2 server.commands.cmdDel  (in ramusdb-server) + 488  [0x102ea3c90]  commands.zig:112
+    + !       : | 1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 240  [0x102e8b9f0]  Writer.zig:1694
+    + !       : | 1 server.resp.writeInteger  (in ramusdb-server) + 148  [0x102e9d6fc]  resp.zig:260
+    + !       : |   1 Io.Writer.printIntAny__func_629  (in ramusdb-server) + 44  [0x102e8b92c]  Writer.zig:1658
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 20  [0x102ea3abc]  commands.zig:107
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 452  [0x102ea3c6c]  commands.zig:108
+    + !       42 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 42 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       :   42 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       :     42 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    + !       6 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !       : 6 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !       :   6 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    + !       2 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 5144,5204  [0x102e9ba8c,0x102e9bac8]  Io.zig:1389
+    + !       1 server.commands.cmdDel  (in ramusdb-server) + 168  [0x102ea3b50]  commands.zig:0
+    + 4 ???  (in <unknown binary>)  [0x103457630]
+    + ! 4 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !   4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 116,284,...  [0x180658fb0,0x180659058,...]
+    + 4 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    +   4 engine.trie_index.withoutSlot  (in ramusdb-server) + 12,4,...  [0x102ea42b4,0x102ea42ac,...]  trie_index.zig:683
+    1485 Thread_42433
+    + 1484 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1484 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1484 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1484 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       778 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 778 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   777 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :   | 777 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       :   1 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 36  [0x102e62bec]  Threaded.zig:1009
+    + !       :     1 _tlv_get_addr  (in libdyld.dylib) + 0  [0x180434388]
+    + !       330 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 330 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   330 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     330 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       171 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 171 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       :   171 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    + !       128 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 77 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 71 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 61 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 44 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 18 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 13 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 5 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : | 3 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 0,8,...  [0x18065b8e8,0x18065b8f0,...]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 28  [0x18065af98]
+    + !       : | + ! : | + ! 1 DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+    + !       : | + ! : | + 4 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+    + !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 292  [0x102ea43cc]  trie_index.zig:692
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 92  [0x102ea4304]  trie_index.zig:0
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 240  [0x102ea4398]  trie_index.zig:691
+    + !       : | + ! : | 4 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 468  [0x102ea3eb4]  trie_index.zig:658
+    + !       : | + ! : 15 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 7 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 3 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 180  [0x180653a04]
+    + !       : | + ! : | + 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588  [0x18065adcc]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 116  [0x18065aff0]
+    + !       : | + ! : | + 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1806630bc]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 260  [0x18065a7a4]
+    + !       : | + ! : | +   1 _malloc_ulock_self_owner_value  (in libsystem_malloc.dylib) + 4  [0x18065af70]
+    + !       : | + ! : | 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 300,312,...  [0x102ea425c,0x102ea4268,...]  trie_index.zig:706
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,160  [0x102ea41f0,0x102ea41d0]  trie_index.zig:704
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 5 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | +   2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | +   ! 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 208  [0x18065b9b8]
+    + !       : | + ! : | +   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 224  [0x18065b9c8]
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 192  [0x102ea41f0]  trie_index.zig:704
+    + !       : | + ! : 3 engine.trie_index.removeAt  (in ramusdb-server) + 436,208  [0x102ea3e94,0x102ea3db0]  trie_index.zig:0
+    + !       : | + ! : 2 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 224  [0x102ea4388]  trie_index.zig:691
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 292  [0x102ea43cc]  trie_index.zig:692
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 560  [0x102ea3f10]  trie_index.zig:661
+    + !       : | + ! 16 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : 6 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,196,...  [0x102ea41f0,0x102ea41f4,...]  trie_index.zig:704
+    + !       : | + ! : 5 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | +   3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 556,588,...  [0x18065adac,0x18065adcc,...]
+    + !       : | + ! : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 92  [0x18065abdc]
+    + !       : | + ! : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 352  [0x18065a800]
+    + !       : | + ! : 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 16  [0x102ea4140]  trie_index.zig:699
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 128  [0x102ea41b0]  trie_index.zig:701
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 364  [0x102ea429c]  trie_index.zig:0
+    + !       : | + 10 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | +   4 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | +   : 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 84,536  [0x18065a6f4,0x18065a8b8]
+    + !       : | +   : 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18065315c]
+    + !       : | +   : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | +   :   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18065abf0]
+    + !       : | +   4 engine.trie_index.replaceSlot  (in ramusdb-server) + 300,292,...  [0x102ea425c,0x102ea4254,...]  trie_index.zig:706
+    + !       : | +   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 200,212  [0x102ea41f8,0x102ea4204]  trie_index.zig:704
+    + !       : | 5 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,312,...  [0x102ea4254,0x102ea4268,...]  trie_index.zig:706
+    + !       : | + 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | +   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 268  [0x180659048]
+    + !       : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 548  [0x102ea3f04]  trie_index.zig:0
+    + !       : 48 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : | 48 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : |   39 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : |   + 29 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : |   + ! 21 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : |   + ! : 7 engine.trie_index.releaseNode  (in ramusdb-server) + 152  [0x102e9e244]  trie_index.zig:508
+    + !       : |   + ! : 4 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : |   + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : |   + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 164,172  [0x102e9e250,0x102e9e258]  trie_index.zig:508
+    + !       : |   + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 80  [0x102e9e1fc]  trie_index.zig:506
+    + !       : |   + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : |   + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 560  [0x180654348]
+    + !       : |   + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : |   + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : |   + ! : | + 1 _platform_memset  (in libsystem_platform.dylib) + 176  [0x180841140]
+    + !       : |   + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 800  [0x180654438]
+    + !       : |   + ! : 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x18065ca84]
+    + !       : |   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : |   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 244  [0x102e9e2a0]  trie_index.zig:510
+    + !       : |   + ! 4 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : |   + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   + ! : 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : |   + ! : | 1 __bzero  (in libsystem_platform.dylib) + 24  [0x180841048]
+    + !       : |   + ! : | 1 _platform_memset  (in libsystem_platform.dylib) + 160  [0x180841130]
+    + !       : |   + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 684  [0x1806543c4]
+    + !       : |   + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : |   + 3 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : |   + 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   + ! 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : |   + ! 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 156  [0x18065ca14]
+    + !       : |   + ! 1 _xzm_free  (in libsystem_malloc.dylib) + 684  [0x1806543c4]
+    + !       : |   + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : |   + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : |   3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   + 2 _xzm_free  (in libsystem_malloc.dylib) + 776,924  [0x180654420,0x1806544b4]
+    + !       : |   + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : |   +   1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18084111c]
+    + !       : |   2 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : 2 server.commands.cmdDel  (in ramusdb-server) + 84  [0x102ea3afc]  commands.zig:108
+    + !       : | 2 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102e79350]  wyhash.zig:195
+    + !       : 1 engine.trie_index.removeAt  (in ramusdb-server) + 548  [0x102ea3f04]  trie_index.zig:0
+    + !       55 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 55 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       :   55 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       :     55 __sendmsg  (in libsystem_kernel.dylib) + 8  [0x1807f9980]
+    + !       15 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !       : 15 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !       :   15 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+    + !       7 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 912,1000,...  [0x102e9aa04,0x102e9aa5c,...]  Io.zig:1389
+    + 1 ???  (in <unknown binary>)  [0x103457630]
+    +   1 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    +     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 12  [0x180658f48]
+    1485 Thread_42434
+    + 1480 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1480 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1480 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1480 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       780 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 780 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   780 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     780 __ulock_wait2  (in libsystem_kernel.dylib) + 8,4  [0x180801c98,0x180801c94]
+    + !       340 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 340 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   340 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     340 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       173 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 173 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       :   173 __recvmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f87cc,0x1807f87c8]
+    + !       133 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 78 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 73 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 63 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 37 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 15 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 6 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 52,76,...  [0x180658f70,0x180658f88,...]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 180  [0x180653a04]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + !   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 660  [0x18065ae14]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 756  [0x18065a994]
+    + !       : | + ! : | 5 engine.trie_index.replaceSlot  (in ramusdb-server) + 260,292  [0x102ea4234,0x102ea4254]  trie_index.zig:706
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 164,200  [0x102ea41d4,0x102ea41f8]  trie_index.zig:704
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 328  [0x102ea4278]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 10 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 9 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 72,420  [0x102ea42f0,0x102ea444c]  trie_index.zig:686
+    + !       : | + ! : | + 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : | 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44  [0x18065b914]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1904  [0x18065b6ec]
+    + !       : | + ! : | + ! 1 heap.c_allocator_impl.alloc  (in ramusdb-server) + 0  [0x102ea8268]  heap.zig:211
+    + !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 300,324  [0x102ea43d4,0x102ea43ec]  trie_index.zig:692
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 256  [0x102ea43a8]  trie_index.zig:691
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! : 8 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : | 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 260,292  [0x102ea4234,0x102ea4254]  trie_index.zig:706
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 68,284  [0x180658f80,0x180659058]
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 160,192  [0x102ea41d0,0x102ea41f0]  trie_index.zig:704
+    + !       : | + ! : 3 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 320,360,...  [0x102ea43e8,0x102ea4410,...]  trie_index.zig:692
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! 24 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : 11 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200,...  [0x102ea41f0,0x102ea41f8,...]  trie_index.zig:704
+    + !       : | + ! : 7 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112,588  [0x18065abf0,0x18065adcc]
+    + !       : | + ! : | + 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 212  [0x18065b9bc]
+    + !       : | + ! : | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 416  [0x18065a840]
+    + !       : | + ! : | 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 164,672  [0x180658fe0,0x1806591dc]
+    + !       : | + ! : 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,304,...  [0x102ea4254,0x102ea4260,...]  trie_index.zig:706
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 16  [0x102ea4140]  trie_index.zig:699
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 128  [0x102ea41b0]  trie_index.zig:701
+    + !       : | + ! 1 engine.trie_index.removeAt  (in ramusdb-server) + 212  [0x102ea3db4]  trie_index.zig:649
+    + !       : | + ! 1 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + 10 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | +   4 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | +   : 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | +   : | 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 40,184  [0x18065afa4,0x18065b034]
+    + !       : | +   : 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 188  [0x180653218]
+    + !       : | +   : 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 52  [0x180658f70]
+    + !       : | +   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 200,204  [0x102ea41f8,0x102ea41fc]  trie_index.zig:704
+    + !       : | +   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+    + !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | 5 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : |   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : |   ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : |   ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 204  [0x18065b048]
+    + !       : |   ! 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 96  [0x180658f9c]
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 128  [0x102ea41b0]  trie_index.zig:701
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+    + !       : 53 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : | 52 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + 48 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! 41 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : 23 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | 9 engine.trie_index.releaseNode  (in ramusdb-server) + 152,124  [0x102e9e244,0x102e9e228]  trie_index.zig:508
+    + !       : | + ! : | 6 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | + 4 _xzm_free  (in libsystem_malloc.dylib) + 780,48,...  [0x180654424,0x180654148,...]
+    + !       : | + ! : | + 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x18065c9f8]
+    + !       : | + ! : | + ! 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 140  [0x18065b8d0]
+    + !       : | + ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | +   1 _platform_memset  (in libsystem_platform.dylib) + 188  [0x18084114c]
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 172  [0x102e9e258]  trie_index.zig:508
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! : 6 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | 3 _xzm_free  (in libsystem_malloc.dylib) + 352,800,...  [0x180654278,0x180654438,...]
+    + !       : | + ! : | 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : | + ! : | 1 _free  (in libsystem_malloc.dylib) + 96  [0x180663d30]
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : |   1 __bzero  (in libsystem_platform.dylib) + 24  [0x180841048]
+    + !       : | + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 144,136  [0x102e9e23c,0x102e9e234]  trie_index.zig:507
+    + !       : | + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 80  [0x102e9e1fc]  trie_index.zig:506
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 1232  [0x1806545e8]
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 300  [0x102e9e2d8]  trie_index.zig:510
+    + !       : | + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : 2 _xzm_free  (in libsystem_malloc.dylib) + 780,800  [0x180654424,0x180654438]
+    + !       : | + ! : 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : | + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 232,308  [0x102e9e294,0x102e9e2e0]  trie_index.zig:510
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:503
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 156  [0x18065ca14]
+    + !       : | + ! 1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x1806544fc]
+    + !       : | + 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x18065ca84]
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   1 _free  (in libsystem_malloc.dylib) + 0  [0x180663cd0]
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 84  [0x102ea3afc]  commands.zig:108
+    + !       : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 0  [0x102e791b4]  wyhash.zig:178
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 488  [0x102ea3c90]  commands.zig:112
+    + !       :   1 server.resp.writeInteger  (in ramusdb-server) + 16  [0x102e9d678]  resp.zig:259
+    + !       45 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 45 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       :   45 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       :     45 __sendmsg  (in libsystem_kernel.dylib) + 8  [0x1807f9980]
+    + !       6 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !       : 6 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !       :   6 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    + !       3 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 5148,5344,...  [0x102e9ba90,0x102e9bb54,...]  Io.zig:1389
+    + 3 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + ! 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 12,16  [0x102ea42b4,0x102ea42b8]  trie_index.zig:683
+    + 2 ???  (in <unknown binary>)  [0x103457630]
+    +   2 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    +     2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 312,348  [0x180659074,0x180659098]
+    1485 Thread_42435
+    + 1483 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1483 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1483 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1483 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       813 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 813 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   813 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     813 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       307 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 307 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   307 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     307 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       185 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 180 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       : | 180 __recvmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f87cc,0x1807f87c8]
+    + !       : 3 Io.Threaded.operate  (in ramusdb-server) + 712,796,...  [0x102e9697c,0x102e969d0,...]  Threaded.zig:2629
+    + !       : 2 Io.Threaded.operate  (in ramusdb-server) + 2556  [0x102e970b0]  Threaded.zig:0
+    + !       131 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 96 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 84 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 71 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 57 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 28 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 17 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 6 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! : 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 660,144  [0x18065ae14,0x18065ac10]
+    + !       : | + ! : | + ! 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,208  [0x18065b914,0x18065b9b8]
+    + !       : | + ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 664  [0x18065ae18]
+    + !       : | + ! : | + 6 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 52,12,...  [0x180658f70,0x180658f48,...]
+    + !       : | + ! : | + 2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 188,212  [0x180653218,0x180653230]
+    + !       : | + ! : | + 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1806630bc]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x180653950]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 296  [0x18065a7c8]
+    + !       : | + ! : | 6 engine.trie_index.replaceSlot  (in ramusdb-server) + 160,164,...  [0x102ea41d0,0x102ea41d4,...]  trie_index.zig:704
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 328,344  [0x102ea4278,0x102ea4288]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 124  [0x102ea41ac]  trie_index.zig:701
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 300  [0x102ea425c]  trie_index.zig:706
+    + !       : | + ! : 18 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 14 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 6 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : | 3 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 8,44,...  [0x18065b8f0,0x18065b914,...]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 80  [0x18065afcc]
+    + !       : | + ! : | + ! 1 DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+    + !       : | + ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18065ae30]
+    + !       : | + ! : | + 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+    + !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 256  [0x102ea43a8]  trie_index.zig:691
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 92  [0x102ea4304]  trie_index.zig:0
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 192  [0x102ea4368]  trie_index.zig:689
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 292  [0x102ea43cc]  trie_index.zig:692
+    + !       : | + ! : | 2 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 436  [0x102ea3e94]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : |     1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 756  [0x18065a994]
+    + !       : | + ! : 7 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : | 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 264,292,...  [0x102ea4238,0x102ea4254,...]  trie_index.zig:706
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | +   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 184  [0x18065b034]
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 160  [0x102ea41d0]  trie_index.zig:704
+    + !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 3 engine.trie_index.removeAt  (in ramusdb-server) + 436,548  [0x102ea3e94,0x102ea3f04]  trie_index.zig:0
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! :   1 engine.trie_index.withoutSlot  (in ramusdb-server) + 224  [0x102ea4388]  trie_index.zig:691
+    + !       : | + ! 13 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : 8 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | 5 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + 4 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! 4 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588,336,...  [0x18065adcc,0x18065acd0,...]
+    + !       : | + ! : | + 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 212  [0x18065b9bc]
+    + !       : | + ! : | 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 324  [0x180653a94]
+    + !       : | + ! : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18065abf0]
+    + !       : | + ! : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 388  [0x18065a824]
+    + !       : | + ! : 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,300  [0x102ea4254,0x102ea425c]  trie_index.zig:706
+    + !       : | + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 800  [0x18065a9c0]
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 356  [0x102ea4294]  trie_index.zig:0
+    + !       : | + 13 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | +   9 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | +   : 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | +   : | 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 220,228  [0x18065b9c4,0x18065b9cc]
+    + !       : | +   : | 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | +   : | + 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 208  [0x18065b9b8]
+    + !       : | +   : | 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | +   : |   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18065abf0]
+    + !       : | +   : 3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 232,256,...  [0x180659024,0x18065903c,...]
+    + !       : | +   : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | +   : | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 144  [0x18065ac10]
+    + !       : | +   : 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18065ae30]
+    + !       : | +   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,212  [0x102ea41f0,0x102ea4204]  trie_index.zig:704
+    + !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | 12 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : |   7 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : |   ! 4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 172,252,...  [0x180658fe8,0x180659038,...]
+    + !       : |   ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : |   ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : |   ! : | 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18065b988]
+    + !       : |   ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : |   ! :   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 216  [0x18065ac58]
+    + !       : |   ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : |   !   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 200  [0x18065ac48]
+    + !       : |   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 200,220  [0x102ea41f8,0x102ea420c]  trie_index.zig:704
+    + !       : |   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,300  [0x102ea4254,0x102ea425c]  trie_index.zig:706
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : 35 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       :   33 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       :   + 27 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       :   + ! 21 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       :   + ! : 9 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       :   + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 16,20  [0x102e9e1bc,0x102e9e1c0]  trie_index.zig:0
+    + !       :   + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 152  [0x102e9e244]  trie_index.zig:508
+    + !       :   + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       :   + ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 196,996  [0x1806541dc,0x1806544fc]
+    + !       :   + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       :   + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       :   + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       :   + ! : 4 engine.trie_index.releaseNode  (in ramusdb-server) + 144,136  [0x102e9e23c,0x102e9e234]  trie_index.zig:507
+    + !       :   + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 20,16  [0x102e9e1c0,0x102e9e1bc]  trie_index.zig:0
+    + !       :   + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       :   + ! : | 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x18065c9f8]
+    + !       :   + ! : | + 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 12  [0x18065b850]
+    + !       :   + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       :   + ! : | + 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18084111c]
+    + !       :   + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 580  [0x18065435c]
+    + !       :   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       :   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       :   + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       :   + ! 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       :   + ! : 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       :   + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 560  [0x180654348]
+    + !       :   + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       :   + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       :   + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       :   + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:503
+    + !       :   + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       :   + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       :   +   1 _xzm_free  (in libsystem_malloc.dylib) + 564  [0x18065434c]
+    + !       :   2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       :     2 _xzm_free  (in libsystem_malloc.dylib) + 28,264  [0x180654134,0x180654220]
+    + !       38 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 38 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       :   38 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       :     38 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    + !       5 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848,5224,...  [0x102e9a9c4,0x102e9badc,...]  Io.zig:1389
+    + !       4 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !         4 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !           4 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    + 2 ???  (in <unknown binary>)  [0x103457630]
+    +   2 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    +     2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,336  [0x180659058,0x18065908c]
+    1485 Thread_42436
+    + 1476 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1476 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1476 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1476 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       770 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 770 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   770 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     770 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       331 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 331 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   331 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     331 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       182 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 182 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       :   182 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    + !       131 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 88 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 85 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 78 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 51 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 22 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 11 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 5 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 176,204  [0x18065b02c,0x18065b048]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 208  [0x18065b9b8]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 144  [0x18065ac10]
+    + !       : | + ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 680  [0x18065ae28]
+    + !       : | + ! : | + 3 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212,220  [0x180653230,0x180653238]
+    + !       : | + ! : | + 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 100  [0x180663120]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 84  [0x18065a6f4]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88  [0x180658f94]
+    + !       : | + ! : | 7 engine.trie_index.replaceSlot  (in ramusdb-server) + 164,192,...  [0x102ea41d4,0x102ea41f0,...]  trie_index.zig:704
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 260,292  [0x102ea4234,0x102ea4254]  trie_index.zig:706
+    + !       : | + ! : 20 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 14 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 7 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 280  [0x180653274]
+    + !       : | + ! : | + ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! :   2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,160  [0x18065b914,0x18065b988]
+    + !       : | + ! : | + ! 1 DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1944  [0x18065b714]
+    + !       : | + ! : | + ! 1 heap.c_allocator_impl.alloc  (in ramusdb-server) + 0  [0x102ea8268]  heap.zig:211
+    + !       : | + ! : | + 3 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+    + !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 292,300  [0x102ea43cc,0x102ea43d4]  trie_index.zig:692
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 388  [0x102ea442c]  trie_index.zig:693
+    + !       : | + ! : | 2 engine.trie_index.removeAt  (in ramusdb-server) + 464  [0x102ea3eb0]  trie_index.zig:657
+    + !       : | + ! : | 2 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 276  [0x102ea3df4]  trie_index.zig:652
+    + !       : | + ! : | 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 456  [0x102ea4470]  trie_index.zig:0
+    + !       : | + ! : 9 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! :   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! :   + 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x180653950]
+    + !       : | + ! :   + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! :   + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 196  [0x18065ac44]
+    + !       : | + ! :   + 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 264  [0x180659044]
+    + !       : | + ! :   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,176  [0x102ea41f0,0x102ea41e0]  trie_index.zig:704
+    + !       : | + ! :   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 260,264,...  [0x102ea4234,0x102ea4238,...]  trie_index.zig:706
+    + !       : | + ! 27 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + !   14 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200,...  [0x102ea41f0,0x102ea41f8,...]  trie_index.zig:704
+    + !       : | + !   10 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + !   | 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + !   | + 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + !   | + ! 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 76,160  [0x18065b934,0x18065b988]
+    + !       : | + !   | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + !   | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 556  [0x18065adac]
+    + !       : | + !   | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 80  [0x18065afcc]
+    + !       : | + !   | 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 64,204,...  [0x18065a6e0,0x18065a76c,...]
+    + !       : | + !   | 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1924  [0x18065b700]
+    + !       : | + !   | 1 heap.c_allocator_impl.alloc  (in ramusdb-server) + 0  [0x102ea8268]  heap.zig:211
+    + !       : | + !   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 800  [0x18065a9c0]
+    + !       : | + !   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + !   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 300  [0x102ea425c]  trie_index.zig:706
+    + !       : | + 7 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | +   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,300  [0x102ea4254,0x102ea425c]  trie_index.zig:706
+    + !       : | +   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200  [0x102ea41f0,0x102ea41f8]  trie_index.zig:704
+    + !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | +   : 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 136  [0x1806531e4]
+    + !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | 3 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : |   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : |     1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112  [0x1806531cc]
+    + !       : |     1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : |     ! 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18065b9cc]
+    + !       : |     1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 664  [0x18065ae18]
+    + !       : 41 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : | 40 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + 33 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! 24 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : 16 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | 4 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 164,172  [0x102e9e250,0x102e9e258]  trie_index.zig:508
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! : | 4 engine.trie_index.releaseNode  (in ramusdb-server) + 124,152  [0x102e9e228,0x102e9e244]  trie_index.zig:508
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 120  [0x180654190]
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : | 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 120,780  [0x180654190,0x180654424]
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 1368  [0x180654670]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 172,232  [0x1806541c4,0x180654200]
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : |   1 _platform_memset  (in libsystem_platform.dylib) + 160  [0x180841130]
+    + !       : | + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! 4 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : 3 _xzm_free  (in libsystem_malloc.dylib) + 172,656,...  [0x1806541c4,0x1806543a8,...]
+    + !       : | + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! :   1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18084111c]
+    + !       : | + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 260  [0x18065ca7c]
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | +   1 _xzm_free  (in libsystem_malloc.dylib) + 20  [0x18065412c]
+    + !       : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x1806544fc]
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 84  [0x102ea3afc]  commands.zig:108
+    + !       : | 1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102e79350]  wyhash.zig:195
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 100  [0x102ea3b0c]  commands.zig:108
+    + !       52 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 51 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       : | 50 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       : | + 50 __sendmsg  (in libsystem_kernel.dylib) + 8  [0x1807f9980]
+    + !       : | 1 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       : 1 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       5 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !       : 5 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !       :   5 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    + !       5 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 5064,5076,...  [0x102e9ba3c,0x102e9ba48,...]  Io.zig:1389
+    + 6 ???  (in <unknown binary>)  [0x103457630]
+    + ! 6 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !   6 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,344,...  [0x180659058,0x180659094,...]
+    + 1 ???  (in <unknown binary>)  [0xc7e09ec40]
+    + ! 1 ???  (in <unknown binary>)  [0x172fe6610]
+    + !   1 engine.trie_index.removeAt  (in ramusdb-server) + 464  [0x102ea3eb0]  trie_index.zig:657
+    + !     1 mem.eql__func_130  (in ramusdb-server) + 284  [0x102e7d1a0]  mem.zig:0
+    + 1 ???  (in <unknown binary>)  [0xc7f0aa160]
+    + ! 1 ???  (in <unknown binary>)  [0x172fe6610]
+    + !   1 engine.trie_index.removeAt  (in ramusdb-server) + 464  [0x102ea3eb0]  trie_index.zig:657
+    + !     1 mem.eql__func_130  (in ramusdb-server) + 260  [0x102e7d188]  mem.zig:803
+    + 1 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    +   1 engine.trie_index.withoutSlot  (in ramusdb-server) + 12  [0x102ea42b4]  trie_index.zig:683
+    1485 Thread_42437
+    + 1474 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+    + ! 1474 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+    + !   1474 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+    + !     1474 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+    + !       809 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+    + !       : 809 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   809 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     809 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       335 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+    + !       : 335 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+    + !       :   335 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+    + !       :     335 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+    + !       148 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+    + !       : 148 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+    + !       :   148 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+    + !       136 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+    + !       : 85 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+    + !       : | 73 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + 63 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! 46 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : 20 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+    + !       : | + ! : | 14 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : | + 9 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !       : | + ! : | + ! 6 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! : 3 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18065b9cc]
+    + !       : | + ! : | + ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! : | 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18065b988]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! :   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588  [0x18065adcc]
+    + !       : | + ! : | + ! 2 DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1944  [0x18065b714]
+    + !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 92  [0x102ea4304]  trie_index.zig:0
+    + !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+    + !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 256  [0x102ea43a8]  trie_index.zig:691
+    + !       : | + ! : | 5 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+    + !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! : 17 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : | 12 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 7 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260,52,...  [0x180659040,0x180658f70,...]
+    + !       : | + ! : | + 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + ! : 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 556  [0x18065adac]
+    + !       : | + ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 664  [0x18065ae18]
+    + !       : | + ! : | + 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 196  [0x180653220]
+    + !       : | + ! : | + 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1806630bc]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 680  [0x18065ae28]
+    + !       : | + ! : | 5 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,160,...  [0x102ea41f0,0x102ea41d0,...]  trie_index.zig:704
+    + !       : | + ! : 8 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+    + !       : | + ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 28  [0x18065ab9c]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | + !   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 932  [0x18065af24]
+    + !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 572  [0x18065a8dc]
+    + !       : | + ! : | 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,260  [0x102ea4254,0x102ea4234]  trie_index.zig:706
+    + !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 160,176  [0x102ea41d0,0x102ea41e0]  trie_index.zig:704
+    + !       : | + ! : 1 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + !       : | + ! :   1 engine.trie_index.withoutSlot  (in ramusdb-server) + 320  [0x102ea43e8]  trie_index.zig:692
+    + !       : | + ! 16 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! : 8 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : | 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 252,328,...  [0x18065a79c,0x18065a7e8,...]
+    + !       : | + ! : | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+    + !       : | + ! : | + ! 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 20  [0x18065b8fc]
+    + !       : | + ! : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : | +   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 968  [0x18065af48]
+    + !       : | + ! : | 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 252,284  [0x180659038,0x180659058]
+    + !       : | + ! : | 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 108  [0x1806531c8]
+    + !       : | + ! : 5 engine.trie_index.replaceSlot  (in ramusdb-server) + 200,192,...  [0x102ea41f8,0x102ea41f0,...]  trie_index.zig:704
+    + !       : | + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 800  [0x18065a9c0]
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! : 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 300  [0x102ea425c]  trie_index.zig:706
+    + !       : | + ! 1 engine.trie_index.removeAt  (in ramusdb-server) + 212  [0x102ea3db4]  trie_index.zig:649
+    + !       : | + 9 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : | + ! 3 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : | + ! : 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : | + ! : | 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : | + ! : |   2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 20,112  [0x18065ab94,0x18065abf0]
+    + !       : | + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 388  [0x18065a824]
+    + !       : | + ! 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 192  [0x102ea41f0]  trie_index.zig:704
+    + !       : | + ! 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 808  [0x18065a9c8]
+    + !       : | + ! 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+    + !       : | + 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 364  [0x102ea429c]  trie_index.zig:0
+    + !       : | 12 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+    + !       : |   4 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : |   ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+    + !       : |   ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+    + !       : |   ! :   2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 220,588  [0x18065ac5c,0x18065adcc]
+    + !       : |   ! 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x180653230]
+    + !       : |   ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 756  [0x18065a994]
+    + !       : |   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192  [0x102ea41f0]  trie_index.zig:704
+    + !       : |   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+    + !       : |   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+    + !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+    + !       : 50 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+    + !       : | 47 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + 38 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! 31 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : 20 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | 7 engine.trie_index.releaseNode  (in ramusdb-server) + 152,164,...  [0x102e9e244,0x102e9e250,...]  trie_index.zig:508
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+    + !       : | + ! : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 172  [0x102e9e258]  trie_index.zig:508
+    + !       : | + ! : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + ! : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 560,800  [0x180654348,0x180654438]
+    + !       : | + ! : | + 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32  [0x18065c998]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 120  [0x180654190]
+    + !       : | + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+    + !       : | + ! : 4 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | + 2 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18084111c]
+    + !       : | + ! : | 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 156  [0x18065b8e0]
+    + !       : | + ! : | 1 xzm_malloc_zone_try_free_default  (in libsystem_malloc.dylib) + 0  [0x18065f170]
+    + !       : | + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : | + ! : 2 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+    + !       : | + ! : | 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+    + !       : | + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 800  [0x180654438]
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:503
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 20,16  [0x102e9e1c0,0x102e9e1bc]  trie_index.zig:0
+    + !       : | + ! 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + ! : | 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18084111c]
+    + !       : | + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 692  [0x1806543cc]
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | + 3 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 136,144  [0x102e9e234,0x102e9e23c]  trie_index.zig:507
+    + !       : | + 2 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : | + ! 1 _free  (in libsystem_malloc.dylib) + 0  [0x180663cd0]
+    + !       : | + ! 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : | + !   1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18066b878]
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 16  [0x102e9e1bc]  trie_index.zig:0
+    + !       : | + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 124  [0x102e9e228]  trie_index.zig:508
+    + !       : | 3 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+    + !       : |   2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+    + !       : |   ! 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 0  [0x18066b870]
+    + !       : |   1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32  [0x18065c998]
+    + !       : 1 server.commands.cmdDel  (in ramusdb-server) + 312  [0x102ea3be0]  commands.zig:108
+    + !       :   1 hash.wyhash.Wyhash.hash  (in ramusdb-server) + 412  [0x102e79350]  wyhash.zig:195
+    + !       36 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+    + !       : 35 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       : | 35 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+    + !       : |   35 __sendmsg  (in libsystem_kernel.dylib) + 8,4  [0x1807f9980,0x1807f997c]
+    + !       : 1 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+    + !       5 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+    + !       : 5 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+    + !       :   5 __ulock_wake  (in libsystem_kernel.dylib) + 8  [0x1807f5bcc]
+    + !       5 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 340,912,...  [0x102e9a7c8,0x102e9aa04,...]  Io.zig:1389
+    + 8 ???  (in <unknown binary>)  [0x103457630]
+    + ! 8 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+    + !   8 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 96,116,...  [0x180658f9c,0x180658fb0,...]
+    + 2 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+    + ! 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 12,16  [0x102ea42b4,0x102ea42b8]  trie_index.zig:683
+    + 1 ???  (in <unknown binary>)  [0xc7dfe67e0]
+    +   1 ???  (in <unknown binary>)  [0x173ff2610]
+    +     1 engine.trie_index.removeAt  (in ramusdb-server) + 464  [0x102ea3eb0]  trie_index.zig:657
+    +       1 mem.eql__func_130  (in ramusdb-server) + 256  [0x102e7d184]  mem.zig:803
+    1485 Thread_42438
+      1482 thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+      ! 1482 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+      !   1482 Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+      !     1482 Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+      !       782 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+      !       : 781 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+      !       : | 780 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+      !       : | + 780 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+      !       : | 1 __ulock_wait2  (in libsystem_kernel.dylib) + 40  [0x180801cb8]
+      !       : 1 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+      !       310 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+      !       : 310 Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+      !       :   310 Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+      !       :     310 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x180801c98]
+      !       194 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+      !       : 194 Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+      !       :   194 __recvmsg  (in libsystem_kernel.dylib) + 8  [0x1807f87cc]
+      !       147 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+      !       : 101 server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+      !       : | 89 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+      !       : | + 76 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+      !       : | + ! 48 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+      !       : | + ! : 23 engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+      !       : | + ! : | 20 engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+      !       : | + ! : | + 8 engine.trie_index.withoutSlot  (in ramusdb-server) + 72  [0x102ea42f0]  trie_index.zig:686
+      !       : | + ! : | + 7 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+      !       : | + ! : | + ! 5 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+      !       : | + ! : | + ! : 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18065b9cc]
+      !       : | + ! : | + ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+      !       : | + ! : | + ! : | 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 8,44  [0x18065b8f0,0x18065b914]
+      !       : | + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1904  [0x18065b6ec]
+      !       : | + ! : | + ! 1 DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+      !       : | + ! : | + ! 1 heap.c_allocator_impl.alloc  (in ramusdb-server) + 0  [0x102ea8268]  heap.zig:211
+      !       : | + ! : | + 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 112,124  [0x102ea4318,0x102ea4324]  trie_index.zig:688
+      !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 184  [0x102ea4360]  trie_index.zig:689
+      !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 264  [0x102ea43b0]  trie_index.zig:691
+      !       : | + ! : | + 1 engine.trie_index.withoutSlot  (in ramusdb-server) + 324  [0x102ea43ec]  trie_index.zig:692
+      !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 464  [0x102ea3eb0]  trie_index.zig:657
+      !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 468  [0x102ea3eb4]  trie_index.zig:658
+      !       : | + ! : | 1 engine.trie_index.removeAt  (in ramusdb-server) + 292  [0x102ea3e04]  trie_index.zig:661
+      !       : | + ! : 18 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+      !       : | + ! : | 12 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+      !       : | + ! : | + 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+      !       : | + ! : | + ! 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+      !       : | + ! : | + ! : 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 660  [0x18065ae14]
+      !       : | + ! : | + ! 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 664  [0x18065ae18]
+      !       : | + ! : | + 2 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 180  [0x180653a04]
+      !       : | + ! : | + 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0,232  [0x180658f3c,0x180659024]
+      !       : | + ! : | + 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x180653230]
+      !       : | + ! : | + 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1806630bc]
+      !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+      !       : | + ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 64  [0x18065abc0]
+      !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+      !       : | + ! : | 4 engine.trie_index.replaceSlot  (in ramusdb-server) + 160,164,...  [0x102ea41d0,0x102ea41d4,...]  trie_index.zig:704
+      !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+      !       : | + ! : 5 engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+      !       : | + ! : | 2 engine.trie_index.replaceSlot  (in ramusdb-server) + 160  [0x102ea41d0]  trie_index.zig:704
+      !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+      !       : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+      !       : | + ! : | +   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+      !       : | + ! : | +     1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 964  [0x18065af44]
+      !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+      !       : | + ! : | 1 engine.trie_index.replaceSlot  (in ramusdb-server) + 292  [0x102ea4254]  trie_index.zig:706
+      !       : | + ! : 2 engine.trie_index.removeAt  (in ramusdb-server) + 436  [0x102ea3e94]  trie_index.zig:0
+      !       : | + ! 28 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+      !       : | + !   10 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+      !       : | + !   | 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+      !       : | + !   | + 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+      !       : | + !   | + ! 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 556,144  [0x18065adac,0x18065ac10]
+      !       : | + !   | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+      !       : | + !   | +   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 12  [0x18065b8f4]
+      !       : | + !   | 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 388,540  [0x18065a824,0x18065a8bc]
+      !       : | + !   | 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18065315c]
+      !       : | + !   | 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1806630bc]
+      !       : | + !   | 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1932  [0x18065b708]
+      !       : | + !   | 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 204  [0x180659008]
+      !       : | + !   9 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200,...  [0x102ea41f0,0x102ea41f8,...]  trie_index.zig:704
+      !       : | + !   4 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,300,...  [0x102ea4254,0x102ea425c,...]  trie_index.zig:706
+      !       : | + !   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+      !       : | + !   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 800  [0x18065a9c0]
+      !       : | + !   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+      !       : | + 13 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+      !       : | +   4 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+      !       : | +   : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+      !       : | +   : | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18065abf0]
+      !       : | +   : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+      !       : | +   : | 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+      !       : | +   : |   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 200  [0x18065ac48]
+      !       : | +   : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 28  [0x18065a6bc]
+      !       : | +   : 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284  [0x180659058]
+      !       : | +   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,220  [0x102ea41f0,0x102ea420c]  trie_index.zig:704
+      !       : | +   2 engine.trie_index.replaceSlot  (in ramusdb-server) + 292,312  [0x102ea4254,0x102ea4268]  trie_index.zig:706
+      !       : | +   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18065a9d0]
+      !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 16  [0x102ea4140]  trie_index.zig:699
+      !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 124  [0x102ea41ac]  trie_index.zig:701
+      !       : | +   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 228  [0x102ea4214]  trie_index.zig:705
+      !       : | 12 engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+      !       : |   6 engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+      !       : |   ! 4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 96,204,...  [0x180658f9c,0x180659008,...]
+      !       : |   ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+      !       : |   ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+      !       : |   ! :   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18065b988]
+      !       : |   ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 204  [0x18065a76c]
+      !       : |   3 engine.trie_index.replaceSlot  (in ramusdb-server) + 192,200  [0x102ea41f0,0x102ea41f8]  trie_index.zig:704
+      !       : |   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18065a9d0]
+      !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 344  [0x102ea4288]  trie_index.zig:0
+      !       : |   1 engine.trie_index.replaceSlot  (in ramusdb-server) + 124  [0x102ea41ac]  trie_index.zig:701
+      !       : 45 server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+      !       : | 45 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+      !       : |   35 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+      !       : |   + 29 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+      !       : |   + ! 18 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+      !       : |   + ! : 9 engine.trie_index.releaseNode  (in ramusdb-server) + 152  [0x102e9e244]  trie_index.zig:508
+      !       : |   + ! : 5 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+      !       : |   + ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+      !       : |   + ! : | + 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18066b87c]
+      !       : |   + ! : | + 1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x180841160]
+      !       : |   + ! : | 1 DYLD-STUB$$free  (in ramusdb-server) + 4  [0x102ea8d0c]
+      !       : |   + ! : | 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x18065c9f8]
+      !       : |   + ! : | + 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44  [0x18065b870]
+      !       : |   + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 800  [0x180654438]
+      !       : |   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+      !       : |   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+      !       : |   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+      !       : |   + ! : | 1 engine.trie_index.releaseNode  (in ramusdb-server) + 172  [0x102e9e258]  trie_index.zig:508
+      !       : |   + ! : 1 engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+      !       : |   + ! :   1 _xzm_free  (in libsystem_malloc.dylib) + 776  [0x180654420]
+      !       : |   + ! 5 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+      !       : |   + ! : 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+      !       : |   + ! : | 2 _platform_memset  (in libsystem_platform.dylib) + 140,152  [0x18084111c,0x180841128]
+      !       : |   + ! : 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+      !       : |   + ! : 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x18065c9f8]
+      !       : |   + ! : | 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 20  [0x18065b858]
+      !       : |   + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 564  [0x18065434c]
+      !       : |   + ! 3 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+      !       : |   + ! 2 engine.trie_index.releaseNode  (in ramusdb-server) + 144  [0x102e9e23c]  trie_index.zig:507
+      !       : |   + ! 1 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+      !       : |   + 5 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+      !       : |   + ! 5 _xzm_free  (in libsystem_malloc.dylib) + 164,220,...  [0x1806541bc,0x1806541f4,...]
+      !       : |   + 1 engine.trie_index.releaseNode  (in ramusdb-server) + 20  [0x102e9e1c0]  trie_index.zig:0
+      !       : |   5 engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+      !       : |   + 3 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+      !       : |   + ! 2 __bzero  (in libsystem_platform.dylib) + 0,24  [0x180841030,0x180841048]
+      !       : |   + ! 1 _platform_memset  (in libsystem_platform.dylib) + 160  [0x180841130]
+      !       : |   + 1 DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+      !       : |   + 1 _xzm_free  (in libsystem_malloc.dylib) + 40  [0x180654140]
+      !       : |   3 engine.trie_index.releaseNode  (in ramusdb-server) + 8  [0x102e9e1b4]  trie_index.zig:504
+      !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:507
+      !       : |   1 engine.trie_index.releaseNode  (in ramusdb-server) + 232  [0x102e9e294]  trie_index.zig:510
+      !       : 1 server.commands.cmdDel  (in ramusdb-server) + 488  [0x102ea3c90]  commands.zig:112
+      !       :   1 server.resp.writeInteger  (in ramusdb-server) + 216  [0x102e9d740]  resp.zig:260
+      !       :     1 DYLD-STUB$$memcpy  (in ramusdb-server) + 0  [0x102ea899c]
+      !       38 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+      !       : 37 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+      !       : | 36 Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+      !       : | + 36 __sendmsg  (in libsystem_kernel.dylib) + 8  [0x1807f9980]
+      !       : | 1 Io.Threaded.operate  (in ramusdb-server) + 2548  [0x102e970a8]  Threaded.zig:0
+      !       : 1 Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+      !       8 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+      !       : 8 Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+      !       :   8 __ulock_wake  (in libsystem_kernel.dylib) + 8,4  [0x1807f5bcc,0x1807f5bc8]
+      !       3 Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 5148,5656,...  [0x102e9ba90,0x102e9bc8c,...]  Io.zig:1389
+      2 ???  (in <unknown binary>)  [0x103457630]
+      ! 2 engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+      !   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 96,312  [0x180658f9c,0x180659074]
+      1 ???  (in <unknown binary>)  [0xc67f91580]
+        1 ???  (in <unknown binary>)  [0x174ffe610]
+          1 engine.trie_index.removeAt  (in ramusdb-server) + 464  [0x102ea3eb0]  trie_index.zig:657
+            1 mem.eql__func_130  (in ramusdb-server) + 284  [0x102e7d1a0]  mem.zig:0
+
+Total number in stack (recursive counted multiple, when >=5):
+        51       _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18065ab80]
+        42       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18065a7e4]
+        42       engine.trie_index.replaceSlot  (in ramusdb-server) + 84  [0x102ea4184]  trie_index.zig:700
+        41       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x180654118]
+        39       engine.trie_index.releaseNode  (in ramusdb-server) + 136  [0x102e9e234]  trie_index.zig:508
+        36       engine.trie_index.releaseNode  (in ramusdb-server) + 268  [0x102e9e2b8]  trie_index.zig:510
+        36       engine.trie_index.replaceSlot  (in ramusdb-server) + 0  [0x102ea4130]  trie_index.zig:704
+        34       engine.trie_index.replaceSlot  (in ramusdb-server) + 0  [0x102ea4130]  trie_index.zig:706
+        32       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 0  [0x18065a6a0]
+        32       engine.trie_index.removeAt  (in ramusdb-server) + 320  [0x102ea3e20]  trie_index.zig:661
+        32       engine.trie_index.removeAt  (in ramusdb-server) + 952  [0x102ea4098]  trie_index.zig:665
+        31       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0  [0x180658f3c]
+        29       engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:507
+        28       _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 0  [0x18065b8e8]
+        27       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18065b0cc]
+        25       engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:508
+        24       engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:504
+        23       engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:0
+        20       _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180654278]
+        20       engine.trie_index.replaceSlot  (in ramusdb-server) + 0  [0x102ea4130]  trie_index.zig:0
+        19       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18065b024]
+        19       engine.trie_index.replaceSlot  (in ramusdb-server) + 0  [0x102ea4130]  trie_index.zig:705
+        18       engine.trie_index.removeAt  (in ramusdb-server) + 500  [0x102ea3ed4]  trie_index.zig:658
+        17       __ulock_wait2  (in libsystem_kernel.dylib) + 0  [0x180801c90]
+        17       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18065af7c]
+        17       engine.trie_index.releaseNode  (in ramusdb-server) + 0  [0x102e9e1ac]  trie_index.zig:510
+        17       engine.trie_index.withoutSlot  (in ramusdb-server) + 144  [0x102ea4338]  trie_index.zig:688
+        16       Io.Threaded.Thread.futexWaitInner  (in ramusdb-server) + 168  [0x102e62c70]  Threaded.zig:1011
+        16       Io.Threaded.futexWait  (in ramusdb-server) + 280  [0x102e9728c]  Threaded.zig:2566
+        16       _platform_memset  (in libsystem_platform.dylib) + 0  [0x180841090]
+        14       <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18065315c]
+        14       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18065a798]
+        11       DYLD-STUB$$free  (in ramusdb-server) + 0  [0x102ea8d08]
+        10       engine.trie_index.releaseNode  (in ramusdb-server) + 208  [0x102e9e27c]  trie_index.zig:508
+        10       engine.trie_index.removeAt  (in ramusdb-server) + 0  [0x102ea3ce0]  trie_index.zig:0
+        10       engine.trie_index.removeAt  (in ramusdb-server) + 0  [0x102ea3ce0]  trie_index.zig:661
+        10       engine.trie_index.removeAt  (in ramusdb-server) + 1020  [0x102ea40dc]  trie_index.zig:675
+        10       engine.trie_index.withoutSlot  (in ramusdb-server) + 0  [0x102ea42a8]  trie_index.zig:692
+        9       engine.trie_index.withoutSlot  (in ramusdb-server) + 0  [0x102ea42a8]  trie_index.zig:691
+        9       server.commands.cmdDel  (in ramusdb-server) + 468  [0x102ea3c7c]  commands.zig:108
+        8       ???  (in <unknown binary>)  [0x103457630]
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 0  [0x102e9a674]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 6796  [0x102e9c100]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8028  [0x102e9c5d0]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8140  [0x102e9c640]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8188  [0x102e9c670]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 8216  [0x102e9c68c]  Io.zig:1389
+        8       Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server) + 848  [0x102e9a9c4]  Io.zig:1389
+        8       Io.Threaded.Group.Task.start  (in ramusdb-server) + 96  [0x102e983ec]  Threaded.zig:555
+        8       Io.Threaded.futexWake  (in ramusdb-server) + 60  [0x102e97134]  Threaded.zig:2580
+        8       Io.Threaded.operate  (in ramusdb-server) + 2064  [0x102e96ec4]  Threaded.zig:2638
+        8       Io.Threaded.operate  (in ramusdb-server) + 812  [0x102e969e0]  Threaded.zig:2629
+        8       Io.net.Stream.Writer.drain  (in ramusdb-server) + 96  [0x102e9ca18]  net.zig:1460
+        8       Thread.PosixThreadImpl.spawn__func_707.Instance.entryFn  (in ramusdb-server) + 328  [0x102e97f0c]  Thread.zig:753
+        8       __recvmsg  (in libsystem_kernel.dylib) + 0  [0x1807f87c4]
+        8       __sendmsg  (in libsystem_kernel.dylib) + 0  [0x1807f9978]
+        8       __ulock_wake  (in libsystem_kernel.dylib) + 0  [0x1807f5bc4]
+        8       _pthread_start  (in libsystem_pthread.dylib) + 136  [0x180837c58]
+        8       _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x180653950]
+        8       engine.trie_index.withoutSlot  (in ramusdb-server) + 0  [0x102ea42a8]  trie_index.zig:686
+        8       server.commands.cmdDel  (in ramusdb-server) + 344  [0x102ea3c00]  commands.zig:108
+        8       thread_start  (in libsystem_pthread.dylib) + 8  [0x180832c1c]
+        7       _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1806630bc]
+        7       _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 0  [0x18065c978]
+        6       DYLD-STUB$$malloc  (in ramusdb-server) + 0  [0x102ea8d14]
+        6       engine.trie_index.replaceSlot  (in ramusdb-server) + 0  [0x102ea4130]  trie_index.zig:701
+        5       _free  (in libsystem_malloc.dylib) + 0  [0x180663cd0]
+        5       _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 0  [0x18065b844]
+        5       heap.c_allocator_impl.alloc  (in ramusdb-server) + 0  [0x102ea8268]  heap.zig:211
+
+Sort by top of stack, same collapsed (when >= 5):
+        __ulock_wait2  (in libsystem_kernel.dylib)        8949
+        __accept  (in libsystem_kernel.dylib)        1485
+        __recvmsg  (in libsystem_kernel.dylib)        1376
+        __sendmsg  (in libsystem_kernel.dylib)        341
+        engine.trie_index.replaceSlot  (in ramusdb-server)        291
+        engine.trie_index.releaseNode  (in ramusdb-server)        226
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        81
+        engine.trie_index.withoutSlot  (in ramusdb-server)        77
+        _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        71
+        _xzm_free  (in libsystem_malloc.dylib)        67
+        __ulock_wake  (in libsystem_kernel.dylib)        62
+        engine.trie_index.removeAt  (in ramusdb-server)        47
+        _xzm_chunk_list_pop  (in libsystem_malloc.dylib)        46
+        _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib)        46
+        Io.Group.concurrent__func_43.TypeErased.start  (in ramusdb-server)        32
+        <deduplicated_symbol>  (in libsystem_malloc.dylib)        21
+        _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        20
+        _platform_memset  (in libsystem_platform.dylib)        19
+        DYLD-STUB$$free  (in ramusdb-server)        11
+        _xzm_xzone_malloc  (in libsystem_malloc.dylib)        11
+        DYLD-STUB$$malloc  (in ramusdb-server)        9
+        Io.Threaded.operate  (in ramusdb-server)        8
+        _malloc_zone_malloc  (in libsystem_malloc.dylib)        8
+        _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib)        7
+        heap.c_allocator_impl.alloc  (in ramusdb-server)        7
+        __bzero  (in libsystem_platform.dylib)        5
+        _free  (in libsystem_malloc.dylib)        5
+        _xzm_chunk_list_push  (in libsystem_malloc.dylib)        5
+        hash.wyhash.Wyhash.hash  (in ramusdb-server)        5
+
+Binary Images:
+       0x102e5c000 -        0x102eb473f +ramusdb-server (0) <9A2B49B4-86D5-3D29-82AB-B4EAFBE2C99C> /Users/*/ramusdb-server
+       0x1803c4000 -        0x180416b4b  libobjc.A.dylib (951.7) <40277974-D20C-3EC8-B25C-43AE30D8CC60> /usr/lib/libobjc.A.dylib
+       0x180417000 -        0x18044bd58  libdyld.dylib (1387) <634959D0-592E-349C-B549-B91F2FF09858> /usr/lib/system/libdyld.dylib
+       0x18044c000 -        0x1804ff4ff  dyld (1.0.0 - 1387) <DF42DD9D-AD11-33A7-8849-9AD5DF30A274> /usr/lib/dyld
+       0x180500000 -        0x180503228  libsystem_blocks.dylib (96) <A712B95E-BCEE-3F12-9F9B-58E6C2060E53> /usr/lib/system/libsystem_blocks.dylib
+       0x180504000 -        0x18055855f  libxpc.dylib (3102.160.5) <40BBE226-77D4-332E-9DA8-F0B5BACFB86D> /usr/lib/system/libxpc.dylib
+       0x180559000 -        0x1805799ff  libsystem_trace.dylib (1861.160.4) <E043667E-AD01-3228-837F-A381F32F2B30> /usr/lib/system/libsystem_trace.dylib
+       0x18057a000 -        0x1806285f7  libcorecrypto.dylib (1922.160.10) <D54389FC-4078-370D-A863-9FEF16E00DFD> /usr/lib/system/libcorecrypto.dylib
+       0x180629000 -        0x180679257  libsystem_malloc.dylib (812.160.5) <971CDCFE-4D20-300E-A1D6-EC8672FDD258> /usr/lib/system/libsystem_malloc.dylib
+       0x18067a000 -        0x1806c123f  libdispatch.dylib (1542.160.2) <243E06A0-7BFF-3C3F-8A9B-D7732729B361> /usr/lib/system/libdispatch.dylib
+       0x1806c2000 -        0x1806c4ffb  libsystem_featureflags.dylib (103) <5E7CDBD5-44AB-34C0-A0F5-FC72F6116CDC> /usr/lib/system/libsystem_featureflags.dylib
+       0x1806c5000 -        0x1807461e7  libsystem_c.dylib (1752.160.4) <FDC4E366-5C14-3A1E-BC35-D933D28CDCF3> /usr/lib/system/libsystem_c.dylib
+       0x180747000 -        0x1807d7ae7  libc++.1.dylib (2100.43) <C6DC2145-7B94-3E01-ADE5-96A6C2D078BC> /usr/lib/libc++.1.dylib
+       0x1807d8000 -        0x1807f275f  libc++abi.dylib (2100.43) <DDE77B06-5E25-380B-85B7-BA1A27D09021> /usr/lib/libc++abi.dylib
+       0x1807f3000 -        0x1808302e7  libsystem_kernel.dylib (12377.161.13) <7CFB3A10-ADB2-32C4-99B5-922A111B3224> /usr/lib/system/libsystem_kernel.dylib
+       0x180831000 -        0x18083db3b  libsystem_pthread.dylib (539.100.4) <12342372-0084-37A5-9EA6-2E4DC940C685> /usr/lib/system/libsystem_pthread.dylib
+       0x18083e000 -        0x180846963  libsystem_platform.dylib (375.120.2) <4C6BD0FE-25F2-38D8-BE5C-24DAC1DEDCFB> /usr/lib/system/libsystem_platform.dylib
+       0x180847000 -        0x1808766eb  libsystem_info.dylib (600) <7402662E-F235-3F48-BB65-F64C8CF0F2BB> /usr/lib/system/libsystem_info.dylib
+       0x184814000 -        0x18481de5f  libsystem_darwin.dylib (1752.160.4) <A095E4FE-0EE1-34DF-B00A-7D349FBC55E0> /usr/lib/system/libsystem_darwin.dylib
+       0x184c7f000 -        0x184c911b6  libsystem_notify.dylib (348.160.3) <F9B1BAFF-4D09-3A1F-839B-189C21EB5FBB> /usr/lib/system/libsystem_notify.dylib
+       0x186f50000 -        0x186f6af7b  libsystem_networkextension.dylib (2226.160.6) <01D14A9E-16DC-372C-8AA8-CC7AD39E797F> /usr/lib/system/libsystem_networkextension.dylib
+       0x186fed000 -        0x187004fdf  libsystem_asl.dylib (406) <FF57F6FA-F3A1-343D-815D-57B769D31445> /usr/lib/system/libsystem_asl.dylib
+       0x188ba6000 -        0x188bae387  libsystem_symptoms.dylib (2169.160.3) <CE07A0DF-31B6-3528-B7CE-91CAD89AA519> /usr/lib/system/libsystem_symptoms.dylib
+       0x18ce4b000 -        0x18ce835b7  libsystem_containermanager.dylib (725.160.3) <2E14025A-52C2-361D-8A8F-5DD45825A2C9> /usr/lib/system/libsystem_containermanager.dylib
+       0x18e25d000 -        0x18e2615d7  libsystem_configuration.dylib (1405.160.3) <A14ED142-2F56-33A6-A23C-EEB8417DC90E> /usr/lib/system/libsystem_configuration.dylib
+       0x18e262000 -        0x18e26899f  libsystem_sandbox.dylib (2680.160.6) <6592D3CE-38C6-3C08-9EA5-75D64F37993F> /usr/lib/system/libsystem_sandbox.dylib
+       0x18f8bd000 -        0x18f8c01fb  libquarantine.dylib (196.160.2) <78C5B827-8152-358D-90E9-B02F02A68B17> /usr/lib/system/libquarantine.dylib
+       0x19005c000 -        0x190062d03  libsystem_coreservices.dylib (191.5.1) <F335DA14-69E8-336E-85A3-11EE239255F0> /usr/lib/system/libsystem_coreservices.dylib
+       0x1905eb000 -        0x190628a77  libsystem_m.dylib (3312.100.1) <3739A40F-2C17-3503-92D6-098141E56E89> /usr/lib/system/libsystem_m.dylib
+       0x19062a000 -        0x19062d527  libmacho.dylib (1387) <3E43AF47-AD89-3BB4-82B9-A9533F4334DF> /usr/lib/system/libmacho.dylib
+       0x190647000 -        0x1906543a7  libcommonCrypto.dylib (600035) <72D94140-1281-3886-971B-37C810403C03> /usr/lib/system/libcommonCrypto.dylib
+       0x190655000 -        0x19065eca3  libunwind.dylib (2100.2) <B21A1015-83D4-31D8-BA41-88688962D9A6> /usr/lib/system/libunwind.dylib
+       0x190667000 -        0x190671bef  libcopyfile.dylib (240.160.2.0.1) <58F425CF-7D4F-34FD-9620-706A2A7F8BDC> /usr/lib/system/libcopyfile.dylib
+       0x190672000 -        0x190675987  libcompiler_rt.dylib (103.3) <D60A9B54-A909-3FD5-93B9-3F38BE0A2BE8> /usr/lib/system/libcompiler_rt.dylib
+       0x190676000 -        0x19067a78b  libsystem_collections.dylib (1752.160.4) <BDA28F78-F479-3C22-B9C7-4ABCB6801592> /usr/lib/system/libsystem_collections.dylib
+       0x19067b000 -        0x19067e4cf  libsystem_secinit.dylib (168.100.7) <C85AF062-AA9B-35BB-904C-C055B2C21602> /usr/lib/system/libsystem_secinit.dylib
+       0x19067f000 -        0x190681bf7  libremovefile.dylib (85.100.6) <DA9C2B48-7A9C-32EA-888D-6C7AEB5250E6> /usr/lib/system/libremovefile.dylib
+       0x190682000 -        0x190682f27  libkeymgr.dylib (31) <18EFA1CE-C535-3EAC-BC2C-7955593B7382> /usr/lib/system/libkeymgr.dylib
+       0x190683000 -        0x19068be37  libsystem_dnssd.dylib (2881.160.4) <2C4C3043-008E-3BD8-BC29-AB9AD235DBA9> /usr/lib/system/libsystem_dnssd.dylib
+       0x19068c000 -        0x19069109b  libcache.dylib (95) <EA7C2E0B-52BF-3D45-9A33-38F54A535452> /usr/lib/system/libcache.dylib
+       0x190692000 -        0x190693ce3  libSystem.B.dylib (1356) <4CC4CAD6-45A6-361E-9343-DE636A0B5C02> /usr/lib/libSystem.B.dylib
+       0x28463b000 -        0x284642349  libRosetta.dylib (367.9) <F41D814B-FE1F-311A-A778-5F0699628188> /usr/lib/libRosetta.dylib
+       0x28624e000 -        0x286251a4b  libsystem_darwindirectory.dylib (122) <6C03D78B-BFAB-3C7A-B713-50881791EE08> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x286252000 -        0x28625c39b  libsystem_eligibility.dylib (319.160.17) <A279E124-8499-3FFC-A788-655070028F97> /usr/lib/system/libsystem_eligibility.dylib
+       0x28625d000 -        0x28626488b  libsystem_sanitizers.dylib (26.1) <C92FAEE5-DAED-3340-96B3-0C42B005ADF9> /usr/lib/system/libsystem_sanitizers.dylib
+       0x286265000 -        0x286265bb7  libsystem_trial.dylib (474.2.18.2) <2FF186A6-F448-38CD-9A30-8B5B1AEFCA10> /usr/lib/system/libsystem_trial.dylib

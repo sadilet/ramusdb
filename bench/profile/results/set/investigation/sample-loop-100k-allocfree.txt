@@ -1,0 +1,5 @@
+engine.set: 3742 self samples
+    2374  63.4%  program code
+     650  17.4%  malloc side
+     598  16.0%  free side
+     120   3.2%  mem* (bzero etc.)

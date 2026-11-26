@@ -1,0 +1,24 @@
+allocator=libc; each cell: median-of-run-medians ns/op [spread over runs] (runs)
+scenario                                                                                   0                       100                      1000                     10000                    100000                   1000000
+INSERT new key, exclusive (Engine.set)                                      62.5 [20.0%]*(5)         158.4 [18.4%]*(5)         245.0 [14.7%]*(5)         253.5 [ 6.2%] (5)         436.0 [ 3.7%] (5)         702.3 [ 2.8%] (5)
+INSERT new key, persistent (Index.set + release old)                        58.4 [92.8%]*(5)         150.0 [22.2%]*(5)         227.5 [12.1%]*(5)         246.2 [ 6.5%] (5)         417.3 [ 3.1%] (5)         658.3 [ 2.0%] (5)
+SPLIT: Index.set only (old roots kept alive)                                37.5 [11.2%]*(5)          79.2 [26.3%]*(5)         124.2 [10.4%]*(5)         138.0 [14.1%]*(5)         190.9 [ 3.4%] (5)         441.4 [ 6.3%] (5)
+SPLIT: release of the superseded roots                                      16.7 [24.6%]*(5)          70.9 [29.3%]*(5)         102.5 [11.8%]*(5)         139.7 [14.2%]*(5)         220.0 [ 2.5%] (5)         470.7 [ 2.6%] (5)
+INSERT new key, fully shared root (1 SET per fork)                          33.3 [12.3%]*(5)          83.3 [25.1%]*(5)         115.0 [ 7.2%] (5)         142.4 [ 9.1%] (5)         199.8 [ 5.7%] (5)         460.0 [ 7.3%] (5)
+INSERT new key, sustained on a fork (parent alive)                          58.4 [14.4%]*(5)         137.5 [24.2%]*(5)         207.5 [ 7.8%] (5)         245.5 [10.4%]*(5)         412.9 [ 4.4%] (5)         685.1 [ 3.3%] (5)
+INSERT new key, parent after branching (fork alive)                         66.7 [18.7%]*(5)         141.6 [23.5%]*(5)         211.7 [ 8.1%] (5)         246.0 [ 9.0%] (5)         414.1 [ 3.9%] (5)         671.0 [ 3.7%] (5)
+INSERT new key, after dropping the fork (exclusive again)                  120.9 [20.7%]*(5)         187.5 [24.4%]*(5)         262.5 [ 8.3%] (5)         276.5 [ 9.4%] (5)         436.3 [ 3.6%] (5)         736.5 [ 2.2%] (5)
+MODEL lower bound, in-place insert (walk + 1 table + 1 entry)               33.3 [24.9%]*(5)          41.6 [20.2%]*(5)          45.0 [ 7.3%] (5)          41.5 [ 8.4%] (5)          52.3 [ 9.2%] (5)          99.8 [ 5.2%] (5)
+GET existing (Engine.get)                                                                  -          13.7 [23.4%]*(5)          19.0 [12.6%]*(5)          17.8 [12.4%]*(5)          21.3 [ 6.1%] (5)          53.0 [16.4%]*(5)
+GET miss, fresh key (traversal only)                                                       -           7.2 [23.6%]*(5)          13.4 [14.9%]*(5)          13.8 [11.6%]*(5)          18.7 [12.3%]*(5)          35.9 [ 7.0%] (5)
+UPDATE existing (Engine.set, exclusive, in place)                                          -          37.1 [16.4%]*(5)          49.2 [12.0%]*(5)          66.4 [ 8.1%] (5)          84.3 [ 4.5%] (5)         192.0 [59.2%]*(5)
+* = spread over runs above 10%: treat as noisy / inconclusive
+
+allocator traffic per op (median of runs): allocs / frees / bytes / freed
+INSERT new key, exclusive (Engine.set)                              2.14/ 0.91/   143/   41    3.08/ 1.84/   391/  287    3.66/ 2.27/   548/  441    4.29/ 3.04/   712/  608    5.06/ 3.83/   915/  812    5.66/ 4.26/  1075/  969  
+INSERT new key, persistent (Index.set + release old)                2.14/ 0.91/   143/   41    3.08/ 1.84/   391/  287    3.66/ 2.27/   548/  441    4.29/ 3.04/   712/  608    5.06/ 3.83/   915/  812    5.66/ 4.26/  1075/  969  
+INSERT new key, fully shared root (1 SET per fork)                  2.00/ 0.00/   108/    0    3.07/ 0.00/   389/    0    3.65/ 0.00/   542/    0    4.28/ 0.00/   708/    0    5.05/ 0.00/   912/    0    5.64/ 0.00/  1070/    0  
+INSERT new key, sustained on a fork (parent alive)                  2.14/ 0.91/   143/   41    3.08/ 1.03/   391/  236    3.66/ 1.71/   548/  381    4.29/ 2.33/   712/  550    5.06/ 3.03/   915/  760    5.66/ 3.71/  1075/  908  
+INSERT new key, parent after branching (fork alive)                 2.14/ 0.91/   143/   41    3.08/ 1.03/   391/  236    3.66/ 1.71/   548/  381    4.29/ 2.33/   712/  550    5.06/ 3.03/   915/  760    5.66/ 3.71/  1075/  908  
+INSERT new key, after dropping the fork (exclusive again)           2.38/ 1.07/   208/  104    3.09/ 1.87/   395/  292    3.70/ 2.31/   557/  451    4.31/ 3.05/   718/  613    5.08/ 3.87/   920/  817    5.70/ 4.30/  1085/  979  
+UPDATE existing (Engine.set, exclusive, in place)                                          -  1.00/ 1.00/    92/   92    1.00/ 1.00/    92/   92    1.00/ 1.00/    92/   92    1.00/ 1.00/    92/   92    1.00/ 1.00/    92/   92  

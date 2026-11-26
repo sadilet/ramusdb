@@ -1,0 +1,200 @@
+[
+ {
+  "target": "ramus-base",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 567205.8,
+  "p50_us": 27.007,
+  "p99_us": 47.103,
+  "ok_ops": 3000000,
+  "duration_s": 5.2891,
+  "rep": 1
+ },
+ {
+  "target": "ramus-inplace",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 813906.5,
+  "p50_us": 18.047,
+  "p99_us": 37.119,
+  "ok_ops": 3000000,
+  "duration_s": 3.6859,
+  "rep": 1
+ },
+ {
+  "target": "redis",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 718399.6,
+  "p50_us": 21.119,
+  "p99_us": 36.095,
+  "ok_ops": 3000000,
+  "duration_s": 4.1759,
+  "rep": 1
+ },
+ {
+  "target": "ramus-base",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 546892.5,
+  "p50_us": 161.791,
+  "p99_us": 1171.455,
+  "ok_ops": 3000000,
+  "duration_s": 5.4855,
+  "rep": 1
+ },
+ {
+  "target": "ramus-inplace",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 920888.0,
+  "p50_us": 106.495,
+  "p99_us": 573.439,
+  "ok_ops": 3000000,
+  "duration_s": 3.2577,
+  "rep": 1
+ },
+ {
+  "target": "redis",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 1310460.3,
+  "p50_us": 93.183,
+  "p99_us": 186.367,
+  "ok_ops": 3000000,
+  "duration_s": 2.2893,
+  "rep": 1
+ },
+ {
+  "target": "ramus-inplace",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 794088.8,
+  "p50_us": 18.047,
+  "p99_us": 37.119,
+  "ok_ops": 3000000,
+  "duration_s": 3.7779,
+  "rep": 2
+ },
+ {
+  "target": "redis",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 661711.3,
+  "p50_us": 24.063,
+  "p99_us": 39.167,
+  "ok_ops": 3000000,
+  "duration_s": 4.5337,
+  "rep": 2
+ },
+ {
+  "target": "ramus-base",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 526081.8,
+  "p50_us": 29.055,
+  "p99_us": 47.103,
+  "ok_ops": 3000000,
+  "duration_s": 5.7025,
+  "rep": 2
+ },
+ {
+  "target": "ramus-inplace",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 916344.2,
+  "p50_us": 106.495,
+  "p99_us": 569.343,
+  "ok_ops": 3000000,
+  "duration_s": 3.2739,
+  "rep": 2
+ },
+ {
+  "target": "redis",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 1308297.2,
+  "p50_us": 95.231,
+  "p99_us": 189.439,
+  "ok_ops": 3000000,
+  "duration_s": 2.2931,
+  "rep": 2
+ },
+ {
+  "target": "ramus-base",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 542445.1,
+  "p50_us": 145.407,
+  "p99_us": 1392.639,
+  "ok_ops": 3000000,
+  "duration_s": 5.5305,
+  "rep": 2
+ },
+ {
+  "target": "redis",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 675692.7,
+  "p50_us": 24.063,
+  "p99_us": 37.119,
+  "ok_ops": 3000000,
+  "duration_s": 4.4399,
+  "rep": 3
+ },
+ {
+  "target": "ramus-base",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 529481.6,
+  "p50_us": 29.055,
+  "p99_us": 51.199,
+  "ok_ops": 3000000,
+  "duration_s": 5.6659,
+  "rep": 3
+ },
+ {
+  "target": "ramus-inplace",
+  "clients": 1,
+  "keys": 3000000,
+  "ops_per_sec": 784670.9,
+  "p50_us": 18.047,
+  "p99_us": 37.119,
+  "ok_ops": 3000000,
+  "duration_s": 3.8233,
+  "rep": 3
+ },
+ {
+  "target": "redis",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 1286177.5,
+  "p50_us": 95.231,
+  "p99_us": 196.607,
+  "ok_ops": 3000000,
+  "duration_s": 2.3325,
+  "rep": 3
+ },
+ {
+  "target": "ramus-base",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 536435.6,
+  "p50_us": 164.863,
+  "p99_us": 1187.839,
+  "ok_ops": 3000000,
+  "duration_s": 5.5925,
+  "rep": 3
+ },
+ {
+  "target": "ramus-inplace",
+  "clients": 8,
+  "keys": 3000000,
+  "ops_per_sec": 887599.4,
+  "p50_us": 107.007,
+  "p99_us": 622.591,
+  "ok_ops": 3000000,
+  "duration_s": 3.3799,
+  "rep": 3
+ }
+]

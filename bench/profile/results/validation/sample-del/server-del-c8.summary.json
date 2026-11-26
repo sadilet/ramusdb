@@ -1,0 +1,8 @@
+{
+ "keys": 1000000,
+ "calibrated_total_s": 2.611743927001953,
+ "measured_window_s": 0.9836,
+ "sampled_at_s": 1.391434907913208,
+ "sample_len_s": 2.1165130138397217,
+ "server_cpu_pct": 52.917227188134596
+}

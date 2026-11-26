@@ -1,0 +1,22 @@
+# del_profile n=100000 del_batch=10000 probe=100000 optimize=fast reps=7
+# methodology: DEL-hit reps delete 10000 distinct keys (every 10th), then re-SET only those keys
+# keys=16B values=64B; median of 7; alloc counters cover measured ops only (no warm in counters)
+
+  UPDATE existing (Engine.set, exclusive)                 83.9 ns/op (min 73.7, max 94.1)  allocs 1.000  frees 1.000  bytes 92.0  freed 92.0
+  GET existing (Engine.get)                               19.7 ns/op (min 19.2, max 27.2)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  DEL miss (Engine.del)                                   36.5 ns/op (min 33.9, max 47.5)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0  inplace hit 0 miss 0 fallback 0
+  DEL hit exclusive (Engine.del, 10% batch)              445.1 ns/op (min 432.7, max 504.6)  [timing only; see alloc window]
+  DEL hit exclusive alloc window                         449.9 ns/op (single batch)          allocs 3.781  frees 5.031  bytes 805.0  freed 909.0  inplace hit 0 miss 0 fallback 0
+  DEL hit exclusive (Index.delete+release)               469.1 ns/op (min 431.3, max 524.7)
+  DEL hit Index alloc window                           allocs 3.781  frees 5.031  bytes 805.0  freed 909.0
+  LOWER BOUND exclusive DEL (get + 1 table + entry alloc/free)    71.2 ns/op (min 69.3, max 72.4)
+  SPLIT: Index.delete only (old roots kept alive)        205.8 ns/op (min 197.6, max 262.7)
+  SPLIT: release of the superseded roots (frees)         235.0 ns/op (min 226.5, max 299.2)
+  DEL hit, fully shared root (first DEL per fork)        209.7 ns/op (min 199.2, max 235.4)  allocs 3.808  frees 0.000  bytes 808.6  freed 0.0  [B=10000 forks, 1 DEL each]  inplace hit 0 miss 0 fallback 0
+      (for reference) deleteBranch per fork              236.8 ns/op (min 219.2, max 256.9)  [deleteBranch of a fork with 1 private path]
+  DEL hit, sustained on a fork (10% batch)               374.8 ns/op (min 352.6, max 409.1)  allocs 3.781  frees 3.029  bytes 805.0  freed 756.9  inplace hit 0 miss 0 fallback 0
+  DEL+reSET same key pair (exclusive)                    574.1 ns/op (min 556.8, max 576.8)  allocs 9.000  frees 9.000  bytes 1700.0  freed 1700.0  [pair cost]
+  DEL drain (all keys, shrinking tree)                   401.4 ns/op (min 401.4, max 401.4)  allocs 3.403  frees 4.724  bytes 722.1  freed 827.3  inplace hit 0 miss 0 fallback 0
+  drain removed 100000 of 100000, dbsize after 0, liveBytes after 0
+
+# done liveBytes=10514744 dbsize=100000

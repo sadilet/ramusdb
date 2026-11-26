@@ -1,0 +1,10 @@
+scenario     c target         runs  median ops/s                   range  spread    p50    p99  window
+update-1m    1 base              1       824,344    824,344..824,344       0.0%     17u    46u  10.00s
+update-1m    1 new               1       842,382    842,382..842,382       0.0%     17u    34u  10.00s
+update-1m    1 redis             1       666,162    666,162..666,162       0.0%     23u    34u  10.00s
+update-1m    1 new/base = 1.02   base/redis = 1.24   new/redis = 1.26
+update-1m    8 base              1     1,110,051  1,110,051..1,110,051     0.0%     82u   479u  10.00s
+update-1m    8 new               1     1,094,275  1,094,275..1,094,275     0.0%     83u   487u  10.00s
+update-1m    8 redis             1     1,163,435  1,163,435..1,163,435     0.0%    110u   191u  10.00s
+update-1m    8 new/base = 0.99   base/redis = 0.95   new/redis = 0.94
+* spread above 10%: noisy, treat the ratio as indicative

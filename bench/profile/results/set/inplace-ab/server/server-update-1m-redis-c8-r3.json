@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 7398, "workload": "update", "read_pct": 0, "clients": 8, "pipeline": 16, "keys": 1000000, "key_size": 16, "value_size": 64, "warmup_s": 1.000, "duration_s": 10.000, "seed": 1, "run_id": "ins", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": false, "termination_reason": "duration_elapsed", "planned_duration_s": 10.000, "actual_duration_s": 10.0000, "successful_ops": 9644736,
+   "budget": {"applies": false, "key_budget": 5000000, "memory_budget_bytes": 0, "effective_key_limit": 0, "keys_issued": 0, "bytes_issued": 0, "limit_reached": null, "warmup_truncated": false}},
+ "warmup": {"ok_ops": 1034000, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 1.000},
+ "measure": {
+  "total_ops": 9644736, "ok_ops": 9644736, "failed_ops": 0, "duration_s": 10.0000, "ops_per_sec": 964473.6, "attempted_ops_per_sec": 964473.6,
+  "by_op": {"get": {"ok": 0, "failed": 0}, "set": {"ok": 9644736, "failed": 0}, "del": {"ok": 0, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 128},
+  "error_samples": [],
+  "latency_us": {"count": 9644736, "avg": 132.473, "min": 32.000, "p50": 119.295, "p95": 251.903, "p99": 354.303, "p99_9": 454.655, "max": 55073.000},
+  "timeline": [{"t": 1.00, "ops_per_sec": 1068824.6}, {"t": 2.01, "ops_per_sec": 988010.1}, {"t": 3.01, "ops_per_sec": 993574.2}, {"t": 4.02, "ops_per_sec": 967581.4}, {"t": 5.02, "ops_per_sec": 935310.6}, {"t": 6.03, "ops_per_sec": 937130.8}, {"t": 7.03, "ops_per_sec": 995004.1}, {"t": 8.03, "ops_per_sec": 947049.9}, {"t": 9.03, "ops_per_sec": 924418.6}]
+ },
+ "client": {"threads": 8, "cpu_seconds": 10.055, "cpu_percent_of_one_core": 100.5},
+ "dataset": {"needed": true, "keys": 1000000, "populated": 1000000, "populate_failed": 0, "populate_s": 0.608, "verify_pct": 100, "verify_checked": 1000000, "verify_failed": 0, "verify_s": 0.380, "digest": "810b9c0fadfbed3f", "digest_match": true},
+ "post_verify": {"done": true, "checked": 199636, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

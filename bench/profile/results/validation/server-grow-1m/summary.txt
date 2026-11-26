@@ -1,0 +1,10 @@
+scenario     c target         runs  median ops/s                   range  spread    p50    p99  window
+grow-1m      1 base              3       601,158    589,980..605,605       2.6%     25u    67u   1.66s
+grow-1m      1 new               3       970,657    812,695..986,114      17.9%*    15u    41u   1.03s
+grow-1m      1 redis             3       639,934    598,002..662,417      10.1%*    22u    71u   1.56s
+grow-1m      1 new/base = 1.61   base/redis = 0.94   new/redis = 1.52
+grow-1m      8 base              3       617,233    546,419..659,151      18.3%*   144u  1032u   1.62s
+grow-1m      8 new               3     1,099,953  1,085,053..1,117,756     3.0%     84u   500u   0.91s
+grow-1m      8 redis             3     1,231,604  1,218,695..1,246,850     2.3%     99u   233u   0.81s
+grow-1m      8 new/base = 1.78   base/redis = 0.50   new/redis = 0.89
+* spread above 10%: noisy, treat the ratio as indicative

@@ -1,0 +1,18 @@
+threads in sample: 9; connection threads: 1; samples per connection thread: [3428]
+connection-thread self samples: 3428
+     1602  46.7%  recv (waiting for the client)
+      658  19.2%  send
+      393  11.5%  malloc/free
+      383  11.2%  index: insertAt
+      250   7.3%  index: releaseNode
+       69   2.0%  other: server.commands.cmdSet
+       31   0.9%  other: Io.Group.concurrent__func_43.TypeErased.start
+       24   0.7%  mem* (copy/zero)
+        9   0.3%  hash / key compare
+        4   0.1%  other: server.resp.writeLine
+        2   0.1%  other: Io.Threaded.operate
+        1   0.0%  index: makePair
+        1   0.0%  other: heap.c_allocator_impl.alloc
+        1   0.0%  other: Io.net.Stream.Writer.drain
+
+connection-thread time: mutex-parked 0.0%  recv 46.7%  send 19.2%  index+allocator compute 30.9%  other (parse/format/dispatch) 3.2%

@@ -5,11 +5,14 @@
 //!
 //! Root ownership protocol (see `index.zig`): each branch owns exactly one reference
 //! to its root.
-//!   * SET: try `index.tryUpdateInPlace` first (consuming; keeps the same `Root` when
-//!     the root-to-entry path is exclusively owned). On `.ineligible`, fall back to
+//!   * SET: try `index.trySetInPlace` first (consuming; replaces an existing key or adds
+//!     a new one, mutating the branch's own `Root` when the whole walked path is
+//!     exclusively owned). On `.ineligible`, fall back to
 //!     `new = index.set(old)`, then `release(old)`, then store `new`.
-//!   * DEL: `new = index.delete(old)`, then `release(old)`, then store `new`.
-//!     If the index fails, the branch is left unchanged.
+//!   * DEL: try `index.tryDeleteInPlace` first (consuming; mutates the branch's own
+//!     `Root` when the whole root-to-entry path is exclusively owned). On
+//!     `.ineligible`, fall back to `new = index.delete(old)`, then `release(old)`,
+//!     then store `new`. If the index fails, the branch is left unchanged.
 //!   * create branch: the new branch shares the source's root and `retain`s it.
 //!   * delete branch: `release` its root and free its name.
 //!
@@ -109,15 +112,17 @@ pub fn get(self: *const Engine, branch: []const u8, key: []const u8) Error!?[]co
 
 /// SET. Key and value are copied. If this fails, the branch is unchanged.
 ///
-/// When the branch uniquely owns the root-to-entry path, an existing key is replaced
-/// in place (see `Index.tryUpdateInPlace`) and the branch keeps the same `Root`
-/// value. Otherwise the persistent path-copying `set` runs and the old root is
-/// released as before.
+/// When the branch uniquely owns the whole path walked for the key, an existing key is
+/// replaced and a new key is added in place (see `Index.trySetInPlace`, one walk for
+/// both); the branch keeps its one root reference and `Index.trySetInPlace` updates
+/// the stored `Root`. Otherwise the persistent path-copying `set` runs and the old
+/// root is released as before.
 pub fn set(self: *Engine, branch: []const u8, key: []const u8, value: []const u8) Error!void {
     const b = self.branches.getPtr(branch) orelse return error.BranchNotFound;
-    switch (try self.index.tryUpdateInPlace(b.root, key, value)) {
-        .done => return,
+    switch (try self.index.trySetInPlace(&b.root, key, value)) {
+        .inserted, .updated => return,
         .ineligible => {},
+        .exists => unreachable, // only reported by the insert-only variant
     }
     const new_root = try self.index.set(b.root, key, value);
     self.index.release(b.root);
@@ -125,8 +130,18 @@ pub fn set(self: *Engine, branch: []const u8, key: []const u8, value: []const u8
 }
 
 /// DEL. Returns whether the key existed. If this fails, the branch is unchanged.
+///
+/// When the branch uniquely owns the root-to-entry path the entry is removed in place
+/// (see `Index.tryDeleteInPlace`, which also updates `b.root`). Otherwise the
+/// persistent `delete` runs and the old root is released as before. `Index.delete`
+/// itself is unchanged.
 pub fn del(self: *Engine, branch: []const u8, key: []const u8) Error!bool {
     const b = self.branches.getPtr(branch) orelse return error.BranchNotFound;
+    switch (try self.index.tryDeleteInPlace(&b.root, key)) {
+        .removed => return true,
+        .absent => return false,
+        .ineligible => {},
+    }
     // An absent key yields the same version again (with an extra reference), so
     // the key counts tell whether anything was removed.
     const new_root = try self.index.delete(b.root, key);

@@ -1,0 +1,22 @@
+# optimize=fast link_libc=true init.gpa is SmpAllocator=false
+# sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+# set_profile timing n=1000 batch=100 reps=2001 (rep 0 discarded) optimize=fast allocator=libc
+# keys=16B values=64B; each batch inserts fresh ids (never reused in this process); tree restored to n keys after each batch
+
+  growth from empty (Engine.set of ids 0..n, one pass; includes every table growth):
+    ids [       0,     100)    256.3 ns/insert  allocs 2.75 frees 1.42 bytes 300
+    ids [     100,    1000)    254.2 ns/insert  allocs 3.43 frees 2.12 bytes 480
+  GET existing (Engine.get)                                   17.0 ns/op (min 15.3, max 25.2)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  GET miss, fresh key (traversal only)                        11.5 ns/op (min 10.3, max 27.9)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  UPDATE existing (Engine.set, exclusive, in place)           45.7 ns/op (min 42.6, max 738.4)  allocs 1.000  frees 1.000  bytes 92.0  freed 92.0
+  INSERT new key, exclusive (Engine.set)                     222.9 ns/op (min 204.2, max 450.4)  allocs 3.664  frees 2.269  bytes 547.5  freed 441.1  inplace_updates 0 update_fallbacks 200100
+  INSERT new key, persistent (Index.set + release old)       203.3 ns/op (min 192.5, max 591.7)  allocs 3.664  frees 2.269  bytes 547.5  freed 441.1
+  SPLIT: Index.set only (old roots kept alive)               115.0 ns/op (min 107.5, max 912.9)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  SPLIT: release of the superseded roots                      94.6 ns/op (min 87.9, max 518.8)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  INSERT new key, fully shared root (1 SET per fork)         108.8 ns/op (min 99.2, max 792.9)  allocs 3.645  frees 0.000  bytes 542.3  freed 0.0
+  INSERT new key, sustained on a fork (parent alive)         198.8 ns/op (min 178.8, max 1015.0)  allocs 3.664  frees 1.713  bytes 547.5  freed 381.3
+  INSERT new key, parent after branching (fork alive)        200.0 ns/op (min 184.2, max 323.8)  allocs 3.664  frees 1.713  bytes 547.5  freed 381.3
+  INSERT new key, after dropping the fork (exclusive again)   243.3 ns/op (min 225.0, max 527.1)  allocs 3.702  frees 2.307  bytes 557.4  freed 451.0
+  MODEL lower bound, in-place insert (walk + 1 table + 1 entry)    45.8 ns/op (min 37.1, max 287.5)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0  [hypothetical, not an implementation]
+
+# done n=1000 liveBytes=105000 dbsize=1000

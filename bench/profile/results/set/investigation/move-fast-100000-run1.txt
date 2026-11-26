@@ -1,0 +1,6 @@
+# optimize=fast link_libc=true init.gpa is SmpAllocator=false
+# sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+# set_profile move n=100000 batch=10000 reps=100 (rep 0 discarded) allocator=fast
+  persistent insert, production (retain + release cascade)     301.8 ns/op (min 272.6, max 367.3)
+  persistent insert, MOVE model (tables rebuilt, no sibling refcounts)   157.2 ns/op (min 141.5, max 183.8)
+  refcount traffic share of the production insert   47.9 %

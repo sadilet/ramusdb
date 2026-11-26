@@ -1,0 +1,7 @@
+{
+ "tag": "sample-server-set-c8",
+ "server_cpu_pct_during_sample": 106.96272574816274,
+ "ops_per_sec": 562937.2,
+ "duration_s": 8.882,
+ "early": true
+}
