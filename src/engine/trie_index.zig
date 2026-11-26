@@ -32,10 +32,12 @@
 //!     allocations inside each operation guarantees this (see `insertAt`).
 //!
 //! ## Costs
-//! Reads touch no counters. A write on a path of depth d allocates d tables, copies
-//! their slots and does one reference-count increment per copied slot (up to 32 per
-//! level, on memory that may be cold); `release` of the old version does the matching
-//! decrements. Deleting a large branch frees everything only it owned in one call.
+//! Reads touch no counters. A path-copying write on a path of depth d allocates d
+//! tables, copies their slots and does one reference-count increment per copied slot
+//! (up to 32 per level, on memory that may be cold); `release` of the old version does
+//! the matching decrements. An exclusive existing-key update via `tryUpdateInPlace`
+//! allocates only the new entry. Deleting a large branch frees everything only it
+//! owned in one call.
 //!
 //! Single-threaded: reference counts are plain integers.
 
@@ -79,6 +81,10 @@ pub const Stats = struct {
     root_refs_acquired: usize = 0,
     /// Root references given back via `release`.
     root_refs_released: usize = 0,
+    /// Successful in-place updates of an existing key (see `tryUpdateInPlace`).
+    in_place_updates: usize = 0,
+    /// `tryUpdateInPlace` returned ineligible (shared path or missing key).
+    in_place_fallbacks: usize = 0,
 
     pub fn liveBytes(s: Stats) usize {
         return s.alloc_bytes - s.freed_bytes;
@@ -296,6 +302,9 @@ pub fn get(self: *const TrieIndex, root: Root, key: []const u8) ?[]const u8 {
 /// Returns a new root equal to `root` with `key` set to `value`. `root` is unchanged
 /// and still owned by the caller; the returned root is a new reference owned by the
 /// caller. Key and value bytes are copied. On error nothing has changed.
+///
+/// Always path-copies. For a consuming update of a uniquely owned root (the engine's
+/// branch write), see `tryUpdateInPlace`.
 pub fn set(self: *TrieIndex, root: Root, key: []const u8, value: []const u8) Allocator.Error!Root {
     const entry = try self.newEntry(key, value);
     // `insertAt` does not consume `entry` when it fails.
@@ -305,6 +314,104 @@ pub fn set(self: *TrieIndex, root: Root, key: []const u8, value: []const u8) All
     const node = try self.insertAt(root.node, 0, self.hash_fn(self.seed, key), entry, &added);
     self.stats.root_refs_acquired += 1;
     return .{ .node = node, .len = root.len + @intFromBool(added) };
+}
+
+/// Result of `tryUpdateInPlace`.
+pub const InPlaceResult = enum {
+    /// Path was exclusively owned and the existing key was replaced in place.
+    /// The caller's `Root` still owns the (same) version; its contents now include
+    /// the new value. No new root reference was acquired.
+    done,
+    /// Not eligible: missing key, empty root, or some node on the path has `refs > 1`.
+    /// The tree is untouched; the caller should fall back to `set` (path-copy).
+    ineligible,
+};
+
+/// Shape-preserving in-place replacement of an existing key, allowed only when every
+/// table/bucket from the root down to the entry's parent has `refs == 1`.
+///
+/// Why this is not folded into `set`: `set`'s contract keeps the input `Root` as an
+/// unchanged snapshot of the old version. A uniquely owned node (`refs == 1`) is
+/// exactly the node that input `Root` points at, so mutating it would change what the
+/// caller's still-held handle observes. In-place is only sound for a *consuming*
+/// write, where the caller abandons observing the pre-update contents through that
+/// handle (the engine does: it only `release`s the old root after a successful write).
+///
+/// Ownership criterion (checked top-down, not from the leaf alone):
+///   * `Node.refs` counts parent slots pointing at the node; for the root table it
+///     also counts every live `Root` that holds it (`retain` / `emptyRoot` / `set` /
+///     `delete`).
+///   * `refs == 1` on the root means exactly one `Root` holder — this caller.
+///   * `refs == 1` on each child on the path means exactly one parent slot points at
+///     it. Combined with an exclusive parent, no other version can reach that child.
+///   * The entry's own `refs` is irrelevant for eligibility: the slot is replaced and
+///     the old entry is `release`d (freed only if nothing else holds it).
+///
+/// Failure atomicity: the new entry is allocated before any slot is written. On
+/// `error.OutOfMemory` the tree is unchanged and the caller's root is still valid.
+pub fn tryUpdateInPlace(self: *TrieIndex, root: Root, key: []const u8, value: []const u8) Allocator.Error!InPlaceResult {
+    const root_node = root.node orelse {
+        self.stats.in_place_fallbacks += 1;
+        return .ineligible;
+    };
+    if (root_node.refs != 1) {
+        self.stats.in_place_fallbacks += 1;
+        return .ineligible;
+    }
+
+    const h = self.hash_fn(self.seed, key);
+    var node = root_node;
+    var level: u32 = 0;
+    while (true) {
+        if (level >= bucket_level) {
+            const n = node.bits;
+            const slots = node.slots(n);
+            for (slots, 0..) |slot, i| {
+                const old_entry = slot.entry();
+                if (!std.mem.eql(u8, old_entry.key(), key)) continue;
+                // Eligible: exclusive bucket, existing key. Allocate before mutate.
+                const new_entry = try self.newEntry(key, value);
+                slots[i] = .fromEntry(new_entry);
+                self.releaseEntry(old_entry);
+                self.stats.in_place_updates += 1;
+                return .done;
+            }
+            self.stats.in_place_fallbacks += 1;
+            return .ineligible;
+        }
+
+        const bit = @as(u32, 1) << fragment(h, level);
+        if (node.bits & bit == 0) {
+            self.stats.in_place_fallbacks += 1;
+            return .ineligible;
+        }
+        const n: usize = @popCount(node.bits);
+        const pos: usize = @popCount(node.bits & (bit - 1));
+        const slots = node.slots(n);
+        const existing = slots[pos];
+
+        if (existing.isEntry()) {
+            const old_entry = existing.entry();
+            if (!std.mem.eql(u8, old_entry.key(), key)) {
+                // Different key in this slot: needs a structural split → COW.
+                self.stats.in_place_fallbacks += 1;
+                return .ineligible;
+            }
+            const new_entry = try self.newEntry(key, value);
+            slots[pos] = .fromEntry(new_entry);
+            self.releaseEntry(old_entry);
+            self.stats.in_place_updates += 1;
+            return .done;
+        }
+
+        const child = existing.node();
+        if (child.refs != 1) {
+            self.stats.in_place_fallbacks += 1;
+            return .ineligible;
+        }
+        node = child;
+        level += 1;
+    }
 }
 
 /// Returns a new root equal to `root` without `key`. `root` is unchanged and still

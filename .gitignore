@@ -3,4 +3,5 @@
 zig-out/
 .vscode/
 bench/build/
+results/
 __pycache__/

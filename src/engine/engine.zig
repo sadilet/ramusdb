@@ -5,7 +5,10 @@
 //!
 //! Root ownership protocol (see `index.zig`): each branch owns exactly one reference
 //! to its root.
-//!   * write: `new = index.set/delete(old)`, then `release(old)`, then store `new`.
+//!   * SET: try `index.tryUpdateInPlace` first (consuming; keeps the same `Root` when
+//!     the root-to-entry path is exclusively owned). On `.ineligible`, fall back to
+//!     `new = index.set(old)`, then `release(old)`, then store `new`.
+//!   * DEL: `new = index.delete(old)`, then `release(old)`, then store `new`.
 //!     If the index fails, the branch is left unchanged.
 //!   * create branch: the new branch shares the source's root and `retain`s it.
 //!   * delete branch: `release` its root and free its name.
@@ -105,8 +108,17 @@ pub fn get(self: *const Engine, branch: []const u8, key: []const u8) Error!?[]co
 }
 
 /// SET. Key and value are copied. If this fails, the branch is unchanged.
+///
+/// When the branch uniquely owns the root-to-entry path, an existing key is replaced
+/// in place (see `Index.tryUpdateInPlace`) and the branch keeps the same `Root`
+/// value. Otherwise the persistent path-copying `set` runs and the old root is
+/// released as before.
 pub fn set(self: *Engine, branch: []const u8, key: []const u8, value: []const u8) Error!void {
     const b = self.branches.getPtr(branch) orelse return error.BranchNotFound;
+    switch (try self.index.tryUpdateInPlace(b.root, key, value)) {
+        .done => return,
+        .ineligible => {},
+    }
     const new_root = try self.index.set(b.root, key, value);
     self.index.release(b.root);
     b.root = new_root;

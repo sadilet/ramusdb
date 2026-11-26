@@ -8,7 +8,11 @@
 //!   create(gpa) !*Index          deinit()
 //!   emptyRoot() Root             (owned reference)
 //!   get(root, key) ?[]const u8
-//!   set(root, key, value) !Root  (owned reference; copies key and value)
+//!   set(root, key, value) !Root  (owned reference; copies key and value; always path-copies)
+//!   tryUpdateInPlace(root, key, value) !InPlaceResult
+//!       Consuming-style update for a uniquely owned path (see trie_index.zig). The
+//!       engine uses this before `set` for existing-key writes; `set` itself stays
+//!       purely persistent so a borrowed input root remains an unchanged snapshot.
 //!   delete(root, key) !Root      (owned reference; the same version if key is absent)
 //!   len(root) usize
 //!   retain(root)                 release(root)
