@@ -1,0 +1,24 @@
+# RamusDB UPDATE investigation harness
+optimize=fast link_libc=true init.gpa is SmpAllocator=false
+sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+
+## Timing: init.gpa (what the server uses), 1000000 keys, 200000 random ops per rep, median of 7
+  insert new key (index)                                  477.9 ns/op   (single pass, includes growth)
+  UPDATE via Engine.set (full engine path)                689.8 ns/op   (min 687.8, max 698.4)
+  UPDATE via Index.set + release (no engine)              696.3 ns/op   (min 690.7, max 705.7)
+  GET via Index.get                                        45.2 ns/op   (min 43.9, max 47.5)
+  hash only (Wyhash of the 16-byte key)                     1.7 ns/op   (min 1.6, max 2.4)
+  LOWER BOUND A: get + new entry alloc/copy/free          108.5 ns/op   (min 104.2, max 128.0)
+  LOWER BOUND B: get + overwrite value bytes in place      53.8 ns/op   (min 52.0, max 56.4)
+  DEL existing key (Index.delete + release)               716.6 ns/op
+  insert a just-deleted key back (Index.set)              655.5 ns/op
+
+## Timing: std.heap.smp_allocator (what a Linux build without libc would use), 1000000 keys, 200000 random ops per rep, median of 7
+  insert new key (index)                                  432.9 ns/op   (single pass, includes growth)
+  UPDATE via Engine.set (full engine path)                603.9 ns/op   (min 600.4, max 619.4)
+  UPDATE via Index.set + release (no engine)              608.6 ns/op   (min 602.4, max 628.6)
+
+## Timing: unlocked size-class freelist (allocator ablation), 1000000 keys, 200000 random ops per rep, median of 7
+  insert new key (index)                                  408.7 ns/op   (single pass, includes growth)
+  UPDATE via Engine.set (full engine path)                581.5 ns/op   (min 579.4, max 587.9)
+  UPDATE via Index.set + release (no engine)              585.2 ns/op   (min 580.7, max 601.2)

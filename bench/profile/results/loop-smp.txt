@@ -1,0 +1,5 @@
+# RamusDB UPDATE investigation harness
+optimize=fast link_libc=true init.gpa is SmpAllocator=false
+sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+loop: 100000 keys loaded, updating for 12s (pid for `sample` is printed by run.sh)
+loop done: 27200000 updates, 442.8 ns/op

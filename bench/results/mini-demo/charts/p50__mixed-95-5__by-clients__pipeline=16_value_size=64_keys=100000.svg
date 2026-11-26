@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="400" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">mixed-95-5: p50 latency vs clients  [pipeline=16, value_size=64, keys=100000]</text>
+<line x1="78" y1="344.0" x2="740" y2="344.0" stroke="#e5e5e5"/>
+<text x="72" y="348.0" text-anchor="end">10</text>
+<line x1="78" y1="54.0" x2="740" y2="54.0" stroke="#e5e5e5"/>
+<text x="72" y="58.0" text-anchor="end">100</text>
+<line x1="78" y1="54" x2="78" y2="344" stroke="#444"/>
+<line x1="78" y1="344" x2="740" y2="344" stroke="#444"/>
+<text x="243.5" y="362" text-anchor="middle">1</text>
+<text x="574.5" y="362" text-anchor="middle">8</text>
+<text x="409.0" y="388" text-anchor="middle">clients</text>
+<text transform="translate(16,199.0) rotate(-90)" text-anchor="middle">p50 latency (us, log scale)</text>
+<line x1="574.5" y1="70.0" x2="574.5" y2="67.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="70.0" x2="578.5" y2="70.0" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="67.1" x2="578.5" y2="67.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,244.6 574.5,67.1" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="243.5" cy="244.6" r="3.5" fill="#d62728"/>
+<circle cx="574.5" cy="67.1" r="3.5" fill="#d62728"/>
+<rect x="78" y="32" width="12" height="12" fill="#d62728"/>
+<text x="95" y="43">redis</text>
+<line x1="574.5" y1="113.8" x2="574.5" y2="111.7" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="113.8" x2="578.5" y2="113.8" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="111.7" x2="578.5" y2="111.7" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,284.3 574.5,111.7" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="243.5" cy="284.3" r="3.5" fill="#1f77b4"/>
+<circle cx="574.5" cy="111.7" r="3.5" fill="#1f77b4"/>
+<rect x="151" y="32" width="12" height="12" fill="#1f77b4"/>
+<text x="168" y="43">ramus-fast</text>
+<line x1="574.5" y1="88.1" x2="574.5" y2="86.4" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="88.1" x2="578.5" y2="88.1" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="86.4" x2="578.5" y2="86.4" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,277.0 574.5,86.4" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="243.5" cy="277.0" r="3.5" fill="#2ca02c"/>
+<circle cx="574.5" cy="86.4" r="3.5" fill="#2ca02c"/>
+<rect x="259" y="32" width="12" height="12" fill="#2ca02c"/>
+<text x="276" y="43">ramus-safe</text>
+</svg>

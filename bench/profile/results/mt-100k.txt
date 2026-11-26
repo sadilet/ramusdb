@@ -1,0 +1,13 @@
+# RamusDB UPDATE investigation harness
+optimize=fast link_libc=true init.gpa is SmpAllocator=false
+sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+
+## Same UPDATE, executed by T threads in FIFO turns (ticket lock), 100000 keys, init.gpa
+  threads=1  batch=16     409.6 ns per UPDATE under the lock (aggregate: 2441657 updates/s)
+  threads=2  batch=16     478.6 ns per UPDATE under the lock (aggregate: 2089399 updates/s)
+  threads=4  batch=16    1039.7 ns per UPDATE under the lock (aggregate: 961784 updates/s)
+  threads=8  batch=16   61613.1 ns per UPDATE under the lock (aggregate: 16230 updates/s)
+  threads=1  batch=1      433.0 ns per UPDATE under the lock (aggregate: 2309235 updates/s)
+  threads=2  batch=1      695.8 ns per UPDATE under the lock (aggregate: 1437110 updates/s)
+  threads=4  batch=1     1887.8 ns per UPDATE under the lock (aggregate: 529708 updates/s)
+  threads=8  batch=1   363418.9 ns per UPDATE under the lock (aggregate: 2752 updates/s)

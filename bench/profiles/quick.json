@@ -1,0 +1,12 @@
+{
+  "name": "quick",
+  "description": "Reduced matrix, roughly 20-30 minutes for 3 targets: 2s warm-up, 5s measure, 2 repetitions (fewer than the 3 recommended for conclusions; use it to spot problems and trends).",
+  "defaults": {
+    "workload": "get", "clients": 8, "pipeline": 1, "keys": 100000, "key_size": 16, "value_size": 64,
+    "warmup": 2, "duration": 5, "repetitions": 2, "seed": 42
+  },
+  "sweeps": [
+    {"name": "main", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [1, 8], "pipeline": [1, 64]},
+    {"name": "del", "workload": ["del"], "keys": 1000000, "clients": [1, 8], "pipeline": [1, 64]}
+  ]
+}

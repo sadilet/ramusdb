@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 53683, "workload": "set", "read_pct": 0, "clients": 8, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64, "warmup_s": 1.000, "duration_s": 3.000, "seed": 731224559, "run_id": "", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": false, "termination_reason": "duration_elapsed", "planned_duration_s": 3.000, "actual_duration_s": 3.0000, "successful_ops": 941856,
+   "budget": {"applies": true, "key_budget": 5000000, "memory_budget_bytes": 536870912, "effective_key_limit": 5000000, "keys_issued": 941856, "bytes_issued": 75348480, "limit_reached": null, "warmup_truncated": false}},
+ "warmup": {"ok_ops": 611120, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 1.000},
+ "measure": {
+  "total_ops": 941856, "ok_ops": 941856, "failed_ops": 0, "duration_s": 3.0000, "ops_per_sec": 313952.0, "attempted_ops_per_sec": 313952.0,
+  "by_op": {"get": {"ok": 0, "failed": 0}, "set": {"ok": 941856, "failed": 0}, "del": {"ok": 0, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 128},
+  "error_samples": [],
+  "latency_us": {"count": 941856, "avg": 386.992, "min": 34.000, "p50": 177.151, "p95": 888.831, "p99": 1736.703, "p99_9": 13369.343, "max": 676135.000},
+  "timeline": [{"t": 1.00, "ops_per_sec": 538685.3}, {"t": 2.01, "ops_per_sec": 335194.4}]
+ },
+ "client": {"threads": 8, "cpu_seconds": 0.617, "cpu_percent_of_one_core": 20.3},
+ "dataset": {"needed": false, "keys": 100000, "populated": 0, "populate_failed": 0, "populate_s": 0.000, "verify_pct": 100, "verify_checked": 0, "verify_failed": 0, "verify_s": 0.000, "digest": "0000000000000000", "digest_match": false},
+ "post_verify": {"done": true, "checked": 199664, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

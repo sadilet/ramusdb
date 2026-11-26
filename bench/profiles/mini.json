@@ -1,0 +1,13 @@
+{
+  "name": "mini",
+  "description": "Small demonstration matrix, about 20 minutes for 3 targets: every workload at 1 and 8 clients with pipeline 16, plus a pipeline sweep for GET. 3 repetitions, 1s warm-up + 3s measure (much shorter than the 10s + 30s defaults, so expect more noise).",
+  "defaults": {
+    "workload": "get", "clients": 8, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64,
+    "warmup": 1, "duration": 3, "repetitions": 3, "seed": 42
+  },
+  "sweeps": [
+    {"name": "workloads", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [1, 8], "pipeline": [16]},
+    {"name": "get pipeline sweep", "workload": ["get"], "clients": [8], "pipeline": [1, 16, 64, 256]},
+    {"name": "del", "workload": ["del"], "keys": 1000000, "clients": [1, 8], "pipeline": [16]}
+  ]
+}

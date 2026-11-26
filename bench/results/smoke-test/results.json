@@ -1,0 +1,5636 @@
+{
+  "meta": {
+    "label": "smoke",
+    "profile": "smoke",
+    "environment": {
+      "date_utc": "2026-11-25T20:23:34+00:00",
+      "date_local": "2026-11-25T22:23:34+02:00",
+      "system": {
+        "platform": "macOS-26.6-arm64-arm-64bit",
+        "system": "Darwin",
+        "machine": "arm64",
+        "python": "3.10.10",
+        "cpu_count_logical": 6,
+        "cpu_model": "Apple A18 Pro",
+        "memory_bytes": 8589934592,
+        "cpu_count_physical": 6,
+        "cpu_performance_cores": 2,
+        "cpu_efficiency_cores": 4,
+        "os_version": "26.6",
+        "power": "Now drawing from 'Battery Power'",
+        "cpu_pinning": "unavailable on macOS; client and servers share all cores",
+        "memory_gib": 8.0
+      },
+      "client": {
+        "program": "bench/client/rbench.c",
+        "version": "rbench 1.0",
+        "binary_sha256": "4f031a3f19578678a0345d0898784f97e336876c072819593949a865f41714fb",
+        "compiler": [
+          "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+        ],
+        "model": "one thread and one TCP connection per client, closed loop, blocking replies"
+      },
+      "targets": {
+        "ramus-safe": {
+          "kind": "ramus",
+          "binary": "/Users/adilet/projects/ramusDB/bench/build/ramus-safe/bin/ramusdb-server",
+          "build_mode": "ReleaseSafe",
+          "binary_sha256": "7d73f09a91f723549235abeed30f0a8991b3948a539fb57875ed4cdaaf2b2dd8",
+          "zig_version": "0.17.1",
+          "git": {
+            "commit": "3ca9030c7575e90bdb3c43b4e9cf2fde5b7b71d0",
+            "branch": "main",
+            "ramus_sources_dirty": false
+          }
+        },
+        "ramus-fast": {
+          "kind": "ramus",
+          "binary": "/Users/adilet/projects/ramusDB/bench/build/ramus-fast/bin/ramusdb-server",
+          "build_mode": "ReleaseFast",
+          "binary_sha256": "6f08fbe9717a4cdf10831f04b7ade21c8d609294de06d011b543906d0352ab3c",
+          "zig_version": "0.17.1",
+          "git": {
+            "commit": "3ca9030c7575e90bdb3c43b4e9cf2fde5b7b71d0",
+            "branch": "main",
+            "ramus_sources_dirty": false
+          }
+        },
+        "redis": {
+          "kind": "redis",
+          "binary": "/opt/homebrew/bin/redis-server",
+          "version": "Redis server v=8.12.0 sha=00000000:1 malloc=libc bits=64 build=b992988d961ddde5",
+          "config_file": "/Users/adilet/projects/ramusDB/bench/conf/redis.conf",
+          "config_file_text": "# Redis configuration used by ramusbench: a plain in-memory server, NO persistence.\n#\n# ramusbench appends  --port <free port> --bind 127.0.0.1 --dir <fresh temp dir>  and then\n# verifies with CONFIG GET that `save` is empty and `appendonly` is `no`; it refuses to\n# benchmark otherwise. Everything not listed here is the stock Redis default.\n\n# Network: loopback TCP, same transport RamusDB is tested over.\nbind 127.0.0.1\nprotected-mode no\ntcp-backlog 511\ntimeout 0\n\n# Run in the foreground; ramusbench supervises the process.\ndaemonize no\nalways-show-logo no\nloglevel notice\n\n# Persistence OFF: no RDB snapshots, no AOF.\nsave \"\"\nappendonly no\nstop-writes-on-bgsave-error no\n\n# Memory: unbounded (the dataset sizes are chosen to fit in RAM), no eviction.\nmaxmemory 0\n\n# One I/O thread = Redis's classic single-threaded command execution. Redis 8 supports\n# more; that is a different server configuration, so it is pinned here and recorded.\nio-threads 1\n"
+        }
+      },
+      "network": "TCP over 127.0.0.1 (loopback), TCP_NODELAY on the client"
+    },
+    "benchmark": {
+      "configs": 7,
+      "repetitions": 1,
+      "base_seed": 42,
+      "targets": [
+        "ramus-safe",
+        "ramus-fast",
+        "redis"
+      ],
+      "reference_target": "redis",
+      "warmup_default_s": 1.0,
+      "duration_default_s": 2.0,
+      "max_set_keys": 5000000,
+      "max_set_mb": 512,
+      "verify_pct": 100,
+      "target_order": "rotated every repetition to spread thermal/background drift evenly",
+      "server_isolation": "managed: a fresh server process per (config, target, repetition); external: shared server with per-run key prefix, cleaned up",
+      "client_cpus": null,
+      "server_cpus": null,
+      "mode": "managed",
+      "argv": [
+        "bench/ramusbench.py",
+        "matrix",
+        "--profile",
+        "smoke",
+        "--out",
+        "bench/results/smoke-test"
+      ]
+    },
+    "configs": [
+      {
+        "workload": "set",
+        "rbench_workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      {
+        "workload": "update",
+        "rbench_workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      {
+        "workload": "del",
+        "rbench_workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      {
+        "workload": "mixed-50-50",
+        "rbench_workload": "mixed",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      {
+        "workload": "mixed-95-5",
+        "rbench_workload": "mixed",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "set|c2|p16|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 648276410,
+      "config": {
+        "workload": "set",
+        "rbench_workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.279,
+      "server": {
+        "pid": 84280,
+        "port": 52597,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 4800,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 1175504,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 1178176,
+        "rss_samples": 1,
+        "cpu_seconds": 1.8,
+        "cpu_percent": 89.8
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52597",
+        "--workload",
+        "set",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "648276410",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/set_c2_p16_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52597,
+          "workload": "set",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 648276410,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 737616,
+          "budget": {
+            "applies": true,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 536870912,
+            "effective_key_limit": 5000000,
+            "keys_issued": 737616,
+            "bytes_issued": 59009280,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 676864,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 737616,
+          "ok_ops": 737616,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 368808.0,
+          "attempted_ops_per_sec": 368808.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 737616,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 737616,
+            "avg": 86.611,
+            "min": 26.0,
+            "p50": 51.199,
+            "p95": 121.343,
+            "p99": 856.063,
+            "p99_9": 3604.479,
+            "max": 40579.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 590756.2
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.375,
+          "cpu_percent_of_one_core": 18.7
+        },
+        "dataset": {
+          "needed": false,
+          "keys": 10000,
+          "populated": 0,
+          "populate_failed": 0,
+          "populate_s": 0.0,
+          "verify_pct": 100,
+          "verify_checked": 0,
+          "verify_failed": 0,
+          "verify_s": 0.0,
+          "digest": "0000000000000000",
+          "digest_match": false
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 200086,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.58
+    },
+    {
+      "run_id": "set|c2|p16|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 648276410,
+      "config": {
+        "workload": "set",
+        "rbench_workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.053,
+      "server": {
+        "pid": 84303,
+        "port": 52607,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1680,
+        "rss_after_populate_kb": 2176,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 242432,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 242432,
+        "rss_samples": 0,
+        "cpu_seconds": 1.95,
+        "cpu_percent": 97.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52607",
+        "--workload",
+        "set",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "648276410",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/set_c2_p16_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52607,
+          "workload": "set",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 648276410,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1317696,
+          "budget": {
+            "applies": true,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 536870912,
+            "effective_key_limit": 5000000,
+            "keys_issued": 1317696,
+            "bytes_issued": 105415680,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 781152,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1317696,
+          "ok_ops": 1317696,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 658848.0,
+          "attempted_ops_per_sec": 658848.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 1317696,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1317696,
+            "avg": 48.424,
+            "min": 21.0,
+            "p50": 45.055,
+            "p95": 86.015,
+            "p99": 113.151,
+            "p99_9": 164.863,
+            "max": 297.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 686283.5
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.797,
+          "cpu_percent_of_one_core": 39.8
+        },
+        "dataset": {
+          "needed": false,
+          "keys": 10000,
+          "populated": 0,
+          "populate_failed": 0,
+          "populate_s": 0.0,
+          "verify_pct": 100,
+          "verify_checked": 0,
+          "verify_failed": 0,
+          "verify_s": 0.0,
+          "digest": "0000000000000000",
+          "digest_match": false
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 200328,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.22
+    },
+    {
+      "run_id": "set|c2|p16|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 648276410,
+      "config": {
+        "workload": "set",
+        "rbench_workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.057,
+      "server": {
+        "pid": 84315,
+        "port": 52612,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 7056,
+        "rss_after_populate_kb": 7456,
+        "redis_used_memory_after_populate": 1602912,
+        "rss_end_kb": 364272,
+        "redis_used_memory_end": 346754240,
+        "rss_peak_kb": 364272,
+        "rss_samples": 1,
+        "cpu_seconds": 1.43,
+        "cpu_percent": 71.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52612",
+        "--workload",
+        "set",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "648276410",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/set_c2_p16_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52612,
+          "workload": "set",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 648276410,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1561792,
+          "budget": {
+            "applies": true,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 536870912,
+            "effective_key_limit": 5000000,
+            "keys_issued": 1561792,
+            "bytes_issued": 124943360,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 655648,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1561792,
+          "ok_ops": 1561792,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 780896.0,
+          "attempted_ops_per_sec": 780896.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 1561792,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1561792,
+            "avg": 40.768,
+            "min": 18.0,
+            "p50": 37.119,
+            "p95": 62.207,
+            "p99": 85.503,
+            "p99_9": 130.047,
+            "max": 1149.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 747488.2
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.998,
+          "cpu_percent_of_one_core": 49.8
+        },
+        "dataset": {
+          "needed": false,
+          "keys": 10000,
+          "populated": 0,
+          "populate_failed": 0,
+          "populate_s": 0.0,
+          "verify_pct": 100,
+          "verify_checked": 0,
+          "verify_failed": 0,
+          "verify_s": 0.0,
+          "digest": "0000000000000000",
+          "digest_match": false
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 200094,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.38
+    },
+    {
+      "run_id": "get|c2|p16|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 1933756398,
+      "config": {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.053,
+      "server": {
+        "pid": 84336,
+        "port": 52626,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 8672,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 8608,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 8672,
+        "rss_samples": 1,
+        "cpu_seconds": 1.51,
+        "cpu_percent": 75.3
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52626",
+        "--workload",
+        "get",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1933756398",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/get_c2_p16_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52626,
+          "workload": "get",
+          "read_pct": 100,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1933756398,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 2230288,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 1066000,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 2230288,
+          "ok_ops": 2230288,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 1115144.0,
+          "attempted_ops_per_sec": 1115144.0,
+          "by_op": {
+            "get": {
+              "ok": 2230288,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 2230288,
+            "avg": 28.506,
+            "min": 11.0,
+            "p50": 26.111,
+            "p95": 49.151,
+            "p99": 58.111,
+            "p99_9": 69.119,
+            "max": 97.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 1116295.4
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.338,
+          "cpu_percent_of_one_core": 66.7
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.002,
+          "digest": "349fae58591d8e12",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "get|c2|p16|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 1933756398,
+      "config": {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.055,
+      "server": {
+        "pid": 84345,
+        "port": 52631,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1680,
+        "rss_after_populate_kb": 3216,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 3216,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 3216,
+        "rss_samples": 1,
+        "cpu_seconds": 1.51,
+        "cpu_percent": 75.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52631",
+        "--workload",
+        "get",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1933756398",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/get_c2_p16_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52631,
+          "workload": "get",
+          "read_pct": 100,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1933756398,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 2289376,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 1003584,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 2289376,
+          "ok_ops": 2289376,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 1144688.0,
+          "attempted_ops_per_sec": 1144688.0,
+          "by_op": {
+            "get": {
+              "ok": 2289376,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 2289376,
+            "avg": 27.756,
+            "min": 12.0,
+            "p50": 25.087,
+            "p95": 48.127,
+            "p99": 58.111,
+            "p99_9": 69.119,
+            "max": 113.0
+          },
+          "timeline": [
+            {
+              "t": 1.01,
+              "ops_per_sec": 1141006.6
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.369,
+          "cpu_percent_of_one_core": 68.4
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.004,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.002,
+          "digest": "349fae58591d8e12",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "get|c2|p16|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 1933756398,
+      "config": {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.057,
+      "server": {
+        "pid": 84362,
+        "port": 52638,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 7040,
+        "rss_after_populate_kb": 8688,
+        "redis_used_memory_after_populate": 2587856,
+        "rss_end_kb": 8736,
+        "redis_used_memory_end": 2579056,
+        "rss_peak_kb": 8736,
+        "rss_samples": 0,
+        "cpu_seconds": 1.28,
+        "cpu_percent": 64.0
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52638",
+        "--workload",
+        "get",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1933756398",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/get_c2_p16_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52638,
+          "workload": "get",
+          "read_pct": 100,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1933756398,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1858032,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 960736,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1858032,
+          "ok_ops": 1858032,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 929016.0,
+          "attempted_ops_per_sec": 929016.0,
+          "by_op": {
+            "get": {
+              "ok": 1858032,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1858032,
+            "avg": 34.27,
+            "min": 16.0,
+            "p50": 31.103,
+            "p95": 54.015,
+            "p99": 67.071,
+            "p99_9": 110.079,
+            "max": 246.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 922325.1
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.072,
+          "cpu_percent_of_one_core": 53.6
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.006,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.004,
+          "digest": "349fae58591d8e12",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.22
+    },
+    {
+      "run_id": "update|c2|p16|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 1142938559,
+      "config": {
+        "workload": "update",
+        "rbench_workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.056,
+      "server": {
+        "pid": 84382,
+        "port": 52652,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 10512,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 28656,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 28656,
+        "rss_samples": 1,
+        "cpu_seconds": 1.89,
+        "cpu_percent": 94.3
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52652",
+        "--workload",
+        "update",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1142938559",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/update_c2_p16_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52652,
+          "workload": "update",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1142938559,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1368752,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 701104,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1368752,
+          "ok_ops": 1368752,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 684376.0,
+          "attempted_ops_per_sec": 684376.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 1368752,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1368752,
+            "avg": 46.583,
+            "min": 19.0,
+            "p50": 45.055,
+            "p95": 71.167,
+            "p99": 89.087,
+            "p99_9": 125.439,
+            "max": 467.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 686153.8
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.853,
+          "cpu_percent_of_one_core": 42.5
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "a7940579591c451a",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.19
+    },
+    {
+      "run_id": "update|c2|p16|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 1142938559,
+      "config": {
+        "workload": "update",
+        "rbench_workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.056,
+      "server": {
+        "pid": 84391,
+        "port": 52657,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1664,
+        "rss_after_populate_kb": 3184,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 3200,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 3200,
+        "rss_samples": 1,
+        "cpu_seconds": 1.7,
+        "cpu_percent": 84.8
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52657",
+        "--workload",
+        "update",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1142938559",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/update_c2_p16_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52657,
+          "workload": "update",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1142938559,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1653712,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 772448,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1653712,
+          "ok_ops": 1653712,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 826856.0,
+          "attempted_ops_per_sec": 826856.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 1653712,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1653712,
+            "avg": 38.466,
+            "min": 16.0,
+            "p50": 37.119,
+            "p95": 61.183,
+            "p99": 75.263,
+            "p99_9": 105.471,
+            "max": 230.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 837170.1
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.973,
+          "cpu_percent_of_one_core": 48.5
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.004,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.002,
+          "digest": "a7940579591c451a",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "update|c2|p16|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 1142938559,
+      "config": {
+        "workload": "update",
+        "rbench_workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.058,
+      "server": {
+        "pid": 84409,
+        "port": 52662,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 6944,
+        "rss_after_populate_kb": 8640,
+        "redis_used_memory_after_populate": 2732960,
+        "rss_end_kb": 8736,
+        "redis_used_memory_end": 2601280,
+        "rss_peak_kb": 8736,
+        "rss_samples": 0,
+        "cpu_seconds": 1.39,
+        "cpu_percent": 69.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52662",
+        "--workload",
+        "update",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1142938559",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/update_c2_p16_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52662,
+          "workload": "update",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1142938559,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1622800,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 827616,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1622800,
+          "ok_ops": 1622800,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 811400.0,
+          "attempted_ops_per_sec": 811400.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 1622800,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1622800,
+            "avg": 39.246,
+            "min": 18.0,
+            "p50": 35.071,
+            "p95": 62.207,
+            "p99": 88.063,
+            "p99_9": 139.263,
+            "max": 693.0
+          },
+          "timeline": [
+            {
+              "t": 1.01,
+              "ops_per_sec": 821915.7
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.076,
+          "cpu_percent_of_one_core": 53.8
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.005,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "a7940579591c451a",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.22
+    },
+    {
+      "run_id": "del|c2|p16|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 1216263738,
+      "config": {
+        "workload": "del",
+        "rbench_workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.055,
+      "server": {
+        "pid": 84425,
+        "port": 52676,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 9328,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 1904,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 9328,
+        "rss_samples": 0,
+        "cpu_seconds": 0.02,
+        "cpu_percent": 57.0
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52676",
+        "--workload",
+        "del",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1216263738",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/del_c2_p16_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52676,
+          "workload": "del",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1216263738,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": true,
+          "termination_reason": "key_budget",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 0.0346,
+          "successful_ops": 10000,
+          "budget": {
+            "applies": true,
+            "key_budget": 10000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 10000,
+            "keys_issued": 10000,
+            "bytes_issued": 800000,
+            "limit_reached": "key_budget",
+            "warmup_truncated": true
+          }
+        },
+        "warmup": {
+          "ok_ops": 1000,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 10000,
+          "ok_ops": 10000,
+          "failed_ops": 0,
+          "duration_s": 0.0346,
+          "ops_per_sec": 289092.5,
+          "attempted_ops_per_sec": 289092.5,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 10000,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 0
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 10000,
+            "avg": 108.772,
+            "min": 51.0,
+            "p50": 92.159,
+            "p95": 183.295,
+            "p99": 446.463,
+            "p99_9": 543.0,
+            "max": 543.0
+          },
+          "timeline": []
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.01,
+          "cpu_percent_of_one_core": 27.9
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 11000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "d32abc97676de3d5",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 1.22
+    },
+    {
+      "run_id": "del|c2|p16|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 1216263738,
+      "config": {
+        "workload": "del",
+        "rbench_workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.057,
+      "server": {
+        "pid": 84433,
+        "port": 52681,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1664,
+        "rss_after_populate_kb": 3536,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 3760,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 3760,
+        "rss_samples": 0,
+        "cpu_seconds": 0.01,
+        "cpu_percent": 24.1
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52681",
+        "--workload",
+        "del",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1216263738",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/del_c2_p16_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52681,
+          "workload": "del",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1216263738,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": true,
+          "termination_reason": "key_budget",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 0.0687,
+          "successful_ops": 10000,
+          "budget": {
+            "applies": true,
+            "key_budget": 10000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 10000,
+            "keys_issued": 10000,
+            "bytes_issued": 800000,
+            "limit_reached": "key_budget",
+            "warmup_truncated": true
+          }
+        },
+        "warmup": {
+          "ok_ops": 1000,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 10000,
+          "ok_ops": 10000,
+          "failed_ops": 0,
+          "duration_s": 0.0687,
+          "ops_per_sec": 145571.0,
+          "attempted_ops_per_sec": 145571.0,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 10000,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 0
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 10000,
+            "avg": 186.932,
+            "min": 32.0,
+            "p50": 59.135,
+            "p95": 89.087,
+            "p99": 1138.687,
+            "p99_9": 28301.0,
+            "max": 28301.0
+          },
+          "timeline": []
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.007,
+          "cpu_percent_of_one_core": 10.5
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 11000,
+          "populate_failed": 0,
+          "populate_s": 0.008,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.004,
+          "digest": "d32abc97676de3d5",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 1.26
+    },
+    {
+      "run_id": "del|c2|p16|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 1216263738,
+      "config": {
+        "workload": "del",
+        "rbench_workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.058,
+      "server": {
+        "pid": 84441,
+        "port": 52686,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 7056,
+        "rss_after_populate_kb": 8896,
+        "redis_used_memory_after_populate": 2612144,
+        "rss_end_kb": 8992,
+        "redis_used_memory_end": 1152704,
+        "rss_peak_kb": 8992,
+        "rss_samples": 0,
+        "cpu_seconds": 0.01,
+        "cpu_percent": 33.7
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52686",
+        "--workload",
+        "del",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1216263738",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/del_c2_p16_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52686,
+          "workload": "del",
+          "read_pct": 0,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1216263738,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": true,
+          "termination_reason": "key_budget",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 0.0279,
+          "successful_ops": 10000,
+          "budget": {
+            "applies": true,
+            "key_budget": 10000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 10000,
+            "keys_issued": 10000,
+            "bytes_issued": 800000,
+            "limit_reached": "key_budget",
+            "warmup_truncated": true
+          }
+        },
+        "warmup": {
+          "ok_ops": 1000,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 10000,
+          "ok_ops": 10000,
+          "failed_ops": 0,
+          "duration_s": 0.0279,
+          "ops_per_sec": 357973.9,
+          "attempted_ops_per_sec": 357973.9,
+          "by_op": {
+            "get": {
+              "ok": 0,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 10000,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 0
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 10000,
+            "avg": 87.75,
+            "min": 46.0,
+            "p50": 79.359,
+            "p95": 140.287,
+            "p99": 215.039,
+            "p99_9": 344.0,
+            "max": 344.0
+          },
+          "timeline": []
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.011,
+          "cpu_percent_of_one_core": 37.3
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 11000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.006,
+          "digest": "d32abc97676de3d5",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 1.34
+    },
+    {
+      "run_id": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 1013833846,
+      "config": {
+        "workload": "mixed-50-50",
+        "rbench_workload": "mixed",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.061,
+      "server": {
+        "pid": 84449,
+        "port": 52700,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 9568,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 29152,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 29152,
+        "rss_samples": 1,
+        "cpu_seconds": 1.73,
+        "cpu_percent": 86.3
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52700",
+        "--workload",
+        "mixed",
+        "--read-pct",
+        "50",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1013833846",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/mixed-50-50_c2_p16_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52700,
+          "workload": "mixed",
+          "read_pct": 50,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1013833846,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1663280,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 838128,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1663280,
+          "ok_ops": 1663280,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 831640.0,
+          "attempted_ops_per_sec": 831640.0,
+          "by_op": {
+            "get": {
+              "ok": 831096,
+              "failed": 0
+            },
+            "set": {
+              "ok": 832184,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1663280,
+            "avg": 38.247,
+            "min": 15.0,
+            "p50": 37.119,
+            "p95": 61.183,
+            "p99": 73.215,
+            "p99_9": 92.159,
+            "max": 136.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 841447.8
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 0.986,
+          "cpu_percent_of_one_core": 49.2
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.01,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.005,
+          "digest": "5b41decf7e9aff9d",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.21
+    },
+    {
+      "run_id": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 1013833846,
+      "config": {
+        "workload": "mixed-50-50",
+        "rbench_workload": "mixed",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.056,
+      "server": {
+        "pid": 84468,
+        "port": 52706,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1664,
+        "rss_after_populate_kb": 3248,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 3312,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 3312,
+        "rss_samples": 0,
+        "cpu_seconds": 1.59,
+        "cpu_percent": 79.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52706",
+        "--workload",
+        "mixed",
+        "--read-pct",
+        "50",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1013833846",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/mixed-50-50_c2_p16_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52706,
+          "workload": "mixed",
+          "read_pct": 50,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1013833846,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1835536,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 949232,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1835536,
+          "ok_ops": 1835536,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 917768.0,
+          "attempted_ops_per_sec": 917768.0,
+          "by_op": {
+            "get": {
+              "ok": 917179,
+              "failed": 0
+            },
+            "set": {
+              "ok": 918357,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1835536,
+            "avg": 34.661,
+            "min": 13.0,
+            "p50": 32.127,
+            "p95": 59.135,
+            "p99": 70.143,
+            "p99_9": 99.327,
+            "max": 194.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 936767.9
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.097,
+          "cpu_percent_of_one_core": 54.8
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.004,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.002,
+          "digest": "5b41decf7e9aff9d",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 1013833846,
+      "config": {
+        "workload": "mixed-50-50",
+        "rbench_workload": "mixed",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.057,
+      "server": {
+        "pid": 84485,
+        "port": 52712,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 7056,
+        "rss_after_populate_kb": 8736,
+        "redis_used_memory_after_populate": 2732064,
+        "rss_end_kb": 8848,
+        "redis_used_memory_end": 2600384,
+        "rss_peak_kb": 8848,
+        "rss_samples": 0,
+        "cpu_seconds": 1.4,
+        "cpu_percent": 69.9
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52712",
+        "--workload",
+        "mixed",
+        "--read-pct",
+        "50",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1013833846",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/mixed-50-50_c2_p16_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52712,
+          "workload": "mixed",
+          "read_pct": 50,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1013833846,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1730720,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 857088,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1730720,
+          "ok_ops": 1730720,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 865360.0,
+          "attempted_ops_per_sec": 865360.0,
+          "by_op": {
+            "get": {
+              "ok": 864798,
+              "failed": 0
+            },
+            "set": {
+              "ok": 865922,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1730720,
+            "avg": 36.804,
+            "min": 19.0,
+            "p50": 34.047,
+            "p95": 54.015,
+            "p99": 63.231,
+            "p99_9": 77.311,
+            "max": 111.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 866925.1
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.12,
+          "cpu_percent_of_one_core": 55.9
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.006,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.004,
+          "digest": "5b41decf7e9aff9d",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.22
+    },
+    {
+      "run_id": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 2124332727,
+      "config": {
+        "workload": "mixed-95-5",
+        "rbench_workload": "mixed",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.052,
+      "server": {
+        "pid": 84493,
+        "port": 52726,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 8768,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 29264,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 29264,
+        "rss_samples": 0,
+        "cpu_seconds": 1.55,
+        "cpu_percent": 77.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52726",
+        "--workload",
+        "mixed",
+        "--read-pct",
+        "95",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "2124332727",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/mixed-95-5_c2_p16_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52726,
+          "workload": "mixed",
+          "read_pct": 95,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 2124332727,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1954992,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 924352,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1954992,
+          "ok_ops": 1954992,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 977496.0,
+          "attempted_ops_per_sec": 977496.0,
+          "by_op": {
+            "get": {
+              "ok": 1857319,
+              "failed": 0
+            },
+            "set": {
+              "ok": 97673,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1954992,
+            "avg": 32.533,
+            "min": 13.0,
+            "p50": 29.055,
+            "p95": 57.087,
+            "p99": 70.143,
+            "p99_9": 98.303,
+            "max": 452.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 991897.7
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.186,
+          "cpu_percent_of_one_core": 59.2
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "1061eadf0497403b",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 2124332727,
+      "config": {
+        "workload": "mixed-95-5",
+        "rbench_workload": "mixed",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.053,
+      "server": {
+        "pid": 84509,
+        "port": 52733,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1664,
+        "rss_after_populate_kb": 3184,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 3264,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 3264,
+        "rss_samples": 0,
+        "cpu_seconds": 1.49,
+        "cpu_percent": 74.3
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52733",
+        "--workload",
+        "mixed",
+        "--read-pct",
+        "95",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "2124332727",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/mixed-95-5_c2_p16_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52733,
+          "workload": "mixed",
+          "read_pct": 95,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 2124332727,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1877664,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 916208,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1877664,
+          "ok_ops": 1877664,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 938832.0,
+          "attempted_ops_per_sec": 938832.0,
+          "by_op": {
+            "get": {
+              "ok": 1783858,
+              "failed": 0
+            },
+            "set": {
+              "ok": 93806,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1877664,
+            "avg": 33.878,
+            "min": 13.0,
+            "p50": 30.079,
+            "p95": 59.135,
+            "p99": 76.287,
+            "p99_9": 137.215,
+            "max": 1073.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 953736.8
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.207,
+          "cpu_percent_of_one_core": 60.2
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.004,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.002,
+          "digest": "1061eadf0497403b",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 2124332727,
+      "config": {
+        "workload": "mixed-95-5",
+        "rbench_workload": "mixed",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.057,
+      "server": {
+        "pid": 84525,
+        "port": 52745,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 7008,
+        "rss_after_populate_kb": 8736,
+        "redis_used_memory_after_populate": 2586912,
+        "rss_end_kb": 8816,
+        "redis_used_memory_end": 2578096,
+        "rss_peak_kb": 8816,
+        "rss_samples": 1,
+        "cpu_seconds": 1.34,
+        "cpu_percent": 66.8
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52745",
+        "--workload",
+        "mixed",
+        "--read-pct",
+        "95",
+        "--clients",
+        "2",
+        "--pipeline",
+        "16",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "2124332727",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/mixed-95-5_c2_p16_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52745,
+          "workload": "mixed",
+          "read_pct": 95,
+          "clients": 2,
+          "pipeline": 16,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 2124332727,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 1774640,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 757728,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 1774640,
+          "ok_ops": 1774640,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 887320.0,
+          "attempted_ops_per_sec": 887320.0,
+          "by_op": {
+            "get": {
+              "ok": 1685911,
+              "failed": 0
+            },
+            "set": {
+              "ok": 88729,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 32
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 1774640,
+            "avg": 35.88,
+            "min": 17.0,
+            "p50": 34.047,
+            "p95": 53.247,
+            "p99": 63.231,
+            "p99_9": 87.039,
+            "max": 148.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 886188.5
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.058,
+          "cpu_percent_of_one_core": 52.8
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "1061eadf0497403b",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.23
+    },
+    {
+      "run_id": "get|c2|p1|n10000|k16|v64|w1|d2|ramus-safe|r0",
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "rep": 0,
+      "seed": 1374501854,
+      "config": {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.056,
+      "server": {
+        "pid": 84537,
+        "port": 52759,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1776,
+        "rss_after_populate_kb": 8672,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 8608,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 8672,
+        "rss_samples": 0,
+        "cpu_seconds": 1.47,
+        "cpu_percent": 73.4
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52759",
+        "--workload",
+        "get",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "1",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1374501854",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/get_c2_p1_n10000_k16_v64_w1_d2_ramus-safe_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52759,
+          "workload": "get",
+          "read_pct": 100,
+          "clients": 2,
+          "pipeline": 1,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1374501854,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 163470,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 84485,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 163470,
+          "ok_ops": 163470,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 81735.0,
+          "attempted_ops_per_sec": 81735.0,
+          "by_op": {
+            "get": {
+              "ok": 163470,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 2
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 163470,
+            "avg": 24.319,
+            "min": 10.0,
+            "p50": 21.119,
+            "p95": 43.007,
+            "p99": 53.247,
+            "p99_9": 78.335,
+            "max": 208.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 81488.6
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.448,
+          "cpu_percent_of_one_core": 72.3
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.007,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "60889b9d058c1258",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "get|c2|p1|n10000|k16|v64|w1|d2|ramus-fast|r0",
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "rep": 0,
+      "seed": 1374501854,
+      "config": {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.054,
+      "server": {
+        "pid": 84553,
+        "port": 52764,
+        "managed": true,
+        "redis_config": null,
+        "rss_baseline_kb": 1664,
+        "rss_after_populate_kb": 3280,
+        "redis_used_memory_after_populate": null,
+        "rss_end_kb": 3280,
+        "redis_used_memory_end": null,
+        "rss_peak_kb": 3280,
+        "rss_samples": 0,
+        "cpu_seconds": 1.4,
+        "cpu_percent": 69.9
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52764",
+        "--workload",
+        "get",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "1",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1374501854",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/get_c2_p1_n10000_k16_v64_w1_d2_ramus-fast_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52764,
+          "workload": "get",
+          "read_pct": 100,
+          "clients": 2,
+          "pipeline": 1,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1374501854,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 158435,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 86082,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 158435,
+          "ok_ops": 158435,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 79217.5,
+          "attempted_ops_per_sec": 79217.5,
+          "by_op": {
+            "get": {
+              "ok": 158435,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 2
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 158435,
+            "avg": 25.1,
+            "min": 10.0,
+            "p50": 21.119,
+            "p95": 42.239,
+            "p99": 53.247,
+            "p99_9": 90.111,
+            "max": 19114.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 84633.5
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.407,
+          "cpu_percent_of_one_core": 70.3
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.004,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.002,
+          "digest": "60889b9d058c1258",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.18
+    },
+    {
+      "run_id": "get|c2|p1|n10000|k16|v64|w1|d2|redis|r0",
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "rep": 0,
+      "seed": 1374501854,
+      "config": {
+        "workload": "get",
+        "rbench_workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      },
+      "error": null,
+      "valid": true,
+      "managed": true,
+      "startup_s": 0.058,
+      "server": {
+        "pid": 84561,
+        "port": 52769,
+        "managed": true,
+        "redis_config": {
+          "save": "",
+          "appendonly": "no",
+          "maxmemory": "0",
+          "io-threads": "1",
+          "maxmemory-policy": "noeviction",
+          "hz": "10",
+          "appendfsync": "everysec"
+        },
+        "rss_baseline_kb": 7040,
+        "rss_after_populate_kb": 8752,
+        "redis_used_memory_after_populate": 2733280,
+        "rss_end_kb": 8848,
+        "redis_used_memory_end": 2601600,
+        "rss_peak_kb": 8848,
+        "rss_samples": 1,
+        "cpu_seconds": 1.02,
+        "cpu_percent": 50.9
+      },
+      "rbench_cmd": [
+        "/Users/adilet/projects/ramusDB/bench/build/rbench",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52769",
+        "--workload",
+        "get",
+        "--read-pct",
+        "0",
+        "--clients",
+        "2",
+        "--pipeline",
+        "1",
+        "--keys",
+        "10000",
+        "--key-size",
+        "16",
+        "--value-size",
+        "64",
+        "--warmup",
+        "1",
+        "--duration",
+        "2",
+        "--seed",
+        "1374501854",
+        "--max-set-keys",
+        "5000000",
+        "--max-set-mb",
+        "512",
+        "--verify-pct",
+        "100",
+        "--json",
+        "bench/results/smoke-test/raw/get_c2_p1_n10000_k16_v64_w1_d2_redis_r0.json"
+      ],
+      "rbench_exit_code": 0,
+      "rbench_stderr": "",
+      "rbench": {
+        "tool": "rbench",
+        "version": "1.0",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 52769,
+          "workload": "get",
+          "read_pct": 100,
+          "clients": 2,
+          "pipeline": 1,
+          "keys": 10000,
+          "key_size": 16,
+          "value_size": 64,
+          "warmup_s": 1.0,
+          "duration_s": 2.0,
+          "seed": 1374501854,
+          "run_id": "",
+          "io_timeout_s": 20,
+          "latency_scope": "batch round trip, recorded once per command"
+        },
+        "valid": true,
+        "invalid_reasons": [],
+        "termination": {
+          "early_terminated": false,
+          "termination_reason": "duration_elapsed",
+          "planned_duration_s": 2.0,
+          "actual_duration_s": 2.0,
+          "successful_ops": 151544,
+          "budget": {
+            "applies": false,
+            "key_budget": 5000000,
+            "memory_budget_bytes": 0,
+            "effective_key_limit": 0,
+            "keys_issued": 0,
+            "bytes_issued": 0,
+            "limit_reached": null,
+            "warmup_truncated": false
+          }
+        },
+        "warmup": {
+          "ok_ops": 69463,
+          "failed_ops": 0,
+          "error_replies": 0,
+          "bad_replies": 0,
+          "io_errors": 0,
+          "protocol_errors": 0,
+          "configured_s": 1.0
+        },
+        "measure": {
+          "total_ops": 151544,
+          "ok_ops": 151544,
+          "failed_ops": 0,
+          "duration_s": 2.0,
+          "ops_per_sec": 75772.0,
+          "attempted_ops_per_sec": 75772.0,
+          "by_op": {
+            "get": {
+              "ok": 151544,
+              "failed": 0
+            },
+            "set": {
+              "ok": 0,
+              "failed": 0
+            },
+            "del": {
+              "ok": 0,
+              "failed": 0
+            }
+          },
+          "failures": {
+            "error_replies": 0,
+            "bad_replies": 0,
+            "io_errors": 0,
+            "protocol_errors": 0,
+            "ops_finished_after_window": 2
+          },
+          "error_samples": [],
+          "latency_us": {
+            "count": 151544,
+            "avg": 26.27,
+            "min": 11.0,
+            "p50": 23.039,
+            "p95": 45.055,
+            "p99": 64.255,
+            "p99_9": 110.079,
+            "max": 637.0
+          },
+          "timeline": [
+            {
+              "t": 1.0,
+              "ops_per_sec": 76138.3
+            }
+          ]
+        },
+        "client": {
+          "threads": 2,
+          "cpu_seconds": 1.312,
+          "cpu_percent_of_one_core": 65.5
+        },
+        "dataset": {
+          "needed": true,
+          "keys": 10000,
+          "populated": 10000,
+          "populate_failed": 0,
+          "populate_s": 0.006,
+          "verify_pct": 100,
+          "verify_checked": 10000,
+          "verify_failed": 0,
+          "verify_s": 0.003,
+          "digest": "60889b9d058c1258",
+          "digest_match": true
+        },
+        "post_verify": {
+          "done": true,
+          "checked": 10000,
+          "failed": 0
+        },
+        "cleanup": {
+          "done": false,
+          "deleted": 0,
+          "failed": 0
+        }
+      },
+      "wall_s": 3.26
+    }
+  ],
+  "summary": [
+    {
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 368808.0,
+      "ops_min": 368808.0,
+      "ops_max": 368808.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        368808.0
+      ],
+      "lat_avg_us": 86.611,
+      "lat_p50_us": 51.199,
+      "lat_p95_us": 121.343,
+      "lat_p99_us": 856.063,
+      "lat_p99_9_us": 3604.479,
+      "lat_max_us": 40579.0,
+      "lat_p50_all": [
+        51.199
+      ],
+      "lat_p99_all": [
+        856.063
+      ],
+      "total_ops_median": 737616,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 18.7,
+      "server_cpu_pct": 89.8,
+      "server_rss_after_populate_mb": 4.7,
+      "server_rss_peak_mb": 1150.6,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "0000000000000000"
+      ],
+      "config": {
+        "workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 658848.0,
+      "ops_min": 658848.0,
+      "ops_max": 658848.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        658848.0
+      ],
+      "lat_avg_us": 48.424,
+      "lat_p50_us": 45.055,
+      "lat_p95_us": 86.015,
+      "lat_p99_us": 113.151,
+      "lat_p99_9_us": 164.863,
+      "lat_max_us": 297.0,
+      "lat_p50_all": [
+        45.055
+      ],
+      "lat_p99_all": [
+        113.151
+      ],
+      "total_ops_median": 1317696,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 39.8,
+      "server_cpu_pct": 97.4,
+      "server_rss_after_populate_mb": 2.1,
+      "server_rss_peak_mb": 236.8,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "0000000000000000"
+      ],
+      "config": {
+        "workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 780896.0,
+      "ops_min": 780896.0,
+      "ops_max": 780896.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        780896.0
+      ],
+      "lat_avg_us": 40.768,
+      "lat_p50_us": 37.119,
+      "lat_p95_us": 62.207,
+      "lat_p99_us": 85.503,
+      "lat_p99_9_us": 130.047,
+      "lat_max_us": 1149.0,
+      "lat_p50_all": [
+        37.119
+      ],
+      "lat_p99_all": [
+        85.503
+      ],
+      "total_ops_median": 1561792,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 49.8,
+      "server_cpu_pct": 71.4,
+      "server_rss_after_populate_mb": 7.3,
+      "server_rss_peak_mb": 355.7,
+      "server_rss_baseline_mb": 6.9,
+      "dataset_digests": [
+        "0000000000000000"
+      ],
+      "config": {
+        "workload": "set",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 1115144.0,
+      "ops_min": 1115144.0,
+      "ops_max": 1115144.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        1115144.0
+      ],
+      "lat_avg_us": 28.506,
+      "lat_p50_us": 26.111,
+      "lat_p95_us": 49.151,
+      "lat_p99_us": 58.111,
+      "lat_p99_9_us": 69.119,
+      "lat_max_us": 97.0,
+      "lat_p50_all": [
+        26.111
+      ],
+      "lat_p99_all": [
+        58.111
+      ],
+      "total_ops_median": 2230288,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 66.7,
+      "server_cpu_pct": 75.3,
+      "server_rss_after_populate_mb": 8.5,
+      "server_rss_peak_mb": 8.5,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "349fae58591d8e12"
+      ],
+      "config": {
+        "workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 1144688.0,
+      "ops_min": 1144688.0,
+      "ops_max": 1144688.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        1144688.0
+      ],
+      "lat_avg_us": 27.756,
+      "lat_p50_us": 25.087,
+      "lat_p95_us": 48.127,
+      "lat_p99_us": 58.111,
+      "lat_p99_9_us": 69.119,
+      "lat_max_us": 113.0,
+      "lat_p50_all": [
+        25.087
+      ],
+      "lat_p99_all": [
+        58.111
+      ],
+      "total_ops_median": 2289376,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 68.4,
+      "server_cpu_pct": 75.4,
+      "server_rss_after_populate_mb": 3.1,
+      "server_rss_peak_mb": 3.1,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "349fae58591d8e12"
+      ],
+      "config": {
+        "workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 929016.0,
+      "ops_min": 929016.0,
+      "ops_max": 929016.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        929016.0
+      ],
+      "lat_avg_us": 34.27,
+      "lat_p50_us": 31.103,
+      "lat_p95_us": 54.015,
+      "lat_p99_us": 67.071,
+      "lat_p99_9_us": 110.079,
+      "lat_max_us": 246.0,
+      "lat_p50_all": [
+        31.103
+      ],
+      "lat_p99_all": [
+        67.071
+      ],
+      "total_ops_median": 1858032,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 53.6,
+      "server_cpu_pct": 64.0,
+      "server_rss_after_populate_mb": 8.5,
+      "server_rss_peak_mb": 8.5,
+      "server_rss_baseline_mb": 6.9,
+      "dataset_digests": [
+        "349fae58591d8e12"
+      ],
+      "config": {
+        "workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 684376.0,
+      "ops_min": 684376.0,
+      "ops_max": 684376.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        684376.0
+      ],
+      "lat_avg_us": 46.583,
+      "lat_p50_us": 45.055,
+      "lat_p95_us": 71.167,
+      "lat_p99_us": 89.087,
+      "lat_p99_9_us": 125.439,
+      "lat_max_us": 467.0,
+      "lat_p50_all": [
+        45.055
+      ],
+      "lat_p99_all": [
+        89.087
+      ],
+      "total_ops_median": 1368752,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 42.5,
+      "server_cpu_pct": 94.3,
+      "server_rss_after_populate_mb": 10.3,
+      "server_rss_peak_mb": 28.0,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "a7940579591c451a"
+      ],
+      "config": {
+        "workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 826856.0,
+      "ops_min": 826856.0,
+      "ops_max": 826856.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        826856.0
+      ],
+      "lat_avg_us": 38.466,
+      "lat_p50_us": 37.119,
+      "lat_p95_us": 61.183,
+      "lat_p99_us": 75.263,
+      "lat_p99_9_us": 105.471,
+      "lat_max_us": 230.0,
+      "lat_p50_all": [
+        37.119
+      ],
+      "lat_p99_all": [
+        75.263
+      ],
+      "total_ops_median": 1653712,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 48.5,
+      "server_cpu_pct": 84.8,
+      "server_rss_after_populate_mb": 3.1,
+      "server_rss_peak_mb": 3.1,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "a7940579591c451a"
+      ],
+      "config": {
+        "workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 811400.0,
+      "ops_min": 811400.0,
+      "ops_max": 811400.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        811400.0
+      ],
+      "lat_avg_us": 39.246,
+      "lat_p50_us": 35.071,
+      "lat_p95_us": 62.207,
+      "lat_p99_us": 88.063,
+      "lat_p99_9_us": 139.263,
+      "lat_max_us": 693.0,
+      "lat_p50_all": [
+        35.071
+      ],
+      "lat_p99_all": [
+        88.063
+      ],
+      "total_ops_median": 1622800,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 53.8,
+      "server_cpu_pct": 69.4,
+      "server_rss_after_populate_mb": 8.4,
+      "server_rss_peak_mb": 8.5,
+      "server_rss_baseline_mb": 6.8,
+      "dataset_digests": [
+        "a7940579591c451a"
+      ],
+      "config": {
+        "workload": "update",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 1,
+      "failed_ops_total": 0,
+      "ops_median": 289092.5,
+      "ops_min": 289092.5,
+      "ops_max": 289092.5,
+      "ops_cv_pct": null,
+      "ops_all": [
+        289092.5
+      ],
+      "lat_avg_us": 108.772,
+      "lat_p50_us": 92.159,
+      "lat_p95_us": 183.295,
+      "lat_p99_us": 446.463,
+      "lat_p99_9_us": 543.0,
+      "lat_max_us": 543.0,
+      "lat_p50_all": [
+        92.159
+      ],
+      "lat_p99_all": [
+        446.463
+      ],
+      "total_ops_median": 10000,
+      "actual_duration_s_median": 0.0346,
+      "termination": [
+        "key_budget"
+      ],
+      "client_cpu_pct": 27.9,
+      "server_cpu_pct": 57.0,
+      "server_rss_after_populate_mb": 9.1,
+      "server_rss_peak_mb": 9.1,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "d32abc97676de3d5"
+      ],
+      "config": {
+        "workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 1,
+      "failed_ops_total": 0,
+      "ops_median": 145571.0,
+      "ops_min": 145571.0,
+      "ops_max": 145571.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        145571.0
+      ],
+      "lat_avg_us": 186.932,
+      "lat_p50_us": 59.135,
+      "lat_p95_us": 89.087,
+      "lat_p99_us": 1138.687,
+      "lat_p99_9_us": 28301.0,
+      "lat_max_us": 28301.0,
+      "lat_p50_all": [
+        59.135
+      ],
+      "lat_p99_all": [
+        1138.687
+      ],
+      "total_ops_median": 10000,
+      "actual_duration_s_median": 0.0687,
+      "termination": [
+        "key_budget"
+      ],
+      "client_cpu_pct": 10.5,
+      "server_cpu_pct": 24.1,
+      "server_rss_after_populate_mb": 3.5,
+      "server_rss_peak_mb": 3.7,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "d32abc97676de3d5"
+      ],
+      "config": {
+        "workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 1,
+      "failed_ops_total": 0,
+      "ops_median": 357973.9,
+      "ops_min": 357973.9,
+      "ops_max": 357973.9,
+      "ops_cv_pct": null,
+      "ops_all": [
+        357973.9
+      ],
+      "lat_avg_us": 87.75,
+      "lat_p50_us": 79.359,
+      "lat_p95_us": 140.287,
+      "lat_p99_us": 215.039,
+      "lat_p99_9_us": 344.0,
+      "lat_max_us": 344.0,
+      "lat_p50_all": [
+        79.359
+      ],
+      "lat_p99_all": [
+        215.039
+      ],
+      "total_ops_median": 10000,
+      "actual_duration_s_median": 0.0279,
+      "termination": [
+        "key_budget"
+      ],
+      "client_cpu_pct": 37.3,
+      "server_cpu_pct": 33.7,
+      "server_rss_after_populate_mb": 8.7,
+      "server_rss_peak_mb": 8.8,
+      "server_rss_baseline_mb": 6.9,
+      "dataset_digests": [
+        "d32abc97676de3d5"
+      ],
+      "config": {
+        "workload": "del",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 831640.0,
+      "ops_min": 831640.0,
+      "ops_max": 831640.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        831640.0
+      ],
+      "lat_avg_us": 38.247,
+      "lat_p50_us": 37.119,
+      "lat_p95_us": 61.183,
+      "lat_p99_us": 73.215,
+      "lat_p99_9_us": 92.159,
+      "lat_max_us": 136.0,
+      "lat_p50_all": [
+        37.119
+      ],
+      "lat_p99_all": [
+        73.215
+      ],
+      "total_ops_median": 1663280,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 49.2,
+      "server_cpu_pct": 86.3,
+      "server_rss_after_populate_mb": 9.3,
+      "server_rss_peak_mb": 28.5,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "5b41decf7e9aff9d"
+      ],
+      "config": {
+        "workload": "mixed-50-50",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 917768.0,
+      "ops_min": 917768.0,
+      "ops_max": 917768.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        917768.0
+      ],
+      "lat_avg_us": 34.661,
+      "lat_p50_us": 32.127,
+      "lat_p95_us": 59.135,
+      "lat_p99_us": 70.143,
+      "lat_p99_9_us": 99.327,
+      "lat_max_us": 194.0,
+      "lat_p50_all": [
+        32.127
+      ],
+      "lat_p99_all": [
+        70.143
+      ],
+      "total_ops_median": 1835536,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 54.8,
+      "server_cpu_pct": 79.4,
+      "server_rss_after_populate_mb": 3.2,
+      "server_rss_peak_mb": 3.2,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "5b41decf7e9aff9d"
+      ],
+      "config": {
+        "workload": "mixed-50-50",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 865360.0,
+      "ops_min": 865360.0,
+      "ops_max": 865360.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        865360.0
+      ],
+      "lat_avg_us": 36.804,
+      "lat_p50_us": 34.047,
+      "lat_p95_us": 54.015,
+      "lat_p99_us": 63.231,
+      "lat_p99_9_us": 77.311,
+      "lat_max_us": 111.0,
+      "lat_p50_all": [
+        34.047
+      ],
+      "lat_p99_all": [
+        63.231
+      ],
+      "total_ops_median": 1730720,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 55.9,
+      "server_cpu_pct": 69.9,
+      "server_rss_after_populate_mb": 8.5,
+      "server_rss_peak_mb": 8.6,
+      "server_rss_baseline_mb": 6.9,
+      "dataset_digests": [
+        "5b41decf7e9aff9d"
+      ],
+      "config": {
+        "workload": "mixed-50-50",
+        "read_pct": 50,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 977496.0,
+      "ops_min": 977496.0,
+      "ops_max": 977496.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        977496.0
+      ],
+      "lat_avg_us": 32.533,
+      "lat_p50_us": 29.055,
+      "lat_p95_us": 57.087,
+      "lat_p99_us": 70.143,
+      "lat_p99_9_us": 98.303,
+      "lat_max_us": 452.0,
+      "lat_p50_all": [
+        29.055
+      ],
+      "lat_p99_all": [
+        70.143
+      ],
+      "total_ops_median": 1954992,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 59.2,
+      "server_cpu_pct": 77.4,
+      "server_rss_after_populate_mb": 8.6,
+      "server_rss_peak_mb": 28.6,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "1061eadf0497403b"
+      ],
+      "config": {
+        "workload": "mixed-95-5",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 938832.0,
+      "ops_min": 938832.0,
+      "ops_max": 938832.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        938832.0
+      ],
+      "lat_avg_us": 33.878,
+      "lat_p50_us": 30.079,
+      "lat_p95_us": 59.135,
+      "lat_p99_us": 76.287,
+      "lat_p99_9_us": 137.215,
+      "lat_max_us": 1073.0,
+      "lat_p50_all": [
+        30.079
+      ],
+      "lat_p99_all": [
+        76.287
+      ],
+      "total_ops_median": 1877664,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 60.2,
+      "server_cpu_pct": 74.3,
+      "server_rss_after_populate_mb": 3.1,
+      "server_rss_peak_mb": 3.2,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "1061eadf0497403b"
+      ],
+      "config": {
+        "workload": "mixed-95-5",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 887320.0,
+      "ops_min": 887320.0,
+      "ops_max": 887320.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        887320.0
+      ],
+      "lat_avg_us": 35.88,
+      "lat_p50_us": 34.047,
+      "lat_p95_us": 53.247,
+      "lat_p99_us": 63.231,
+      "lat_p99_9_us": 87.039,
+      "lat_max_us": 148.0,
+      "lat_p50_all": [
+        34.047
+      ],
+      "lat_p99_all": [
+        63.231
+      ],
+      "total_ops_median": 1774640,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 52.8,
+      "server_cpu_pct": 66.8,
+      "server_rss_after_populate_mb": 8.5,
+      "server_rss_peak_mb": 8.6,
+      "server_rss_baseline_mb": 6.8,
+      "dataset_digests": [
+        "1061eadf0497403b"
+      ],
+      "config": {
+        "workload": "mixed-95-5",
+        "read_pct": 95,
+        "clients": 2,
+        "pipeline": 16,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 81735.0,
+      "ops_min": 81735.0,
+      "ops_max": 81735.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        81735.0
+      ],
+      "lat_avg_us": 24.319,
+      "lat_p50_us": 21.119,
+      "lat_p95_us": 43.007,
+      "lat_p99_us": 53.247,
+      "lat_p99_9_us": 78.335,
+      "lat_max_us": 208.0,
+      "lat_p50_all": [
+        21.119
+      ],
+      "lat_p99_all": [
+        53.247
+      ],
+      "total_ops_median": 163470,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 72.3,
+      "server_cpu_pct": 73.4,
+      "server_rss_after_populate_mb": 8.5,
+      "server_rss_peak_mb": 8.5,
+      "server_rss_baseline_mb": 1.7,
+      "dataset_digests": [
+        "60889b9d058c1258"
+      ],
+      "config": {
+        "workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 79217.5,
+      "ops_min": 79217.5,
+      "ops_max": 79217.5,
+      "ops_cv_pct": null,
+      "ops_all": [
+        79217.5
+      ],
+      "lat_avg_us": 25.1,
+      "lat_p50_us": 21.119,
+      "lat_p95_us": 42.239,
+      "lat_p99_us": 53.247,
+      "lat_p99_9_us": 90.111,
+      "lat_max_us": 19114.0,
+      "lat_p50_all": [
+        21.119
+      ],
+      "lat_p99_all": [
+        53.247
+      ],
+      "total_ops_median": 158435,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 70.3,
+      "server_cpu_pct": 69.9,
+      "server_rss_after_populate_mb": 3.2,
+      "server_rss_peak_mb": 3.2,
+      "server_rss_baseline_mb": 1.6,
+      "dataset_digests": [
+        "60889b9d058c1258"
+      ],
+      "config": {
+        "workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "redis",
+      "reps_total": 1,
+      "reps_valid": 1,
+      "reps_early_terminated": 0,
+      "failed_ops_total": 0,
+      "ops_median": 75772.0,
+      "ops_min": 75772.0,
+      "ops_max": 75772.0,
+      "ops_cv_pct": null,
+      "ops_all": [
+        75772.0
+      ],
+      "lat_avg_us": 26.27,
+      "lat_p50_us": 23.039,
+      "lat_p95_us": 45.055,
+      "lat_p99_us": 64.255,
+      "lat_p99_9_us": 110.079,
+      "lat_max_us": 637.0,
+      "lat_p50_all": [
+        23.039
+      ],
+      "lat_p99_all": [
+        64.255
+      ],
+      "total_ops_median": 151544,
+      "actual_duration_s_median": 2.0,
+      "termination": [
+        "duration_elapsed"
+      ],
+      "client_cpu_pct": 65.5,
+      "server_cpu_pct": 50.9,
+      "server_rss_after_populate_mb": 8.5,
+      "server_rss_peak_mb": 8.6,
+      "server_rss_baseline_mb": 6.9,
+      "dataset_digests": [
+        "60889b9d058c1258"
+      ],
+      "config": {
+        "workload": "get",
+        "read_pct": 0,
+        "clients": 2,
+        "pipeline": 1,
+        "keys": 10000,
+        "key_size": 16,
+        "value_size": 64,
+        "warmup_s": 1.0,
+        "duration_s": 2.0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": -52.77117567512191,
+      "p50_diff_pct": 37.93205635927691,
+      "p95_diff_pct": 95.0632565466909,
+      "p99_diff_pct": 901.2081447434593,
+      "p99_9_diff_pct": 2671.6740870608314,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "set|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": -15.629225914846534,
+      "p50_diff_pct": 21.379886311592447,
+      "p95_diff_pct": 38.27222016814828,
+      "p99_diff_pct": 32.335707519034415,
+      "p99_9_diff_pct": 26.771859404676775,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": 20.03496172294126,
+      "p50_diff_pct": -16.049898723595796,
+      "p95_diff_pct": -9.00490604461723,
+      "p99_diff_pct": -13.358977799645155,
+      "p99_9_diff_pct": -37.20964034920375,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "get|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": 23.215100708706846,
+      "p50_diff_pct": -19.342185641256474,
+      "p95_diff_pct": -10.900675738220862,
+      "p99_diff_pct": -13.358977799645155,
+      "p99_9_diff_pct": -37.20964034920375,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": -15.654917426669954,
+      "p50_diff_pct": 28.46796498531551,
+      "p95_diff_pct": 14.40352371919559,
+      "p99_diff_pct": 1.1628039017521556,
+      "p99_9_diff_pct": -9.926541866827522,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "update|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": 1.9048558047818585,
+      "p50_diff_pct": 5.839582561090365,
+      "p95_diff_pct": -1.6461169964794973,
+      "p99_diff_pct": -14.53504877190193,
+      "p99_9_diff_pct": -24.2648801189117,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": -19.242017364953146,
+      "p50_diff_pct": 16.12923549943927,
+      "p95_diff_pct": 30.657152836684784,
+      "p99_diff_pct": 107.61954808197586,
+      "p99_9_diff_pct": 57.848837209302324,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "del|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": -59.334744795640134,
+      "p50_diff_pct": -25.484192089114025,
+      "p95_diff_pct": -36.49661051986285,
+      "p99_diff_pct": 429.52580694664687,
+      "p99_9_diff_pct": 8127.03488372093,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": -3.8966441712119813,
+      "p50_diff_pct": 9.022821393955423,
+      "p95_diff_pct": 13.2703878552254,
+      "p99_diff_pct": 15.789723395170093,
+      "p99_9_diff_pct": 19.20554642935675,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "mixed-50-50|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": 6.056207821022465,
+      "p50_diff_pct": -5.6392633712221185,
+      "p95_diff_pct": 9.478848468018139,
+      "p99_diff_pct": 10.931346965886984,
+      "p99_9_diff_pct": 28.477189533184138,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": 10.162737231213091,
+      "p50_diff_pct": -14.662084765177541,
+      "p95_diff_pct": 7.211673897120971,
+      "p99_diff_pct": 10.931346965886984,
+      "p99_9_diff_pct": 12.941325153092288,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "mixed-95-5|c2|p16|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": 5.805346436460352,
+      "p50_diff_pct": -11.654477633859067,
+      "p95_diff_pct": 11.057899975585476,
+      "p99_diff_pct": 20.6480998244532,
+      "p99_9_diff_pct": 57.64772113650203,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "ramus-safe",
+      "reference": "redis",
+      "throughput_diff_pct": 7.869661616428232,
+      "p50_diff_pct": -8.333695038847178,
+      "p95_diff_pct": -4.545555432249477,
+      "p99_diff_pct": -17.131740720566487,
+      "p99_9_diff_pct": -28.83747127063291,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    },
+    {
+      "config_key": "get|c2|p1|n10000|k16|v64|w1|d2",
+      "target": "ramus-fast",
+      "reference": "redis",
+      "throughput_diff_pct": 4.547194214221612,
+      "p50_diff_pct": -8.333695038847178,
+      "p95_diff_pct": -6.250138719343031,
+      "p99_diff_pct": -17.131740720566487,
+      "p99_9_diff_pct": -18.13969967023682,
+      "verdict": "no verdict (needs at least 2 valid repetitions per target; 3+ recommended)"
+    }
+  ],
+  "reference": "redis"
+}

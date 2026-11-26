@@ -1,0 +1,12 @@
+{
+  "name": "smoke",
+  "description": "Sanity check, about 2-3 minutes: every workload once at 2 clients, pipeline 1 and 16, one repetition.",
+  "defaults": {
+    "workload": "get", "clients": 2, "pipeline": 16, "keys": 10000, "key_size": 16, "value_size": 64,
+    "warmup": 1, "duration": 2, "repetitions": 1, "seed": 42
+  },
+  "sweeps": [
+    {"name": "all-workloads", "workload": ["set", "get", "update", "del", "mixed-50-50", "mixed-95-5"], "pipeline": [16]},
+    {"name": "request-response", "workload": ["get"], "pipeline": [1]}
+  ]
+}

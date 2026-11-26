@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="400" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">get: p50 latency vs pipeline depth  [clients=2, value_size=64, keys=10000]</text>
+<line x1="78" y1="344.0" x2="740" y2="344.0" stroke="#e5e5e5"/>
+<text x="72" y="348.0" text-anchor="end">10</text>
+<line x1="78" y1="54.0" x2="740" y2="54.0" stroke="#e5e5e5"/>
+<text x="72" y="58.0" text-anchor="end">100</text>
+<line x1="78" y1="54" x2="78" y2="344" stroke="#444"/>
+<line x1="78" y1="344" x2="740" y2="344" stroke="#444"/>
+<text x="243.5" y="362" text-anchor="middle">1</text>
+<text x="574.5" y="362" text-anchor="middle">16</text>
+<text x="409.0" y="388" text-anchor="middle">pipeline depth</text>
+<text transform="translate(16,199.0) rotate(-90)" text-anchor="middle">p50 latency (us, log scale)</text>
+<polyline points="243.5,238.9 574.5,201.1" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="243.5" cy="238.9" r="3.5" fill="#d62728"/>
+<circle cx="574.5" cy="201.1" r="3.5" fill="#d62728"/>
+<rect x="78" y="32" width="12" height="12" fill="#d62728"/>
+<text x="95" y="43">redis</text>
+<polyline points="243.5,249.8 574.5,228.2" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="243.5" cy="249.8" r="3.5" fill="#1f77b4"/>
+<circle cx="574.5" cy="228.2" r="3.5" fill="#1f77b4"/>
+<rect x="151" y="32" width="12" height="12" fill="#1f77b4"/>
+<text x="168" y="43">ramus-fast</text>
+<polyline points="243.5,249.8 574.5,223.1" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="243.5" cy="249.8" r="3.5" fill="#2ca02c"/>
+<circle cx="574.5" cy="223.1" r="3.5" fill="#2ca02c"/>
+<rect x="259" y="32" width="12" height="12" fill="#2ca02c"/>
+<text x="276" y="43">ramus-safe</text>
+</svg>

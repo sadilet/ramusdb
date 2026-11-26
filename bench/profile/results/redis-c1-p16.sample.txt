@@ -1,0 +1,680 @@
+Analysis of sampling redis-server (pid 91213) every 1 millisecond
+Process:         redis-server [91213]
+Path:            /opt/homebrew/*/redis-server
+Load Address:    0x1006a0000
+Identifier:      redis-server
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  python3.10 [91190]
+Target Type:     live task
+
+Date/Time:       2026-11-26 00:42:44.756 +0200
+Launch Time:     2026-11-26 00:42:33.704 +0200
+OS Version:      macOS 26.6 (25G72)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         17.7M
+Physical footprint (peak):  17.7M
+Idle exit:                  untracked
+----
+
+Call graph:
+    6889 Thread_2205836   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 6889 start  (in dyld) + 6992  [0x1850504e4]
+    +   6887 main  (in redis-server) + 21596  [0x1006c66f0]
+    +   ! 2772 aeProcessEvents  (in redis-server) + 328  [0x1006a4fbc]
+    +   ! : 2771 kevent  (in libsystem_kernel.dylib) + 8,4  [0x1853ddfc4,0x1853ddfc0]
+    +   ! : 1 DYLD-STUB$$kevent  (in redis-server) + 4  [0x10081f944]
+    +   ! 2649 aeProcessEvents  (in redis-server) + 692  [0x1006a5128]
+    +   ! : 2647 connSocketEventHandler  (in redis-server) + 136  [0x1007c8328]
+    +   ! : | 1758 readQueryFromClient  (in redis-server) + 2128  [0x1006cf034]
+    +   ! : | + 786 processInputBuffer  (in redis-server) + 3452  [0x1006d7434]
+    +   ! : | + ! 550 processCommandAndResetClient  (in redis-server) + 2944  [0x1006d6488]
+    +   ! : | + ! : 429 call  (in redis-server) + 700  [0x1006b9b1c]
+    +   ! : | + ! : | 410 setCommand  (in redis-server) + 92  [0x1006fd95c]
+    +   ! : | + ! : | + 233 setGenericCommand  (in redis-server) + 788  [0x1006fd3d4]
+    +   ! : | + ! : | + ! 205 setKeyByLink  (in redis-server) + 220  [0x1006e2b58]
+    +   ! : | + ! : | + ! : 130 dbSetValue  (in redis-server) + 1240  [0x1006e2a0c]
+    +   ! : | + ! : | + ! : | 74 decrRefCount  (in redis-server) + 380  [0x1006ddc00]
+    +   ! : | + ! : | + ! : | + 23 zfree  (in redis-server) + 24  [0x1006cb85c]
+    +   ! : | + ! : | + ! : | + ! 15 malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+    +   ! : | + ! : | + ! : | + ! : 15 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 20,272,...  [0x185242520,0x18524261c,...]
+    +   ! : | + ! : | + ! : | + ! 6 malloc_size  (in libsystem_malloc.dylib) + 16,40,...  [0x185214044,0x18521405c,...]
+    +   ! : | + ! : | + ! : | + ! 1 DYLD-STUB$$malloc_size  (in redis-server) + 4  [0x10081f9f8]
+    +   ! : | + ! : | + ! : | + ! 1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 732  [0x1852427e8]
+    +   ! : | + ! : | + ! : | + 22 _xzm_free  (in libsystem_malloc.dylib) + 28,48,...  [0x185238134,0x185238148,...]
+    +   ! : | + ! : | + ! : | + 7 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+    +   ! : | + ! : | + ! : | + ! 3 __bzero  (in libsystem_platform.dylib) + 24,0  [0x185425048,0x185425030]
+    +   ! : | + ! : | + ! : | + ! 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+    +   ! : | + ! : | + ! : | + ! 2 _platform_memset  (in libsystem_platform.dylib) + 160  [0x185425130]
+    +   ! : | + ! : | + ! : | + 5 sdsfree  (in redis-server) + 0,60  [0x1006c7e70,0x1006c7eac]
+    +   ! : | + ! : | + ! : | + 4 _free  (in libsystem_malloc.dylib) + 0,96  [0x185247cd0,0x185247d30]
+    +   ! : | + ! : | + ! : | + 3 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+    +   ! : | + ! : | + ! : | + ! 3 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 20,44,...  [0x18523f858,0x18523f870,...]
+    +   ! : | + ! : | + ! : | + 3 malloc_size  (in libsystem_malloc.dylib) + 248  [0x18521412c]
+    +   ! : | + ! : | + ! : | + 2 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 160  [0x18523f8e4]
+    +   ! : | + ! : | + ! : | + 2 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32,156  [0x185240998,0x185240a14]
+    +   ! : | + ! : | + ! : | + 1 DYLD-STUB$$free  (in redis-server) + 4  [0x10081f7dc]
+    +   ! : | + ! : | + ! : | + 1 xzm_malloc_zone_try_free_default  (in libsystem_malloc.dylib) + 0  [0x185243170]
+    +   ! : | + ! : | + ! : | + 1 zfree  (in redis-server) + 44  [0x1006cb870]
+    +   ! : | + ! : | + ! : | +   1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x18501839c]
+    +   ! : | + ! : | + ! : | 17 _xzm_free  (in libsystem_malloc.dylib) + 996,960,...  [0x1852384fc,0x1852384d8,...]
+    +   ! : | + ! : | + ! : | 17 zfree  (in redis-server) + 24  [0x1006cb85c]
+    +   ! : | + ! : | + ! : | + 11 malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+    +   ! : | + ! : | + ! : | + ! 11 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 272,108,...  [0x18524261c,0x185242578,...]
+    +   ! : | + ! : | + ! : | + 3 malloc_size  (in libsystem_malloc.dylib) + 120,40  [0x1852140ac,0x18521405c]
+    +   ! : | + ! : | + ! : | + 2 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 732  [0x1852427e8]
+    +   ! : | + ! : | + ! : | + 1 DYLD-STUB$$malloc_size  (in redis-server) + 4  [0x10081f9f8]
+    +   ! : | + ! : | + ! : | 11 decrRefCount  (in redis-server) + 156,208,...  [0x1006ddb20,0x1006ddb54,...]
+    +   ! : | + ! : | + ! : | 4 _free  (in libsystem_malloc.dylib) + 0,36,...  [0x185247cd0,0x185247cf4,...]
+    +   ! : | + ! : | + ! : | 3 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x185240a84]
+    +   ! : | + ! : | + ! : | 2 malloc_size  (in libsystem_malloc.dylib) + 248  [0x18521412c]
+    +   ! : | + ! : | + ! : | 2 zfree  (in redis-server) + 44  [0x1006cb870]
+    +   ! : | + ! : | + ! : |   2 _tlv_get_addr  (in libdyld.dylib) + 20  [0x18501839c]
+    +   ! : | + ! : | + ! : 21 dbSetValue  (in redis-server) + 664,208,...  [0x1006e27cc,0x1006e2604,...]
+    +   ! : | + ! : | + ! : 11 dbSetValue  (in redis-server) + 1052  [0x1006e2950]
+    +   ! : | + ! : | + ! : | 7 kvsUpdateHistogram  (in redis-server) + 24  [0x1006e120c]
+    +   ! : | + ! : | + ! : | + 7 keysizesHistRow  (in redis-server) + 0,96  [0x1006e1178,0x1006e11d8]
+    +   ! : | + ! : | + ! : | 4 kvsUpdateHistogram  (in redis-server) + 24,96,...  [0x1006e120c,0x1006e1254,...]
+    +   ! : | + ! : | + ! : 9 dbSetValue  (in redis-server) + 164  [0x1006e25d8]
+    +   ! : | + ! : | + ! : | 8 stringObjectLen  (in redis-server) + 148,12,...  [0x1006deb88,0x1006deb00,...]
+    +   ! : | + ! : | + ! : | 1 getObjectLength  (in redis-server) + 8  [0x1006dea38]
+    +   ! : | + ! : | + ! : 7 dbSetValue  (in redis-server) + 372  [0x1006e26a8]
+    +   ! : | + ! : | + ! : | 4 moduleNotifyKeyUnlink  (in redis-server) + 116  [0x1007a0174]
+    +   ! : | + ! : | + ! : | + 4 moduleFireServerEvent  (in redis-server) + 0,36,...  [0x10079fd78,0x10079fd9c,...]
+    +   ! : | + ! : | + ! : | 2 moduleFireServerEvent  (in redis-server) + 672,680  [0x1007a0018,0x1007a0020]
+    +   ! : | + ! : | + ! : | 1 moduleNotifyKeyUnlink  (in redis-server) + 76  [0x1007a014c]
+    +   ! : | + ! : | + ! : 7 dbSetValue  (in redis-server) + 464  [0x1006e2704]
+    +   ! : | + ! : | + ! : | 7 dbRefreshLink  (in redis-server) + 24,32,...  [0x1006e24b0,0x1006e24b8,...]
+    +   ! : | + ! : | + ! : 7 dbSetValue  (in redis-server) + 932  [0x1006e28d8]
+    +   ! : | + ! : | + ! : | 5 stringObjectLen  (in redis-server) + 148,0,...  [0x1006deb88,0x1006deaf4,...]
+    +   ! : | + ! : | + ! : | 2 getObjectLength  (in redis-server) + 8  [0x1006dea38]
+    +   ! : | + ! : | + ! : 5 _xzm_free  (in libsystem_malloc.dylib) + 1568,1556  [0x185238738,0x18523872c]
+    +   ! : | + ! : | + ! : 2 dbRefreshLink  (in redis-server) + 120  [0x1006e2510]
+    +   ! : | + ! : | + ! : 2 dbSetValue  (in redis-server) + 80  [0x1006e2584]
+    +   ! : | + ! : | + ! : | 2 getKeySlot  (in redis-server) + 4,444  [0x1006e1ca4,0x1006e1e5c]
+    +   ! : | + ! : | + ! : 2 dbSetValue  (in redis-server) + 316  [0x1006e2670]
+    +   ! : | + ! : | + ! : | 2 incrRefCount  (in redis-server) + 8,64  [0x1006de5bc,0x1006de5f4]
+    +   ! : | + ! : | + ! : 1 decrRefCount  (in redis-server) + 80  [0x1006ddad4]
+    +   ! : | + ! : | + ! : 1 signalKeyAsReadyLogic  (in redis-server) + 244  [0x10078753c]
+    +   ! : | + ! : | + ! 10 setKeyByLink  (in redis-server) + 364  [0x1006e2be8]
+    +   ! : | + ! : | + ! : 4 trackingInvalidateKey  (in redis-server) + 56,0,...  [0x1007c6e58,0x1007c6e20,...]
+    +   ! : | + ! : | + ! : 3 keyModified  (in redis-server) + 84  [0x1006e2c58]
+    +   ! : | + ! : | + ! : | 3 touchWatchedKey  (in redis-server) + 24,0  [0x100750884,0x10075086c]
+    +   ! : | + ! : | + ! : 3 keyModified  (in redis-server) + 4,0  [0x1006e2c08,0x1006e2c04]
+    +   ! : | + ! : | + ! 8 setKeyByLink  (in redis-server) + 252  [0x1006e2b78]
+    +   ! : | + ! : | + ! : 4 notifyKeyspaceEventImpl  (in redis-server) + 92  [0x100785de4]
+    +   ! : | + ! : | + ! : | 4 moduleNotifyKeyspaceEvent  (in redis-server) + 8,468  [0x10079b5e0,0x10079b7ac]
+    +   ! : | + ! : | + ! : 4 notifyKeyspaceEventImpl  (in redis-server) + 48,96,...  [0x100785db8,0x100785de8,...]
+    +   ! : | + ! : | + ! 5 setKeyByLink  (in redis-server) + 48,112,...  [0x1006e2aac,0x1006e2aec,...]
+    +   ! : | + ! : | + ! 2 dbSetValue  (in redis-server) + 1264  [0x1006e2a24]
+    +   ! : | + ! : | + ! 2 trackingInvalidateKey  (in redis-server) + 876  [0x1007c718c]
+    +   ! : | + ! : | + ! 1 notifyKeyspaceEventImpl  (in redis-server) + 1676  [0x100786414]
+    +   ! : | + ! : | + 112 setGenericCommand  (in redis-server) + 148  [0x1006fd154]
+    +   ! : | + ! : | + ! 92 lookupKey  (in redis-server) + 84  [0x1006e15a8]
+    +   ! : | + ! : | + ! : 38 dictFindLinkInternal  (in redis-server) + 256,248,...  [0x1006a7758,0x1006a7750,...]
+    +   ! : | + ! : | + ! : 31 dictFindLinkInternal  (in redis-server) + 304  [0x1006a7788]
+    +   ! : | + ! : | + ! : | 29 dictSdsCompareKV  (in redis-server) + 244  [0x1006af4b0]
+    +   ! : | + ! : | + ! : | + 28 _platform_memcmp  (in libsystem_platform.dylib) + 96,104,...  [0x185422f70,0x185422f78,...]
+    +   ! : | + ! : | + ! : | + 1 dictSdsCompareKV  (in redis-server) + 252  [0x1006af4b8]
+    +   ! : | + ! : | + ! : | 2 dictSdsCompareKV  (in redis-server) + 124,172  [0x1006af438,0x1006af468]
+    +   ! : | + ! : | + ! : 19 dictFindLink  (in redis-server) + 64  [0x1006a7624]
+    +   ! : | + ! : | + ! : | 17 dictGenHashFunction  (in redis-server) + 100,428,...  [0x1006a6180,0x1006a62c8,...]
+    +   ! : | + ! : | + ! : | 2 dictSdsHash  (in redis-server) + 4  [0x1006af69c]
+    +   ! : | + ! : | + ! : 2 dictFindLinkInternal  (in redis-server) + 148  [0x1006a76ec]
+    +   ! : | + ! : | + ! : | 2 _dictRehashStepIfNeeded  (in redis-server) + 4,36  [0x1006a872c,0x1006a874c]
+    +   ! : | + ! : | + ! : 1 dictFindLink  (in redis-server) + 8  [0x1006a75ec]
+    +   ! : | + ! : | + ! : 1 dictFindLinkInternal  (in redis-server) + 280  [0x1006a7770]
+    +   ! : | + ! : | + ! :   1 kvGetKey  (in redis-server) + 16  [0x1006afb78]
+    +   ! : | + ! : | + ! 11 lookupKey  (in redis-server) + 168  [0x1006e15fc]
+    +   ! : | + ! : | + ! : 6 expireIfNeeded  (in redis-server) + 204  [0x1006e1894]
+    +   ! : | + ! : | + ! : | 4 expireIfNeeded  (in redis-server) + 204  [0x1006e1894]
+    +   ! : | + ! : | + ! : | + 4 keyIsExpired  (in redis-server) + 60,100  [0x1006e4950,0x1006e4978]
+    +   ! : | + ! : | + ! : | 2 keyIsExpired  (in redis-server) + 12  [0x1006e4920]
+    +   ! : | + ! : | + ! : 5 expireIfNeeded  (in redis-server) + 12,36,...  [0x1006e17d4,0x1006e17ec,...]
+    +   ! : | + ! : | + ! 6 lookupKey  (in redis-server) + 40,16,...  [0x1006e157c,0x1006e1564,...]
+    +   ! : | + ! : | + ! 2 expireIfNeeded  (in redis-server) + 520  [0x1006e19d0]
+    +   ! : | + ! : | + ! 1 dictFindLinkInternal  (in redis-server) + 380  [0x1006a77d4]
+    +   ! : | + ! : | + 39 setGenericCommand  (in redis-server) + 1232  [0x1006fd590]
+    +   ! : | + ! : | + ! 13 _addReplyToBufferOrList  (in redis-server) + 240  [0x1006cf3fc]
+    +   ! : | + ! : | + ! : 8 _addReplyPayloadToBuffer  (in redis-server) + 152  [0x1006db084]
+    +   ! : | + ! : | + ! : | 7 _platform_memmove  (in libsystem_platform.dylib) + 452,0,...  [0x185425524,0x185425360,...]
+    +   ! : | + ! : | + ! : | 1 DYLD-STUB$$memcpy  (in redis-server) + 4  [0x10081fa1c]
+    +   ! : | + ! : | + ! : 5 _addReplyPayloadToBuffer  (in redis-server) + 20,32,...  [0x1006db000,0x1006db00c,...]
+    +   ! : | + ! : | + ! 13 addReply  (in redis-server) + 40,80,...  [0x1006cf590,0x1006cf5b8,...]
+    +   ! : | + ! : | + ! 8 addReply  (in redis-server) + 128  [0x1006cf5e8]
+    +   ! : | + ! : | + ! : 8 clientHasPendingReplies  (in redis-server) + 32,0,...  [0x1006d2d18,0x1006d2cf8,...]
+    +   ! : | + ! : | + ! 4 _addReplyToBufferOrList  (in redis-server) + 24,28,...  [0x1006cf324,0x1006cf328,...]
+    +   ! : | + ! : | + ! 1 _addReplyPayloadToBuffer  (in redis-server) + 44  [0x1006db018]
+    +   ! : | + ! : | + 13 setGenericCommand  (in redis-server) + 848,60,...  [0x1006fd410,0x1006fd0fc,...]
+    +   ! : | + ! : | + 6 setGenericCommand  (in redis-server) + 848  [0x1006fd410]
+    +   ! : | + ! : | + ! 5 notifyKeyspaceEventImpl  (in redis-server) + 8,48,...  [0x100785d90,0x100785db8,...]
+    +   ! : | + ! : | + ! 1 notifyKeyspaceEventImpl  (in redis-server) + 92  [0x100785de4]
+    +   ! : | + ! : | + !   1 moduleNotifyKeyspaceEvent  (in redis-server) + 8  [0x10079b5e0]
+    +   ! : | + ! : | + 3 lookupKey  (in redis-server) + 312,304  [0x1006e168c,0x1006e1684]
+    +   ! : | + ! : | + 2 notifyKeyspaceEventImpl  (in redis-server) + 1676  [0x100786414]
+    +   ! : | + ! : | + 1 _addReplyToBufferOrList  (in redis-server) + 332  [0x1006cf458]
+    +   ! : | + ! : | + 1 setGenericCommand  (in redis-server) + 796  [0x1006fd3dc]
+    +   ! : | + ! : | +   1 incrRefCount  (in redis-server) + 64  [0x1006de5f4]
+    +   ! : | + ! : | 10 setCommand  (in redis-server) + 56  [0x1006fd938]
+    +   ! : | + ! : | + 6 tryObjectEncodingEx  (in redis-server) + 40,28,...  [0x1006de84c,0x1006de840,...]
+    +   ! : | + ! : | + 3 tryObjectEncodingEx  (in redis-server) + 344  [0x1006de97c]
+    +   ! : | + ! : | + ! 3 trimStringObjectIfNeeded  (in redis-server) + 0,40,...  [0x1006de6e4,0x1006de70c,...]
+    +   ! : | + ! : | + 1 trimStringObjectIfNeeded  (in redis-server) + 312  [0x1006de81c]
+    +   ! : | + ! : | 3 setGenericCommand  (in redis-server) + 1252  [0x1006fd5a4]
+    +   ! : | + ! : | 2 setCommand  (in redis-server) + 36,44  [0x1006fd924,0x1006fd92c]
+    +   ! : | + ! : | 2 tryObjectEncodingEx  (in redis-server) + 80  [0x1006de874]
+    +   ! : | + ! : | 1 parseExtendedStringArgumentsOrReply  (in redis-server) + 1132  [0x1006fddd8]
+    +   ! : | + ! : | 1 setCommand  (in redis-server) + 36  [0x1006fd924]
+    +   ! : | + ! : |   1 parseExtendedStringArgumentsOrReply  (in redis-server) + 12  [0x1006fd978]
+    +   ! : | + ! : 32 call  (in redis-server) + 144,228,...  [0x1006b98f0,0x1006b9944,...]
+    +   ! : | + ! : 19 call  (in redis-server) + 2040  [0x1006ba058]
+    +   ! : | + ! : | 8 afterCommandEx  (in redis-server) + 80  [0x1006ba3b4]
+    +   ! : | + ! : | + 7 postExecutionUnitOperationsEx  (in redis-server) + 48,28,...  [0x1006b9670,0x1006b965c,...]
+    +   ! : | + ! : | + 1 postExecutionUnitOperationsEx  (in redis-server) + 44  [0x1006b966c]
+    +   ! : | + ! : | +   1 firePostExecutionUnitJobs  (in redis-server) + 0  [0x10079b0c0]
+    +   ! : | + ! : | 8 afterCommandEx  (in redis-server) + 268,32,...  [0x1006ba470,0x1006ba384,...]
+    +   ! : | + ! : | 1 afterCommandEx  (in redis-server) + 84  [0x1006ba3b8]
+    +   ! : | + ! : | + 1 trackingHandlePendingKeyInvalidations  (in redis-server) + 16  [0x1007c71a4]
+    +   ! : | + ! : | 1 afterCommandEx  (in redis-server) + 92  [0x1006ba3c0]
+    +   ! : | + ! : | + 1 canAddNetworkBytesOut  (in redis-server) + 12  [0x10076e1d8]
+    +   ! : | + ! : | 1 postExecutionUnitOperationsEx  (in redis-server) + 436  [0x1006b97f4]
+    +   ! : | + ! : 12 call  (in redis-server) + 260  [0x1006b9964]
+    +   ! : | + ! : | 11 gettimeofday  (in libsystem_c.dylib) + 56  [0x1852afdc0]
+    +   ! : | + ! : | + 11 __commpage_gettimeofday_internal  (in libsystem_kernel.dylib) + 44  [0x1853d9c24]
+    +   ! : | + ! : | +   11 mach_absolute_time  (in libsystem_kernel.dylib) + 108,112  [0x1853d810c,0x1853d8110]
+    +   ! : | + ! : | 1 __commpage_gettimeofday_internal  (in libsystem_kernel.dylib) + 168  [0x1853d9ca0]
+    +   ! : | + ! : 10 call  (in redis-server) + 764  [0x1006b9b5c]
+    +   ! : | + ! : | 10 getMonotonicUs_aarch64  (in redis-server) + 0  [0x1007cb894]
+    +   ! : | + ! : 10 call  (in redis-server) + 1440  [0x1006b9e00]
+    +   ! : | + ! : | 7 record_value_counted  (in redis-server) + 0,156,...  [0x100804674,0x100804710,...]
+    +   ! : | + ! : | 3 updateCommandLatencyHistogram  (in redis-server) + 20  [0x1006b95f8]
+    +   ! : | + ! : 9 call  (in redis-server) + 1904  [0x1006b9fd0]
+    +   ! : | + ! : | 5 alsoPropagateEx  (in redis-server) + 64  [0x1006b8fd0]
+    +   ! : | + ! : | + 3 shouldPropagate  (in redis-server) + 0,60  [0x1006b8f1c,0x1006b8f58]
+    +   ! : | + ! : | + 2 shouldPropagate  (in redis-server) + 100  [0x1006b8f80]
+    +   ! : | + ! : | +   2 asmTaskInProgress  (in redis-server) + 0,56  [0x10075df5c,0x10075df94]
+    +   ! : | + ! : | 4 alsoPropagateEx  (in redis-server) + 64,0,...  [0x1006b8fd0,0x1006b8f90,...]
+    +   ! : | + ! : 7 call  (in redis-server) + 196  [0x1006b9924]
+    +   ! : | + ! : | 7 getMonotonicUs_aarch64  (in redis-server) + 0  [0x1007cb894]
+    +   ! : | + ! : 4 call  (in redis-server) + 1300  [0x1006b9d74]
+    +   ! : | + ! : | 3 slowlogPushCurrentCommand  (in redis-server) + 0  [0x1006b90ac]
+    +   ! : | + ! : | 1 call  (in redis-server) + 1300  [0x1006b9d74]
+    +   ! : | + ! : |   1 slowlogPushCurrentCommand  (in redis-server) + 52  [0x1006b90e0]
+    +   ! : | + ! : 2 call  (in redis-server) + 468  [0x1006b9a34]
+    +   ! : | + ! : | 2 pthread_self  (in libsystem_pthread.dylib) + 28,48  [0x1854175ac,0x1854175c0]
+    +   ! : | + ! : 2 call  (in redis-server) + 476  [0x1006b9a3c]
+    +   ! : | + ! : | 1 DYLD-STUB$$pthread_equal  (in redis-server) + 4  [0x10081fb60]
+    +   ! : | + ! : | 1 pthread_equal  (in libsystem_pthread.dylib) + 0  [0x185417764]
+    +   ! : | + ! : 2 call  (in redis-server) + 1376  [0x1006b9dc0]
+    +   ! : | + ! : | 2 replicationFeedMonitors  (in redis-server) + 36  [0x1006ea1b0]
+    +   ! : | + ! : 2 call  (in redis-server) + 1452  [0x1006b9e0c]
+    +   ! : | + ! : | 2 clusterSlotStatsAddCpuDuration  (in redis-server) + 28  [0x10076e370]
+    +   ! : | + ! : 2 call  (in redis-server) + 2180  [0x1006ba0e4]
+    +   ! : | + ! : | 2 freeClientOriginalArgv  (in redis-server) + 16  [0x1006d40c0]
+    +   ! : | + ! : 1 alsoPropagateEx  (in redis-server) + 192  [0x1006b9050]
+    +   ! : | + ! : 1 call  (in redis-server) + 464  [0x1006b9a30]
+    +   ! : | + ! : | 1 enterExecutionUnit  (in redis-server) + 140  [0x1006b0a90]
+    +   ! : | + ! : 1 call  (in redis-server) + 1744  [0x1006b9f30]
+    +   ! : | + ! : | 1 hotkeyStatsUpdateCurrentCmd  (in redis-server) + 24  [0x1007d5728]
+    +   ! : | + ! : 1 clusterSlotStatsAddCpuDuration  (in redis-server) + 228  [0x10076e438]
+    +   ! : | + ! : 1 freeClientOriginalArgv  (in redis-server) + 88  [0x1006d4108]
+    +   ! : | + ! : 1 hotkeyStatsUpdateCurrentCmd  (in redis-server) + 636  [0x1007d598c]
+    +   ! : | + ! : 1 replicationFeedMonitors  (in redis-server) + 548  [0x1006ea3b0]
+    +   ! : | + ! : 1 setCommand  (in redis-server) + 96  [0x1006fd960]
+    +   ! : | + ! 153 processCommandAndResetClient  (in redis-server) + 1252  [0x1006d5dec]
+    +   ! : | + ! : 149 commandProcessed  (in redis-server) + 260  [0x1006d57f8]
+    +   ! : | + ! : | 142 resetClientInternal  (in redis-server) + 56  [0x1006d54ac]
+    +   ! : | + ! : | + 122 freeClientPendingCommands  (in redis-server) + 340  [0x1006d458c]
+    +   ! : | + ! : | + ! 39 _xzm_free  (in libsystem_malloc.dylib) + 996,28,...  [0x1852384fc,0x185238134,...]
+    +   ! : | + ! : | + ! 27 zfree  (in redis-server) + 24  [0x1006cb85c]
+    +   ! : | + ! : | + ! : 15 malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+    +   ! : | + ! : | + ! : | 15 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 48,108,...  [0x18524253c,0x185242578,...]
+    +   ! : | + ! : | + ! : 10 malloc_size  (in libsystem_malloc.dylib) + 16,40,...  [0x185214044,0x18521405c,...]
+    +   ! : | + ! : | + ! : 1 DYLD-STUB$$malloc_size  (in redis-server) + 4  [0x10081f9f8]
+    +   ! : | + ! : | + ! : 1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 732  [0x1852427e8]
+    +   ! : | + ! : | + ! 17 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+    +   ! : | + ! : | + ! : 15 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x185425144,0x185425160]
+    +   ! : | + ! : | + ! : 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+    +   ! : | + ! : | + ! 14 decrRefCount  (in redis-server) + 24,16,...  [0x1006dda9c,0x1006dda94,...]
+    +   ! : | + ! : | + ! 12 _free  (in libsystem_malloc.dylib) + 76,0,...  [0x185247d1c,0x185247cd0,...]
+    +   ! : | + ! : | + ! 6 zfree  (in redis-server) + 0,56  [0x1006cb844,0x1006cb87c]
+    +   ! : | + ! : | + ! 4 DYLD-STUB$$free  (in redis-server) + 4  [0x10081f7dc]
+    +   ! : | + ! : | + ! 2 malloc_size  (in libsystem_malloc.dylib) + 248  [0x18521412c]
+    +   ! : | + ! : | + ! 1 zfree  (in redis-server) + 44  [0x1006cb870]
+    +   ! : | + ! : | + !   1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x18501839c]
+    +   ! : | + ! : | + 9 freeClientPendingCommands  (in redis-server) + 452,36,...  [0x1006d45fc,0x1006d445c,...]
+    +   ! : | + ! : | + 6 freeClientPendingCommands  (in redis-server) + 96  [0x1006d4498]
+    +   ! : | + ! : | + ! 6 popPendingCommandFromHead  (in redis-server) + 56,4,...  [0x1006dadc8,0x1006dad94,...]
+    +   ! : | + ! : | + 3 _xzm_free  (in libsystem_malloc.dylib) + 1568  [0x185238738]
+    +   ! : | + ! : | + 2 decrRefCount  (in redis-server) + 80  [0x1006ddad4]
+    +   ! : | + ! : | 6 resetClientInternal  (in redis-server) + 40,192,...  [0x1006d549c,0x1006d5534,...]
+    +   ! : | + ! : | 1 freeClientPendingCommands  (in redis-server) + 488  [0x1006d4620]
+    +   ! : | + ! : 2 commandProcessed  (in redis-server) + 16,40  [0x1006d5704,0x1006d571c]
+    +   ! : | + ! : 2 resetClientInternal  (in redis-server) + 372  [0x1006d55e8]
+    +   ! : | + ! 31 processCommandAndResetClient  (in redis-server) + 452,2304,...  [0x1006d5acc,0x1006d6208,...]
+    +   ! : | + ! 10 processCommandAndResetClient  (in redis-server) + 944  [0x1006d5cb8]
+    +   ! : | + ! : 7 ACLCheckAllUserCommandPerm  (in redis-server) + 56,20,...  [0x1007c3058,0x1007c3034,...]
+    +   ! : | + ! : 2 ACLCheckAllPerm  (in redis-server) + 12,44  [0x1007c3160,0x1007c3180]
+    +   ! : | + ! : 1 ACLCheckAllPerm  (in redis-server) + 64  [0x1007c3194]
+    +   ! : | + ! :   1 getClientCachedKeyResult  (in redis-server) + 0  [0x1006dade0]
+    +   ! : | + ! 10 processCommandAndResetClient  (in redis-server) + 1272  [0x1006d5e00]
+    +   ! : | + ! : 4 updateClientMemUsageAndBucketInternal  (in redis-server) + 124  [0x1006afff0]
+    +   ! : | + ! : | 4 updateClientWatchPubsubMemoryUsage  (in redis-server) + 0,36  [0x1006afe30,0x1006afe54]
+    +   ! : | + ! : 2 updateClientMemUsageAndBucketInternal  (in redis-server) + 20,52  [0x1006aff88,0x1006affa8]
+    +   ! : | + ! : 2 updateClientWatchPubsubMemoryUsage  (in redis-server) + 240,244  [0x1006aff20,0x1006aff24]
+    +   ! : | + ! : 1 removeClientFromMemUsageBucket  (in redis-server) + 68  [0x1006aff6c]
+    +   ! : | + ! : 1 updateClientMemUsageAndBucketInternal  (in redis-server) + 116  [0x1006affe8]
+    +   ! : | + ! :   1 removeClientFromMemUsageBucket  (in redis-server) + 12  [0x1006aff34]
+    +   ! : | + ! 9 processCommandAndResetClient  (in redis-server) + 156  [0x1006d59a4]
+    +   ! : | + ! : 9 getCommandFlags  (in redis-server) + 76,208,...  [0x1006ba920,0x1006ba9a4,...]
+    +   ! : | + ! 4 commandProcessed  (in redis-server) + 472  [0x1006d58cc]
+    +   ! : | + ! 4 processCommandAndResetClient  (in redis-server) + 432  [0x1006d5ab8]
+    +   ! : | + ! : 4 commandCheckExistence  (in redis-server) + 0  [0x1006ba5fc]
+    +   ! : | + ! 3 ACLCheckAllUserCommandPerm  (in redis-server) + 108  [0x1007c308c]
+    +   ! : | + ! 3 call  (in redis-server) + 2256,2252  [0x1006ba130,0x1006ba12c]
+    +   ! : | + ! 2 processCommandAndResetClient  (in redis-server) + 284  [0x1006d5a24]
+    +   ! : | + ! : 2 moduleCallCommandFilters  (in redis-server) + 8  [0x100798d80]
+    +   ! : | + ! 2 processCommandAndResetClient  (in redis-server) + 452  [0x1006d5acc]
+    +   ! : | + ! : 2 commandCheckArity  (in redis-server) + 0,108  [0x1006ba84c,0x1006ba8b8]
+    +   ! : | + ! 2 processCommandAndResetClient  (in redis-server) + 1888  [0x1006d6068]
+    +   ! : | + ! : 2 evictClients  (in redis-server) + 20,36  [0x1006dab7c,0x1006dab8c]
+    +   ! : | + ! 2 processCommandAndResetClient  (in redis-server) + 2044  [0x1006d6104]
+    +   ! : | + ! : 2 writeCommandsDeniedByDiskError  (in redis-server) + 12,36  [0x1006bb02c,0x1006bb044]
+    +   ! : | + ! 1 evictClients  (in redis-server) + 188  [0x1006dac24]
+    +   ! : | + 374 processInputBuffer  (in redis-server) + 1600  [0x1006d6cf8]
+    +   ! : | + ! 147 createStringObject  (in redis-server) + 112  [0x1006ddd9c]
+    +   ! : | + ! : 117 _sdsnewlen  (in redis-server) + 156  [0x1006c7bf4]
+    +   ! : | + ! : | 85 zmalloc_usable  (in redis-server) + 56  [0x1006cac0c]
+    +   ! : | + ! : | + 34 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+    +   ! : | + ! : | + ! 20 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+    +   ! : | + ! : | + ! : 20 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588,112,...  [0x18523edcc,0x18523ebf0,...]
+    +   ! : | + ! : | + ! 7 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 8,40,...  [0x18523ef84,0x18523efa4,...]
+    +   ! : | + ! : | + ! 5 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+    +   ! : | + ! : | + ! : 5 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,76,...  [0x18523f914,0x18523f934,...]
+    +   ! : | + ! : | + ! 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18523f9cc]
+    +   ! : | + ! : | + 15 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 268,284,...  [0x18523d048,0x18523d058,...]
+    +   ! : | + ! : | + 14 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 28,288,...  [0x18523e6bc,0x18523e7c0,...]
+    +   ! : | + ! : | + 8 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212,112,...  [0x185237230,0x1852371cc,...]
+    +   ! : | + ! : | + 4 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192,180,...  [0x185237a10,0x185237a04,...]
+    +   ! : | + ! : | + 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+    +   ! : | + ! : | + ! 4 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18523ebf0]
+    +   ! : | + ! : | + 3 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 44,80,...  [0x1852470e8,0x18524710c,...]
+    +   ! : | + ! : | + 1 DYLD-STUB$$malloc  (in redis-server) + 8  [0x10081f9f0]
+    +   ! : | + ! : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1944  [0x18523f714]
+    +   ! : | + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 260  [0x18523e7a4]
+    +   ! : | + ! : | +   1 _malloc_ulock_self_owner_value  (in libsystem_malloc.dylib) + 4  [0x18523ef70]
+    +   ! : | + ! : | 23 zmalloc_usable  (in redis-server) + 68  [0x1006cac18]
+    +   ! : | + ! : | + 17 malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+    +   ! : | + ! : | + ! 17 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 20,272,...  [0x185242520,0x18524261c,...]
+    +   ! : | + ! : | + 3 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 732  [0x1852427e8]
+    +   ! : | + ! : | + 2 malloc_size  (in libsystem_malloc.dylib) + 16,108  [0x185214044,0x1852140a0]
+    +   ! : | + ! : | + 1 DYLD-STUB$$malloc_size  (in redis-server) + 4  [0x10081f9f8]
+    +   ! : | + ! : | 5 zmalloc_usable  (in redis-server) + 40,176,...  [0x1006cabfc,0x1006cac84,...]
+    +   ! : | + ! : | 2 malloc_size  (in libsystem_malloc.dylib) + 248  [0x18521412c]
+    +   ! : | + ! : | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+    +   ! : | + ! : | 1 zmalloc_usable  (in redis-server) + 88  [0x1006cac2c]
+    +   ! : | + ! : |   1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x18501839c]
+    +   ! : | + ! : 15 _sdsnewlen  (in redis-server) + 0,104,...  [0x1006c7b58,0x1006c7bc0,...]
+    +   ! : | + ! : 14 _sdsnewlen  (in redis-server) + 260  [0x1006c7c5c]
+    +   ! : | + ! : | 7 sdsnewplacement  (in redis-server) + 252  [0x1006c7d90]
+    +   ! : | + ! : | + 7 _platform_memmove  (in libsystem_platform.dylib) + 12,204,...  [0x18542536c,0x18542542c,...]
+    +   ! : | + ! : | 7 sdsnewplacement  (in redis-server) + 80,36,...  [0x1006c7ce4,0x1006c7cb8,...]
+    +   ! : | + ! : 1 sdsnewplacement  (in redis-server) + 280  [0x1006c7dac]
+    +   ! : | + ! 109 createStringObject  (in redis-server) + 52  [0x1006ddd60]
+    +   ! : | + ! : 69 zmalloc_usable  (in redis-server) + 56  [0x1006cac0c]
+    +   ! : | + ! : | 31 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 420,88,...  [0x18523d0e0,0x18523cf94,...]
+    +   ! : | + ! : | 15 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 12,44,...  [0x1852470c8,0x1852470e8,...]
+    +   ! : | + ! : | 11 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,180,...  [0x185237958,0x185237a04,...]
+    +   ! : | + ! : | 10 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,0,...  [0x1852371cc,0x18523715c,...]
+    +   ! : | + ! : | 2 DYLD-STUB$$malloc  (in redis-server) + 4  [0x10081f9ec]
+    +   ! : | + ! : 23 zmalloc_usable  (in redis-server) + 68  [0x1006cac18]
+    +   ! : | + ! : | 16 malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+    +   ! : | + ! : | + 16 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 108,272,...  [0x185242578,0x18524261c,...]
+    +   ! : | + ! : | 4 malloc_size  (in libsystem_malloc.dylib) + 124,84,...  [0x1852140b0,0x185214088,...]
+    +   ! : | + ! : | 2 DYLD-STUB$$malloc_size  (in redis-server) + 4  [0x10081f9f8]
+    +   ! : | + ! : | 1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 732  [0x1852427e8]
+    +   ! : | + ! : 7 malloc_size  (in libsystem_malloc.dylib) + 248  [0x18521412c]
+    +   ! : | + ! : 7 zmalloc_usable  (in redis-server) + 12,40,...  [0x1006cabe0,0x1006cabfc,...]
+    +   ! : | + ! : 3 zmalloc_usable  (in redis-server) + 88  [0x1006cac2c]
+    +   ! : | + ! :   3 _tlv_get_addr  (in libdyld.dylib) + 20,12  [0x18501839c,0x185018394]
+    +   ! : | + ! 72 createStringObject  (in redis-server) + 124  [0x1006ddda8]
+    +   ! : | + ! : 34 zmalloc  (in redis-server) + 48  [0x1006ca914]
+    +   ! : | + ! : | 16 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,420,...  [0x18523cf94,0x18523d0e0,...]
+    +   ! : | + ! : | 9 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,136,...  [0x1852371cc,0x1852371e4,...]
+    +   ! : | + ! : | 6 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 12,56  [0x1852470c8,0x1852470f4]
+    +   ! : | + ! : | 3 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192,8  [0x185237a10,0x185237958]
+    +   ! : | + ! : 17 zmalloc  (in redis-server) + 60  [0x1006ca920]
+    +   ! : | + ! : | 8 malloc_size  (in libsystem_malloc.dylib) + 120,16,...  [0x1852140ac,0x185214044,...]
+    +   ! : | + ! : | 7 malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+    +   ! : | + ! : | + 7 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 48,272,...  [0x18524253c,0x18524261c,...]
+    +   ! : | + ! : | 1 DYLD-STUB$$malloc_size  (in redis-server) + 4  [0x10081f9f8]
+    +   ! : | + ! : | 1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 732  [0x1852427e8]
+    +   ! : | + ! : 11 zmalloc  (in redis-server) + 72,112,...  [0x1006ca92c,0x1006ca954,...]
+    +   ! : | + ! : 6 zmalloc  (in redis-server) + 80  [0x1006ca934]
+    +   ! : | + ! : | 6 _tlv_get_addr  (in libdyld.dylib) + 20,0,...  [0x18501839c,0x185018388,...]
+    +   ! : | + ! : 4 malloc_size  (in libsystem_malloc.dylib) + 244,248  [0x185214128,0x18521412c]
+    +   ! : | + ! 18 createStringObject  (in redis-server) + 88  [0x1006ddd84]
+    +   ! : | + ! : 12 sdsnewplacement  (in redis-server) + 252  [0x1006c7d90]
+    +   ! : | + ! : | 11 _platform_memmove  (in libsystem_platform.dylib) + 428,452,...  [0x18542550c,0x185425524,...]
+    +   ! : | + ! : | 1 DYLD-STUB$$memcpy  (in redis-server) + 4  [0x10081fa1c]
+    +   ! : | + ! : 6 sdsnewplacement  (in redis-server) + 4,148,...  [0x1006c7c98,0x1006c7d28,...]
+    +   ! : | + ! 13 createStringObject  (in redis-server) + 12,96,...  [0x1006ddd38,0x1006ddd8c,...]
+    +   ! : | + ! 6 zmalloc  (in redis-server) + 184  [0x1006ca99c]
+    +   ! : | + ! 5 sdsnewplacement  (in redis-server) + 280  [0x1006c7dac]
+    +   ! : | + ! 2 _sdsnewlen  (in redis-server) + 276  [0x1006c7c6c]
+    +   ! : | + ! 2 zmalloc_usable  (in redis-server) + 212  [0x1006caca8]
+    +   ! : | + 368 processInputBuffer  (in redis-server) + 3408  [0x1006d7408]
+    +   ! : | + ! 191 dictPrefetcherRun  (in redis-server) + 128,696,...  [0x1006a197c,0x1006a1bb4,...]
+    +   ! : | + ! 51 dictPrefetcherRun  (in redis-server) + 608  [0x1006a1b5c]
+    +   ! : | + ! : 45 dictSdsCompareKV  (in redis-server) + 244  [0x1006af4b0]
+    +   ! : | + ! : | 38 _platform_memcmp  (in libsystem_platform.dylib) + 96,104,...  [0x185422f70,0x185422f78,...]
+    +   ! : | + ! : | 4 dictSdsCompareKV  (in redis-server) + 252  [0x1006af4b8]
+    +   ! : | + ! : | 3 DYLD-STUB$$memcmp  (in redis-server) + 4  [0x10081fa10]
+    +   ! : | + ! : 6 dictSdsCompareKV  (in redis-server) + 76,28,...  [0x1006af408,0x1006af3d8,...]
+    +   ! : | + ! 42 dictPrefetcherRun  (in redis-server) + 296  [0x1006a1a24]
+    +   ! : | + ! : 42 dbDictPrefetchEntryKey  (in redis-server) + 16,8,...  [0x1006afb98,0x1006afb90,...]
+    +   ! : | + ! 40 prefetchCommands  (in redis-server) + 336  [0x1006a1ea8]
+    +   ! : | + ! : 35 dictPrefetcherReset  (in redis-server) + 152  [0x1006a1888]
+    +   ! : | + ! : | 33 dictGenHashFunction  (in redis-server) + 176,420,...  [0x1006a61cc,0x1006a62c0,...]
+    +   ! : | + ! : | 2 dictSdsHash  (in redis-server) + 4  [0x1006af69c]
+    +   ! : | + ! : 5 dictPrefetcherReset  (in redis-server) + 152,116,...  [0x1006a1888,0x1006a1864,...]
+    +   ! : | + ! 29 prefetchCommands  (in redis-server) + 148,88,...  [0x1006a1dec,0x1006a1db0,...]
+    +   ! : | + ! 12 dictPrefetcherRun  (in redis-server) + 628  [0x1006a1b70]
+    +   ! : | + ! : 12 dbDictPrefetchEntryValue  (in redis-server) + 48,0,...  [0x1006afbd0,0x1006afba0,...]
+    +   ! : | + ! 3 dictPrefetcherRun  (in redis-server) + 528  [0x1006a1b0c]
+    +   ! : | + !   3 kvGetKey  (in redis-server) + 16  [0x1006afb78]
+    +   ! : | + 56 processInputBuffer  (in redis-server) + 2992  [0x1006d7268]
+    +   ! : | + ! 19 preprocessCommand  (in redis-server) + 356  [0x1006bac78]
+    +   ! : | + ! : 16 strcasecmp_l  (in libsystem_c.dylib) + 76,144,...  [0x1852afb20,0x1852afb64,...]
+    +   ! : | + ! : 3 DYLD-STUB$$strcasecmp  (in redis-server) + 4  [0x10081fdd0]
+    +   ! : | + ! 16 preprocessCommand  (in redis-server) + 272,284,...  [0x1006bac24,0x1006bac30,...]
+    +   ! : | + ! 12 preprocessCommand  (in redis-server) + 440  [0x1006baccc]
+    +   ! : | + ! : 9 getKeysFromCommandWithSpecs  (in redis-server) + 24,48,...  [0x1006e79f4,0x1006e7a0c,...]
+    +   ! : | + ! : 1 getKeysPrepareResult  (in redis-server) + 152  [0x1006e79b8]
+    +   ! : | + ! : 1 setGetKeys  (in redis-server) + 56  [0x1006e87f0]
+    +   ! : | + ! : | 1 getKeysPrepareResult  (in redis-server) + 32  [0x1006e7940]
+    +   ! : | + ! : 1 setGetKeys  (in redis-server) + 20  [0x1006e87cc]
+    +   ! : | + ! 4 preprocessCommand  (in redis-server) + 456  [0x1006bacdc]
+    +   ! : | + ! : 4 extractSlotFromKeysResult  (in redis-server) + 8  [0x10075b6b0]
+    +   ! : | + ! 3 setGetKeys  (in redis-server) + 316  [0x1006e88f4]
+    +   ! : | + ! 1 getKeysFromCommandWithSpecs  (in redis-server) + 812  [0x1006e7d08]
+    +   ! : | + ! 1 strcasecmp_l  (in libsystem_c.dylib) + 260  [0x1852afbd8]
+    +   ! : | + 52 processInputBuffer  (in redis-server) + 1676,1644,...  [0x1006d6d44,0x1006d6d24,...]
+    +   ! : | + 41 processInputBuffer  (in redis-server) + 988  [0x1006d6a94]
+    +   ! : | + ! 35 _platform_memchr  (in libsystem_platform.dylib) + 84,76,...  [0x185422e54,0x185422e4c,...]
+    +   ! : | + ! 6 DYLD-STUB$$memchr  (in redis-server) + 4,0  [0x10081fa04,0x10081fa00]
+    +   ! : | + 22 processInputBuffer  (in redis-server) + 1048  [0x1006d6ad0]
+    +   ! : | + ! 22 <deduplicated_symbol>  (in redis-server) + 0,128,...  [0x1006dc2d8,0x1006dc358,...]
+    +   ! : | + 21 processInputBuffer  (in redis-server) + 3404  [0x1006d7404]
+    +   ! : | + ! 21 addCommandToBatch  (in redis-server) + 296,196,...  [0x1006a1fe4,0x1006a1f80,...]
+    +   ! : | + 18 processInputBuffer  (in redis-server) + 1936  [0x1006d6e48]
+    +   ! : | + ! 16 _platform_strchr  (in libsystem_platform.dylib) + 48,64,...  [0x185425690,0x1854256a0,...]
+    +   ! : | + ! 2 DYLD-STUB$$strchr  (in redis-server) + 4  [0x10081fde8]
+    +   ! : | + 7 createStringObject  (in redis-server) + 148,144  [0x1006dddc0,0x1006dddbc]
+    +   ! : | + 4 processInputBuffer  (in redis-server) + 2744  [0x1006d7170]
+    +   ! : | + ! 4 addPendingCommand  (in redis-server) + 40,0,...  [0x1006d7d00,0x1006d7cd8,...]
+    +   ! : | + 3 processInputBuffer  (in redis-server) + 484  [0x1006d689c]
+    +   ! : | + ! 3 acquirePendingCommand  (in redis-server) + 68,36  [0x1006d7b60,0x1006d7b40]
+    +   ! : | + 3 processInputBuffer  (in redis-server) + 2000  [0x1006d6e88]
+    +   ! : | + ! 3 <deduplicated_symbol>  (in redis-server) + 0,32,...  [0x1006dc2d8,0x1006dc2f8,...]
+    +   ! : | + 2 processInputBuffer  (in redis-server) + 3544  [0x1006d7490]
+    +   ! : | + ! 2 sdssubstr  (in redis-server) + 0,140  [0x1006c9808,0x1006c9894]
+    +   ! : | + 1 dictPrefetcherRun  (in redis-server) + 724  [0x1006a1bd0]
+    +   ! : | 886 readQueryFromClient  (in redis-server) + 1036  [0x1006cebf0]
+    +   ! : | + 885 connSocketRead  (in redis-server) + 24  [0x1007c8a70]
+    +   ! : | + ! 885 read  (in libsystem_kernel.dylib) + 8,4  [0x1853d891c,0x1853d8918]
+    +   ! : | + 1 connSocketRead  (in redis-server) + 108  [0x1007c8ac4]
+    +   ! : | 2 readQueryFromClient  (in redis-server) + 1092  [0x1006cec28]
+    +   ! : | + 2 sdsIncrLen  (in redis-server) + 12,264  [0x1006c8838,0x1006c8934]
+    +   ! : | 1 readQueryFromClient  (in redis-server) + 1048  [0x1006cebfc]
+    +   ! : 2 connSocketEventHandler  (in redis-server) + 92,136  [0x1007c82fc,0x1007c8328]
+    +   ! 1348 aeProcessEvents  (in redis-server) + 104  [0x1006a4edc]
+    +   ! : 1316 beforeSleep  (in redis-server) + 3824  [0x1006b6a64]
+    +   ! : | 1316 handleClientsWithPendingWrites  (in redis-server) + 224  [0x1006d53f0]
+    +   ! : |   1313 writeToClient  (in redis-server) + 360  [0x1006d4df8]
+    +   ! : |   + 1313 connSocketWrite  (in redis-server) + 24  [0x1007c8990]
+    +   ! : |   +   1313 write  (in libsystem_kernel.dylib) + 8,4  [0x1853db834,0x1853db830]
+    +   ! : |   2 writeToClient  (in redis-server) + 240,360  [0x1006d4d80,0x1006d4df8]
+    +   ! : |   1 writeToClient  (in redis-server) + 528  [0x1006d4ea0]
+    +   ! : |     1 updateClientMemUsageAndBucketInternal  (in redis-server) + 124  [0x1006afff0]
+    +   ! : |       1 updateClientWatchPubsubMemoryUsage  (in redis-server) + 36  [0x1006afe54]
+    +   ! : 14 beforeSleep  (in redis-server) + 2036,3140,...  [0x1006b6368,0x1006b67b8,...]
+    +   ! : 8 beforeSleep  (in redis-server) + 3352  [0x1006b688c]
+    +   ! : | 8 activeExpireCycle  (in redis-server) + 64  [0x1007a7a6c]
+    +   ! : |   6 gettimeofday  (in libsystem_c.dylib) + 56  [0x1852afdc0]
+    +   ! : |   + 6 __commpage_gettimeofday_internal  (in libsystem_kernel.dylib) + 44  [0x1853d9c24]
+    +   ! : |   +   6 mach_absolute_time  (in libsystem_kernel.dylib) + 108,16  [0x1853d810c,0x1853d80b0]
+    +   ! : |   1 DYLD-STUB$$gettimeofday  (in redis-server) + 0  [0x10081f8ec]
+    +   ! : |   1 gettimeofday  (in libsystem_c.dylib) + 44  [0x1852afdb4]
+    +   ! : 5 beforeSleep  (in redis-server) + 2604  [0x1006b65a0]
+    +   ! : | 5 pthread_mutex_lock  (in libsystem_pthread.dylib) + 112,80  [0x18541646c,0x18541644c]
+    +   ! : 2 handleClientsBlockedOnKeys  (in redis-server) + 1044,1056  [0x100787270,0x10078727c]
+    +   ! : 1 beforeSleep  (in redis-server) + 3848  [0x1006b6a7c]
+    +   ! : | 1 getMonotonicUs_aarch64  (in redis-server) + 0  [0x1007cb894]
+    +   ! : 1 beforeSleep  (in redis-server) + 3880  [0x1006b6a9c]
+    +   ! : | 1 evictClients  (in redis-server) + 0  [0x1006dab68]
+    +   ! : 1 beforeSleep  (in redis-server) + 3920  [0x1006b6ac4]
+    +   ! :   1 getMonotonicUs_aarch64  (in redis-server) + 0  [0x1007cb894]
+    +   ! 110 aeProcessEvents  (in redis-server) + 604  [0x1006a50d0]
+    +   ! : 61 afterSleep  (in redis-server) + 440  [0x1006b7114]
+    +   ! : | 40 updateCachedTime  (in redis-server) + 148  [0x1006b09ec]
+    +   ! : | + 34 localtime_r  (in libsystem_c.dylib) + 52  [0x1852afea4]
+    +   ! : | + ! 25 _st_tzset_basic  (in libsystem_c.dylib) + 60  [0x1852aff10]
+    +   ! : | + ! : 25 getenv_copy_np  (in libsystem_c.dylib) + 68  [0x185312b34]
+    +   ! : | + ! :   25 __findenv_locked  (in libsystem_c.dylib) + 64,132,...  [0x1852a9f64,0x1852a9fa8,...]
+    +   ! : | + ! 7 tzsetwall_basic  (in libsystem_c.dylib) + 76  [0x1852b01f4]
+    +   ! : | + ! : 7 notify_check_tz  (in libsystem_c.dylib) + 44  [0x1852b03c0]
+    +   ! : | + ! :   3 notify_check  (in libsystem_notify.dylib) + 332  [0x1898644c8]
+    +   ! : | + ! :   | 1 ???  (in libsystem_notify.dylib)  load address 0x189863000 + 0x58fc  [0x1898688fc]
+    +   ! : | + ! :   | 1 ???  (in libsystem_notify.dylib)  load address 0x189863000 + 0x5934  [0x189868934]
+    +   ! : | + ! :   | 1 ???  (in libsystem_notify.dylib)  load address 0x189863000 + 0x59d0  [0x1898689d0]
+    +   ! : | + ! :   3 notify_check  (in libsystem_notify.dylib) + 0,132,...  [0x18986437c,0x189864400,...]
+    +   ! : | + ! :   1 notify_check  (in libsystem_notify.dylib) + 1296  [0x18986488c]
+    +   ! : | + ! :     1 ???  (in libsystem_notify.dylib)  load address 0x189863000 + 0x5868  [0x189868868]
+    +   ! : | + ! :       1 DYLD-STUB$$os_unfair_lock_lock_with_options  (in libsystem_notify.dylib) + 12  [0x189873c24]
+    +   ! : | + ! 2 _st_tzset_basic  (in libsystem_c.dylib) + 60,360  [0x1852aff10,0x1852b003c]
+    +   ! : | + 5 localtime_r  (in libsystem_c.dylib) + 68  [0x1852afeb4]
+    +   ! : | + ! 4 _st_localsub  (in libsystem_c.dylib) + 520  [0x1852b1e98]
+    +   ! : | + ! : 4 timesub  (in libsystem_c.dylib) + 980,672,...  [0x1852b22b4,0x1852b2180,...]
+    +   ! : | + ! 1 _st_localsub  (in libsystem_c.dylib) + 380  [0x1852b1e0c]
+    +   ! : | + 1 localtime_r  (in libsystem_c.dylib) + 44  [0x1852afe9c]
+    +   ! : | +   1 pthread_rwlock_rdlock  (in libsystem_pthread.dylib) + 112  [0x1854181f0]
+    +   ! : | 17 updateCachedTime  (in redis-server) + 32  [0x1006b0978]
+    +   ! : | + 16 gettimeofday  (in libsystem_c.dylib) + 56  [0x1852afdc0]
+    +   ! : | + ! 11 __commpage_gettimeofday_internal  (in libsystem_kernel.dylib) + 44  [0x1853d9c24]
+    +   ! : | + ! : 11 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x1853d810c]
+    +   ! : | + ! 5 __commpage_gettimeofday_internal  (in libsystem_kernel.dylib) + 0,80  [0x1853d9bf8,0x1853d9c48]
+    +   ! : | + 1 gettimeofday  (in libsystem_c.dylib) + 16  [0x1852afd98]
+    +   ! : | 2 localtime_r  (in libsystem_c.dylib) + 96  [0x1852afed0]
+    +   ! : | 2 updateCachedTime  (in redis-server) + 0,4  [0x1006b0958,0x1006b095c]
+    +   ! : 37 afterSleep  (in redis-server) + 252  [0x1006b7058]
+    +   ! : | 37 cpuSampleTake  (in redis-server) + 32  [0x10076ed24]
+    +   ! : |   37 getrusage  (in libsystem_kernel.dylib) + 8,4  [0x1853df804,0x1853df800]
+    +   ! : 4 afterSleep  (in redis-server) + 204  [0x1006b7028]
+    +   ! : | 2 DYLD-STUB$$pthread_mutex_lock  (in redis-server) + 0  [0x10081fb80]
+    +   ! : | 2 pthread_mutex_lock  (in libsystem_pthread.dylib) + 0  [0x1854163fc]
+    +   ! : 4 afterSleep  (in redis-server) + 0,108  [0x1006b6f5c,0x1006b6fc8]
+    +   ! : 3 afterSleep  (in redis-server) + 276  [0x1006b7070]
+    +   ! : | 3 moduleFireServerEvent  (in redis-server) + 644  [0x10079fffc]
+    +   ! : 1 updateCachedTime  (in redis-server) + 160  [0x1006b09f8]
+    +   ! 6 aeProcessEvents  (in redis-server) + 328,24,...  [0x1006a4fbc,0x1006a4e8c,...]
+    +   ! 1 aeProcessEvents  (in redis-server) + 888  [0x1006a51ec]
+    +   ! : 1 getMonotonicUs_aarch64  (in redis-server) + 0  [0x1007cb894]
+    +   ! 1 aeProcessEvents  (in redis-server) + 968  [0x1006a523c]
+    +   !   1 serverCron  (in redis-server) + 1256  [0x1006b2294]
+    +   !     1 cronUpdateMemoryStats  (in redis-server) + 156  [0x1006b1d1c]
+    +   !       1 task_info  (in libsystem_kernel.dylib) + 224  [0x1853d848c]
+    +   !         1 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x1853ea5a4]
+    +   !           1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1853d7c34]
+    +   2 main  (in redis-server) + 21596  [0x1006c66f0]
+    6889 Thread_2205838: bio_close_file
+    + 6889 thread_start  (in libsystem_pthread.dylib) + 8  [0x185416c1c]
+    +   6889 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18541bc58]
+    +     6889 bioProcessBackgroundJobs  (in redis-server) + 372  [0x1007733a4]
+    +       6889 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x18541c128]
+    +         6889 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1853db50c]
+    6889 Thread_2205839: bio_aof
+    + 6889 thread_start  (in libsystem_pthread.dylib) + 8  [0x185416c1c]
+    +   6889 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18541bc58]
+    +     6889 bioProcessBackgroundJobs  (in redis-server) + 372  [0x1007733a4]
+    +       6889 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x18541c128]
+    +         6889 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1853db50c]
+    6889 Thread_2205840: bio_lazy_free
+      6889 thread_start  (in libsystem_pthread.dylib) + 8  [0x185416c1c]
+        6889 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18541bc58]
+          6889 bioProcessBackgroundJobs  (in redis-server) + 372  [0x1007733a4]
+            6889 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x18541c128]
+              6889 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1853db50c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        12       malloc_size  (in libsystem_malloc.dylib) + 0  [0x185214034]
+        12       xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 0  [0x18524250c]
+        6       DYLD-STUB$$malloc_size  (in redis-server) + 0  [0x10081f9f4]
+        6       _tlv_get_addr  (in libdyld.dylib) + 0  [0x185018388]
+        6       malloc_size  (in libsystem_malloc.dylib) + 124  [0x1852140b0]
+        5       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x185238118]
+        5       getMonotonicUs_aarch64  (in redis-server) + 0  [0x1007cb894]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        20667
+        kevent  (in libsystem_kernel.dylib)        2771
+        write  (in libsystem_kernel.dylib)        1313
+        read  (in libsystem_kernel.dylib)        885
+        dictPrefetcherRun  (in redis-server)        192
+        xzm_malloc_zone_size  (in libsystem_malloc.dylib)        90
+        _xzm_free  (in libsystem_malloc.dylib)        86
+        _platform_memcmp  (in libsystem_platform.dylib)        66
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        62
+        malloc_size  (in libsystem_malloc.dylib)        53
+        processInputBuffer  (in redis-server)        52
+        dictGenHashFunction  (in redis-server)        50
+        dbDictPrefetchEntryKey  (in redis-server)        42
+        dictFindLinkInternal  (in redis-server)        39
+        getrusage  (in libsystem_kernel.dylib)        37
+        _platform_memchr  (in libsystem_platform.dylib)        35
+        call  (in redis-server)        35
+        processCommandAndResetClient  (in redis-server)        31
+        prefetchCommands  (in redis-server)        29
+        decrRefCount  (in redis-server)        28
+        mach_absolute_time  (in libsystem_kernel.dylib)        28
+        <deduplicated_symbol>  (in libsystem_malloc.dylib)        27
+        <deduplicated_symbol>  (in redis-server)        25
+        __findenv_locked  (in libsystem_c.dylib)        25
+        _platform_memmove  (in libsystem_platform.dylib)        25
+        _malloc_zone_malloc  (in libsystem_malloc.dylib)        24
+        _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        24
+        dbSetValue  (in redis-server)        23
+        addCommandToBatch  (in redis-server)        21
+        _free  (in libsystem_malloc.dylib)        20
+        createStringObject  (in redis-server)        20
+        getMonotonicUs_aarch64  (in redis-server)        20
+        sdsnewplacement  (in redis-server)        19
+        _xzm_xzone_malloc  (in libsystem_malloc.dylib)        18
+        _platform_memset  (in libsystem_platform.dylib)        17
+        _sdsnewlen  (in redis-server)        17
+        strcasecmp_l  (in libsystem_c.dylib)        17
+        zmalloc  (in redis-server)        17
+        _platform_strchr  (in libsystem_platform.dylib)        16
+        preprocessCommand  (in redis-server)        16
+        setGenericCommand  (in redis-server)        16
+        _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib)        15
+        _tlv_get_addr  (in libdyld.dylib)        14
+        beforeSleep  (in redis-server)        14
+        zmalloc_usable  (in redis-server)        14
+        addReply  (in redis-server)        13
+        dictSdsCompareKV  (in redis-server)        13
+        stringObjectLen  (in redis-server)        13
+        dbDictPrefetchEntryValue  (in redis-server)        12
+        notifyKeyspaceEventImpl  (in redis-server)        12
+        ACLCheckAllUserCommandPerm  (in redis-server)        10
+        freeClientPendingCommands  (in redis-server)        10
+        getKeysFromCommandWithSpecs  (in redis-server)        10
+        dbRefreshLink  (in redis-server)        9
+        getCommandFlags  (in redis-server)        9
+        lookupKey  (in redis-server)        9
+        moduleFireServerEvent  (in redis-server)        9
+        _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        8
+        afterCommandEx  (in redis-server)        8
+        clientHasPendingReplies  (in redis-server)        8
+        postExecutionUnitOperationsEx  (in redis-server)        8
+        resetClientInternal  (in redis-server)        8
+        tryObjectEncodingEx  (in redis-server)        8
+        DYLD-STUB$$malloc_size  (in redis-server)        7
+        _xzm_chunk_list_pop  (in libsystem_malloc.dylib)        7
+        expireIfNeeded  (in redis-server)        7
+        keysizesHistRow  (in redis-server)        7
+        pthread_mutex_lock  (in libsystem_pthread.dylib)        7
+        record_value_counted  (in redis-server)        7
+        updateClientWatchPubsubMemoryUsage  (in redis-server)        7
+        DYLD-STUB$$memchr  (in redis-server)        6
+        __commpage_gettimeofday_internal  (in libsystem_kernel.dylib)        6
+        _addReplyPayloadToBuffer  (in redis-server)        6
+        aeProcessEvents  (in redis-server)        6
+        commandProcessed  (in redis-server)        6
+        keyIsExpired  (in redis-server)        6
+        popPendingCommandFromHead  (in redis-server)        6
+        trackingInvalidateKey  (in redis-server)        6
+        zfree  (in redis-server)        6
+        DYLD-STUB$$free  (in redis-server)        5
+        _addReplyToBufferOrList  (in redis-server)        5
+        _xzm_chunk_list_push  (in libsystem_malloc.dylib)        5
+        _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib)        5
+        alsoPropagateEx  (in redis-server)        5
+        dictPrefetcherReset  (in redis-server)        5
+        moduleNotifyKeyspaceEvent  (in redis-server)        5
+        sdsfree  (in redis-server)        5
+        setKeyByLink  (in redis-server)        5
+
+Binary Images:
+       0x1006a0000 -        0x10087fe17 +redis-server (0) <03C725AD-7D57-31BE-9CD9-6DB6926BD041> /opt/homebrew/*/redis-server
+       0x100ac8000 -        0x100b4f44f +libzstd.1.5.7.dylib (0) <1CE1197A-4A2B-3036-984E-95599210332B> /opt/homebrew/*/libzstd.1.5.7.dylib
+       0x100b6c000 -        0x100c125ef +libssl.4.dylib (0) <34D715DE-6E1C-3E8C-ABE1-D5C88D8CDE43> /opt/homebrew/*/libssl.4.dylib
+       0x101118000 -        0x10146ff7f +libcrypto.4.dylib (0) <6AC269C1-E537-3C86-AEC7-D4D0AB29D7C8> /opt/homebrew/*/libcrypto.4.dylib
+       0x184fa8000 -        0x184ffab4b  libobjc.A.dylib (951.7) <40277974-D20C-3EC8-B25C-43AE30D8CC60> /usr/lib/libobjc.A.dylib
+       0x184ffb000 -        0x18502fd58  libdyld.dylib (1387) <634959D0-592E-349C-B549-B91F2FF09858> /usr/lib/system/libdyld.dylib
+       0x185030000 -        0x1850e34ff  dyld (1.0.0 - 1387) <DF42DD9D-AD11-33A7-8849-9AD5DF30A274> /usr/lib/dyld
+       0x1850e4000 -        0x1850e7228  libsystem_blocks.dylib (96) <A712B95E-BCEE-3F12-9F9B-58E6C2060E53> /usr/lib/system/libsystem_blocks.dylib
+       0x1850e8000 -        0x18513c55f  libxpc.dylib (3102.160.5) <40BBE226-77D4-332E-9DA8-F0B5BACFB86D> /usr/lib/system/libxpc.dylib
+       0x18513d000 -        0x18515d9ff  libsystem_trace.dylib (1861.160.4) <E043667E-AD01-3228-837F-A381F32F2B30> /usr/lib/system/libsystem_trace.dylib
+       0x18515e000 -        0x18520c5f7  libcorecrypto.dylib (1922.160.10) <D54389FC-4078-370D-A863-9FEF16E00DFD> /usr/lib/system/libcorecrypto.dylib
+       0x18520d000 -        0x18525d257  libsystem_malloc.dylib (812.160.5) <971CDCFE-4D20-300E-A1D6-EC8672FDD258> /usr/lib/system/libsystem_malloc.dylib
+       0x18525e000 -        0x1852a523f  libdispatch.dylib (1542.160.2) <243E06A0-7BFF-3C3F-8A9B-D7732729B361> /usr/lib/system/libdispatch.dylib
+       0x1852a6000 -        0x1852a8ffb  libsystem_featureflags.dylib (103) <5E7CDBD5-44AB-34C0-A0F5-FC72F6116CDC> /usr/lib/system/libsystem_featureflags.dylib
+       0x1852a9000 -        0x18532a1e7  libsystem_c.dylib (1752.160.4) <FDC4E366-5C14-3A1E-BC35-D933D28CDCF3> /usr/lib/system/libsystem_c.dylib
+       0x18532b000 -        0x1853bbae7  libc++.1.dylib (2100.43) <C6DC2145-7B94-3E01-ADE5-96A6C2D078BC> /usr/lib/libc++.1.dylib
+       0x1853bc000 -        0x1853d675f  libc++abi.dylib (2100.43) <DDE77B06-5E25-380B-85B7-BA1A27D09021> /usr/lib/libc++abi.dylib
+       0x1853d7000 -        0x1854142e7  libsystem_kernel.dylib (12377.161.13) <7CFB3A10-ADB2-32C4-99B5-922A111B3224> /usr/lib/system/libsystem_kernel.dylib
+       0x185415000 -        0x185421b3b  libsystem_pthread.dylib (539.100.4) <12342372-0084-37A5-9EA6-2E4DC940C685> /usr/lib/system/libsystem_pthread.dylib
+       0x185422000 -        0x18542a963  libsystem_platform.dylib (375.120.2) <4C6BD0FE-25F2-38D8-BE5C-24DAC1DEDCFB> /usr/lib/system/libsystem_platform.dylib
+       0x18542b000 -        0x18545a6eb  libsystem_info.dylib (600) <7402662E-F235-3F48-BB65-F64C8CF0F2BB> /usr/lib/system/libsystem_info.dylib
+       0x1893f8000 -        0x189401e5f  libsystem_darwin.dylib (1752.160.4) <A095E4FE-0EE1-34DF-B00A-7D349FBC55E0> /usr/lib/system/libsystem_darwin.dylib
+       0x189863000 -        0x1898751b6  libsystem_notify.dylib (348.160.3) <F9B1BAFF-4D09-3A1F-839B-189C21EB5FBB> /usr/lib/system/libsystem_notify.dylib
+       0x18bb34000 -        0x18bb4ef7b  libsystem_networkextension.dylib (2226.160.6) <01D14A9E-16DC-372C-8AA8-CC7AD39E797F> /usr/lib/system/libsystem_networkextension.dylib
+       0x18bbd1000 -        0x18bbe8fdf  libsystem_asl.dylib (406) <FF57F6FA-F3A1-343D-815D-57B769D31445> /usr/lib/system/libsystem_asl.dylib
+       0x18d78a000 -        0x18d792387  libsystem_symptoms.dylib (2169.160.3) <CE07A0DF-31B6-3528-B7CE-91CAD89AA519> /usr/lib/system/libsystem_symptoms.dylib
+       0x191a2f000 -        0x191a675b7  libsystem_containermanager.dylib (725.160.3) <2E14025A-52C2-361D-8A8F-5DD45825A2C9> /usr/lib/system/libsystem_containermanager.dylib
+       0x192e41000 -        0x192e455d7  libsystem_configuration.dylib (1405.160.3) <A14ED142-2F56-33A6-A23C-EEB8417DC90E> /usr/lib/system/libsystem_configuration.dylib
+       0x192e46000 -        0x192e4c99f  libsystem_sandbox.dylib (2680.160.6) <6592D3CE-38C6-3C08-9EA5-75D64F37993F> /usr/lib/system/libsystem_sandbox.dylib
+       0x1944a1000 -        0x1944a41fb  libquarantine.dylib (196.160.2) <78C5B827-8152-358D-90E9-B02F02A68B17> /usr/lib/system/libquarantine.dylib
+       0x194c40000 -        0x194c46d03  libsystem_coreservices.dylib (191.5.1) <F335DA14-69E8-336E-85A3-11EE239255F0> /usr/lib/system/libsystem_coreservices.dylib
+       0x1951cf000 -        0x19520ca77  libsystem_m.dylib (3312.100.1) <3739A40F-2C17-3503-92D6-098141E56E89> /usr/lib/system/libsystem_m.dylib
+       0x19520e000 -        0x195211527  libmacho.dylib (1387) <3E43AF47-AD89-3BB4-82B9-A9533F4334DF> /usr/lib/system/libmacho.dylib
+       0x19522b000 -        0x1952383a7  libcommonCrypto.dylib (600035) <72D94140-1281-3886-971B-37C810403C03> /usr/lib/system/libcommonCrypto.dylib
+       0x195239000 -        0x195242ca3  libunwind.dylib (2100.2) <B21A1015-83D4-31D8-BA41-88688962D9A6> /usr/lib/system/libunwind.dylib
+       0x19524b000 -        0x195255bef  libcopyfile.dylib (240.160.2.0.1) <58F425CF-7D4F-34FD-9620-706A2A7F8BDC> /usr/lib/system/libcopyfile.dylib
+       0x195256000 -        0x195259987  libcompiler_rt.dylib (103.3) <D60A9B54-A909-3FD5-93B9-3F38BE0A2BE8> /usr/lib/system/libcompiler_rt.dylib
+       0x19525a000 -        0x19525e78b  libsystem_collections.dylib (1752.160.4) <BDA28F78-F479-3C22-B9C7-4ABCB6801592> /usr/lib/system/libsystem_collections.dylib
+       0x19525f000 -        0x1952624cf  libsystem_secinit.dylib (168.100.7) <C85AF062-AA9B-35BB-904C-C055B2C21602> /usr/lib/system/libsystem_secinit.dylib
+       0x195263000 -        0x195265bf7  libremovefile.dylib (85.100.6) <DA9C2B48-7A9C-32EA-888D-6C7AEB5250E6> /usr/lib/system/libremovefile.dylib
+       0x195266000 -        0x195266f27  libkeymgr.dylib (31) <18EFA1CE-C535-3EAC-BC2C-7955593B7382> /usr/lib/system/libkeymgr.dylib
+       0x195267000 -        0x19526fe37  libsystem_dnssd.dylib (2881.160.4) <2C4C3043-008E-3BD8-BC29-AB9AD235DBA9> /usr/lib/system/libsystem_dnssd.dylib
+       0x195270000 -        0x19527509b  libcache.dylib (95) <EA7C2E0B-52BF-3D45-9A33-38F54A535452> /usr/lib/system/libcache.dylib
+       0x195276000 -        0x195277ce3  libSystem.B.dylib (1356) <4CC4CAD6-45A6-361E-9343-DE636A0B5C02> /usr/lib/libSystem.B.dylib
+       0x28921f000 -        0x289226349  libRosetta.dylib (367.9) <F41D814B-FE1F-311A-A778-5F0699628188> /usr/lib/libRosetta.dylib
+       0x28ae32000 -        0x28ae35a4b  libsystem_darwindirectory.dylib (122) <6C03D78B-BFAB-3C7A-B713-50881791EE08> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28ae36000 -        0x28ae4039b  libsystem_eligibility.dylib (319.160.17) <A279E124-8499-3FFC-A788-655070028F97> /usr/lib/system/libsystem_eligibility.dylib
+       0x28ae41000 -        0x28ae4888b  libsystem_sanitizers.dylib (26.1) <C92FAEE5-DAED-3340-96B3-0C42B005ADF9> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28ae49000 -        0x28ae49bb7  libsystem_trial.dylib (474.2.18.2) <2FF186A6-F448-38CD-9A30-8B5B1AEFCA10> /usr/lib/system/libsystem_trial.dylib

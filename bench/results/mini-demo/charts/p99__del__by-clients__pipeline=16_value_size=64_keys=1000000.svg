@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="400" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">del: p99 latency vs clients  [pipeline=16, value_size=64, keys=1000000]</text>
+<line x1="78" y1="344.0" x2="740" y2="344.0" stroke="#e5e5e5"/>
+<text x="72" y="348.0" text-anchor="end">10</text>
+<line x1="78" y1="247.3" x2="740" y2="247.3" stroke="#e5e5e5"/>
+<text x="72" y="251.3" text-anchor="end">100</text>
+<line x1="78" y1="150.7" x2="740" y2="150.7" stroke="#e5e5e5"/>
+<text x="72" y="154.7" text-anchor="end">1k</text>
+<line x1="78" y1="54.0" x2="740" y2="54.0" stroke="#e5e5e5"/>
+<text x="72" y="58.0" text-anchor="end">10k</text>
+<line x1="78" y1="54" x2="78" y2="344" stroke="#444"/>
+<line x1="78" y1="344" x2="740" y2="344" stroke="#444"/>
+<text x="243.5" y="362" text-anchor="middle">1</text>
+<text x="574.5" y="362" text-anchor="middle">8</text>
+<text x="409.0" y="388" text-anchor="middle">clients</text>
+<text transform="translate(16,199.0) rotate(-90)" text-anchor="middle">p99 latency (us, log scale)</text>
+<line x1="243.5" y1="270.9" x2="243.5" y2="264.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="270.9" x2="247.5" y2="270.9" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="264.1" x2="247.5" y2="264.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="574.5" y1="215.4" x2="574.5" y2="212.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="215.4" x2="578.5" y2="215.4" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="212.1" x2="578.5" y2="212.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,264.1 574.5,213.0" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="243.5" cy="264.1" r="3.5" fill="#d62728"/>
+<circle cx="574.5" cy="213.0" r="3.5" fill="#d62728"/>
+<rect x="78" y="32" width="12" height="12" fill="#d62728"/>
+<text x="95" y="43">redis</text>
+<line x1="243.5" y1="272.4" x2="243.5" y2="256.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="272.4" x2="247.5" y2="272.4" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="256.5" x2="247.5" y2="256.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="574.5" y1="155.2" x2="574.5" y2="153.9" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="155.2" x2="578.5" y2="155.2" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="153.9" x2="578.5" y2="153.9" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,262.8 574.5,154.3" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="243.5" cy="262.8" r="3.5" fill="#1f77b4"/>
+<circle cx="574.5" cy="154.3" r="3.5" fill="#1f77b4"/>
+<rect x="151" y="32" width="12" height="12" fill="#1f77b4"/>
+<text x="168" y="43">ramus-fast</text>
+<line x1="243.5" y1="227.7" x2="243.5" y2="225.3" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="227.7" x2="247.5" y2="227.7" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="225.3" x2="247.5" y2="225.3" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="574.5" y1="129.5" x2="574.5" y2="119.6" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="129.5" x2="578.5" y2="129.5" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="119.6" x2="578.5" y2="119.6" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,226.3 574.5,127.9" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="243.5" cy="226.3" r="3.5" fill="#2ca02c"/>
+<circle cx="574.5" cy="127.9" r="3.5" fill="#2ca02c"/>
+<rect x="259" y="32" width="12" height="12" fill="#2ca02c"/>
+<text x="276" y="43">ramus-safe</text>
+</svg>

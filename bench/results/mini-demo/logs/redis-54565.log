@@ -1,0 +1,12 @@
+87725:C 25 Nov 2026 22:41:00.254 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+87725:C 25 Nov 2026 22:41:00.255 * Redis version=8.12.0, bits=64, commit=00000000, modified=1, pid=87725, just started
+87725:C 25 Nov 2026 22:41:00.255 * Configuration loaded
+87725:M 25 Nov 2026 22:41:00.255 * monotonic clock: ARM CNTVCT @ 1000 ticks/us
+87725:M 25 Nov 2026 22:41:00.255 * Running mode=standalone, port=54565.
+87725:M 25 Nov 2026 22:41:00.255 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+87725:M 25 Nov 2026 22:41:00.255 * Server initialized
+87725:M 25 Nov 2026 22:41:00.255 * Ready to accept connections tcp
+87725:M 25 Nov 2026 22:41:00.255 # WARNING: Redis does not require authentication. Redis will accept connections from any IP address on the configured network interface.
+87725:signal-handler (1795639264) Received SIGTERM scheduling shutdown...
+87725:M 25 Nov 2026 22:41:04.560 * User requested shutdown...
+87725:M 25 Nov 2026 22:41:04.560 # Redis is now ready to exit, bye bye...

@@ -1,0 +1,182 @@
+{
+  "label": "smoke",
+  "profile": "smoke",
+  "environment": {
+    "date_utc": "2026-11-25T20:23:34+00:00",
+    "date_local": "2026-11-25T22:23:34+02:00",
+    "system": {
+      "platform": "macOS-26.6-arm64-arm-64bit",
+      "system": "Darwin",
+      "machine": "arm64",
+      "python": "3.10.10",
+      "cpu_count_logical": 6,
+      "cpu_model": "Apple A18 Pro",
+      "memory_bytes": 8589934592,
+      "cpu_count_physical": 6,
+      "cpu_performance_cores": 2,
+      "cpu_efficiency_cores": 4,
+      "os_version": "26.6",
+      "power": "Now drawing from 'Battery Power'",
+      "cpu_pinning": "unavailable on macOS; client and servers share all cores",
+      "memory_gib": 8.0
+    },
+    "client": {
+      "program": "bench/client/rbench.c",
+      "version": "rbench 1.0",
+      "binary_sha256": "4f031a3f19578678a0345d0898784f97e336876c072819593949a865f41714fb",
+      "compiler": [
+        "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+      ],
+      "model": "one thread and one TCP connection per client, closed loop, blocking replies"
+    },
+    "targets": {
+      "ramus-safe": {
+        "kind": "ramus",
+        "binary": "/Users/adilet/projects/ramusDB/bench/build/ramus-safe/bin/ramusdb-server",
+        "build_mode": "ReleaseSafe",
+        "binary_sha256": "7d73f09a91f723549235abeed30f0a8991b3948a539fb57875ed4cdaaf2b2dd8",
+        "zig_version": "0.17.1",
+        "git": {
+          "commit": "3ca9030c7575e90bdb3c43b4e9cf2fde5b7b71d0",
+          "branch": "main",
+          "ramus_sources_dirty": false
+        }
+      },
+      "ramus-fast": {
+        "kind": "ramus",
+        "binary": "/Users/adilet/projects/ramusDB/bench/build/ramus-fast/bin/ramusdb-server",
+        "build_mode": "ReleaseFast",
+        "binary_sha256": "6f08fbe9717a4cdf10831f04b7ade21c8d609294de06d011b543906d0352ab3c",
+        "zig_version": "0.17.1",
+        "git": {
+          "commit": "3ca9030c7575e90bdb3c43b4e9cf2fde5b7b71d0",
+          "branch": "main",
+          "ramus_sources_dirty": false
+        }
+      },
+      "redis": {
+        "kind": "redis",
+        "binary": "/opt/homebrew/bin/redis-server",
+        "version": "Redis server v=8.12.0 sha=00000000:1 malloc=libc bits=64 build=b992988d961ddde5",
+        "config_file": "/Users/adilet/projects/ramusDB/bench/conf/redis.conf",
+        "config_file_text": "# Redis configuration used by ramusbench: a plain in-memory server, NO persistence.\n#\n# ramusbench appends  --port <free port> --bind 127.0.0.1 --dir <fresh temp dir>  and then\n# verifies with CONFIG GET that `save` is empty and `appendonly` is `no`; it refuses to\n# benchmark otherwise. Everything not listed here is the stock Redis default.\n\n# Network: loopback TCP, same transport RamusDB is tested over.\nbind 127.0.0.1\nprotected-mode no\ntcp-backlog 511\ntimeout 0\n\n# Run in the foreground; ramusbench supervises the process.\ndaemonize no\nalways-show-logo no\nloglevel notice\n\n# Persistence OFF: no RDB snapshots, no AOF.\nsave \"\"\nappendonly no\nstop-writes-on-bgsave-error no\n\n# Memory: unbounded (the dataset sizes are chosen to fit in RAM), no eviction.\nmaxmemory 0\n\n# One I/O thread = Redis's classic single-threaded command execution. Redis 8 supports\n# more; that is a different server configuration, so it is pinned here and recorded.\nio-threads 1\n"
+      }
+    },
+    "network": "TCP over 127.0.0.1 (loopback), TCP_NODELAY on the client"
+  },
+  "benchmark": {
+    "configs": 7,
+    "repetitions": 1,
+    "base_seed": 42,
+    "targets": [
+      "ramus-safe",
+      "ramus-fast",
+      "redis"
+    ],
+    "reference_target": "redis",
+    "warmup_default_s": 1.0,
+    "duration_default_s": 2.0,
+    "max_set_keys": 5000000,
+    "max_set_mb": 512,
+    "verify_pct": 100,
+    "target_order": "rotated every repetition to spread thermal/background drift evenly",
+    "server_isolation": "managed: a fresh server process per (config, target, repetition); external: shared server with per-run key prefix, cleaned up",
+    "client_cpus": null,
+    "server_cpus": null,
+    "mode": "managed",
+    "argv": [
+      "bench/ramusbench.py",
+      "matrix",
+      "--profile",
+      "smoke",
+      "--out",
+      "bench/results/smoke-test"
+    ]
+  },
+  "configs": [
+    {
+      "workload": "set",
+      "rbench_workload": "set",
+      "read_pct": 0,
+      "clients": 2,
+      "pipeline": 16,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    },
+    {
+      "workload": "get",
+      "rbench_workload": "get",
+      "read_pct": 0,
+      "clients": 2,
+      "pipeline": 16,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    },
+    {
+      "workload": "update",
+      "rbench_workload": "update",
+      "read_pct": 0,
+      "clients": 2,
+      "pipeline": 16,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    },
+    {
+      "workload": "del",
+      "rbench_workload": "del",
+      "read_pct": 0,
+      "clients": 2,
+      "pipeline": 16,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    },
+    {
+      "workload": "mixed-50-50",
+      "rbench_workload": "mixed",
+      "read_pct": 50,
+      "clients": 2,
+      "pipeline": 16,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    },
+    {
+      "workload": "mixed-95-5",
+      "rbench_workload": "mixed",
+      "read_pct": 95,
+      "clients": 2,
+      "pipeline": 16,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    },
+    {
+      "workload": "get",
+      "rbench_workload": "get",
+      "read_pct": 0,
+      "clients": 2,
+      "pipeline": 1,
+      "keys": 10000,
+      "key_size": 16,
+      "value_size": 64,
+      "warmup_s": 1.0,
+      "duration_s": 2.0
+    }
+  ]
+}

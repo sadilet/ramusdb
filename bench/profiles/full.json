@@ -1,0 +1,12 @@
+{
+  "name": "full",
+  "description": "The complete cross product: 6 workloads x 6 client counts x 4 pipeline depths x 3 value sizes = 432 configurations, 3 repetitions, 10s warm-up + 30s measure. Roughly 49 hours for 3 targets (about 32 hours for 2). Use --resume to continue after an interruption.",
+  "defaults": {
+    "workload": "get", "clients": 8, "pipeline": 1, "keys": 100000, "key_size": 16, "value_size": 64,
+    "warmup": 10, "duration": 30, "repetitions": 3, "seed": 42
+  },
+  "sweeps": [
+    {"name": "everything", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [1, 2, 4, 8, 16, 32], "pipeline": [1, 16, 64, 256], "value_size": [64, 256, 1024]},
+    {"name": "del", "workload": ["del"], "keys": 1000000, "clients": [1, 2, 4, 8, 16, 32], "pipeline": [1, 16, 64, 256], "value_size": [64, 256, 1024]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 7391, "workload": "update", "read_pct": 0, "clients": 8, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64, "warmup_s": 4.000, "duration_s": 14.000, "seed": 1, "run_id": "prof", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": false, "termination_reason": "duration_elapsed", "planned_duration_s": 14.000, "actual_duration_s": 14.0000, "successful_ops": 10603504,
+   "budget": {"applies": false, "key_budget": 5000000, "memory_budget_bytes": 0, "effective_key_limit": 0, "keys_issued": 0, "bytes_issued": 0, "limit_reached": null, "warmup_truncated": false}},
+ "warmup": {"ok_ops": 3053024, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 4.000},
+ "measure": {
+  "total_ops": 10603504, "ok_ops": 10603504, "failed_ops": 0, "duration_s": 14.0000, "ops_per_sec": 757393.1, "attempted_ops_per_sec": 757393.1,
+  "by_op": {"get": {"ok": 0, "failed": 0}, "set": {"ok": 10603504, "failed": 0}, "del": {"ok": 0, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 128},
+  "error_samples": [],
+  "latency_us": {"count": 10603504, "avg": 168.837, "min": 19.000, "p50": 116.223, "p95": 471.039, "p99": 729.087, "p99_9": 1146.879, "max": 65655.000},
+  "timeline": [{"t": 1.00, "ops_per_sec": 726180.3}, {"t": 2.01, "ops_per_sec": 784794.5}, {"t": 3.01, "ops_per_sec": 784257.5}, {"t": 4.01, "ops_per_sec": 778337.9}, {"t": 5.01, "ops_per_sec": 774385.5}, {"t": 6.02, "ops_per_sec": 664852.7}, {"t": 7.02, "ops_per_sec": 640862.7}, {"t": 8.02, "ops_per_sec": 737455.3}, {"t": 9.03, "ops_per_sec": 740667.2}, {"t": 10.03, "ops_per_sec": 811882.6}, {"t": 11.03, "ops_per_sec": 809683.0}, {"t": 12.04, "ops_per_sec": 804312.9}, {"t": 13.04, "ops_per_sec": 799492.1}]
+ },
+ "client": {"threads": 8, "cpu_seconds": 7.473, "cpu_percent_of_one_core": 53.4},
+ "dataset": {"needed": true, "keys": 100000, "populated": 100000, "populate_failed": 0, "populate_s": 0.065, "verify_pct": 100, "verify_checked": 100000, "verify_failed": 0, "verify_s": 0.017, "digest": "c4d5525838327da4", "digest_match": true},
+ "post_verify": {"done": true, "checked": 100000, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

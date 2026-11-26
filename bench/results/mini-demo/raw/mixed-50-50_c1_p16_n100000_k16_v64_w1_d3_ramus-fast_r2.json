@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 54274, "workload": "mixed", "read_pct": 50, "clients": 1, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64, "warmup_s": 1.000, "duration_s": 3.000, "seed": 149177088, "run_id": "", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": false, "termination_reason": "duration_elapsed", "planned_duration_s": 3.000, "actual_duration_s": 3.0000, "successful_ops": 2272656,
+   "budget": {"applies": false, "key_budget": 5000000, "memory_budget_bytes": 0, "effective_key_limit": 0, "keys_issued": 0, "bytes_issued": 0, "limit_reached": null, "warmup_truncated": false}},
+ "warmup": {"ok_ops": 760384, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 1.000},
+ "measure": {
+  "total_ops": 2272656, "ok_ops": 2272656, "failed_ops": 0, "duration_s": 3.0000, "ops_per_sec": 757552.0, "attempted_ops_per_sec": 757552.0,
+  "by_op": {"get": {"ok": 1135814, "failed": 0}, "set": {"ok": 1136842, "failed": 0}, "del": {"ok": 0, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 16},
+  "error_samples": [],
+  "latency_us": {"count": 2272656, "avg": 21.075, "min": 14.000, "p50": 20.095, "p95": 27.007, "p99": 37.119, "p99_9": 70.143, "max": 127.000},
+  "timeline": [{"t": 1.00, "ops_per_sec": 738211.5}, {"t": 2.00, "ops_per_sec": 763824.4}]
+ },
+ "client": {"threads": 1, "cpu_seconds": 0.713, "cpu_percent_of_one_core": 23.8},
+ "dataset": {"needed": true, "keys": 100000, "populated": 100000, "populate_failed": 0, "populate_s": 0.059, "verify_pct": 100, "verify_checked": 100000, "verify_failed": 0, "verify_s": 0.022, "digest": "ef2d72e0d7ce3982", "digest_match": true},
+ "post_verify": {"done": true, "checked": 100000, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

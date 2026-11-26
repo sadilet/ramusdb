@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 54034, "workload": "update", "read_pct": 0, "clients": 1, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64, "warmup_s": 1.000, "duration_s": 3.000, "seed": 2006137804, "run_id": "", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": false, "termination_reason": "duration_elapsed", "planned_duration_s": 3.000, "actual_duration_s": 3.0000, "successful_ops": 2044112,
+   "budget": {"applies": false, "key_budget": 5000000, "memory_budget_bytes": 0, "effective_key_limit": 0, "keys_issued": 0, "bytes_issued": 0, "limit_reached": null, "warmup_truncated": false}},
+ "warmup": {"ok_ops": 691776, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 1.000},
+ "measure": {
+  "total_ops": 2044112, "ok_ops": 2044112, "failed_ops": 0, "duration_s": 3.0000, "ops_per_sec": 681370.7, "attempted_ops_per_sec": 681370.7,
+  "by_op": {"get": {"ok": 0, "failed": 0}, "set": {"ok": 2044112, "failed": 0}, "del": {"ok": 0, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 16},
+  "error_samples": [],
+  "latency_us": {"count": 2044112, "avg": 23.396, "min": 18.000, "p50": 24.063, "p95": 26.111, "p99": 34.047, "p99_9": 64.255, "max": 110.000},
+  "timeline": [{"t": 1.00, "ops_per_sec": 683601.7}, {"t": 2.01, "ops_per_sec": 682596.4}]
+ },
+ "client": {"threads": 1, "cpu_seconds": 0.599, "cpu_percent_of_one_core": 20.0},
+ "dataset": {"needed": true, "keys": 100000, "populated": 100000, "populate_failed": 0, "populate_s": 0.064, "verify_pct": 100, "verify_checked": 100000, "verify_failed": 0, "verify_s": 0.044, "digest": "0e39c5b80e56c884", "digest_match": true},
+ "post_verify": {"done": true, "checked": 100000, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

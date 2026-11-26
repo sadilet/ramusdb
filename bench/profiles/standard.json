@@ -1,0 +1,19 @@
+{
+  "name": "standard",
+  "description": "One-axis sweeps around a baseline (8 clients, pipeline 16, 64-byte values), all workloads, 3 repetitions, 5s warm-up + 15s measure. 96 configurations; about 6 hours for 3 targets, about 4 hours for 2.",
+  "defaults": {
+    "workload": "get", "clients": 8, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64,
+    "warmup": 5, "duration": 15, "repetitions": 3, "seed": 42
+  },
+  "sweeps": [
+    {"name": "clients @ pipeline 1", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [1, 2, 4, 8, 16, 32], "pipeline": [1]},
+    {"name": "clients @ pipeline 16", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [1, 2, 4, 8, 16, 32], "pipeline": [16]},
+    {"name": "pipeline @ 8 clients", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [8], "pipeline": [1, 16, 64, 256]},
+    {"name": "value size @ 8 clients, pipeline 16", "workload": ["set", "get", "update", "mixed-50-50", "mixed-95-5"], "clients": [8], "pipeline": [16], "value_size": [64, 256, 1024]},
+
+    {"name": "del: clients @ pipeline 1", "workload": ["del"], "keys": 1000000, "clients": [1, 2, 4, 8, 16, 32], "pipeline": [1]},
+    {"name": "del: clients @ pipeline 16", "workload": ["del"], "keys": 1000000, "clients": [1, 2, 4, 8, 16, 32], "pipeline": [16]},
+    {"name": "del: pipeline @ 8 clients", "workload": ["del"], "keys": 1000000, "clients": [8], "pipeline": [1, 16, 64, 256]},
+    {"name": "del: value size @ 8 clients, pipeline 16", "workload": ["del"], "keys": 1000000, "clients": [8], "pipeline": [16], "value_size": [64, 256, 1024]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "tool": "rbench", "version": "1.0",
+ "config": {"host": "127.0.0.1", "port": 54585, "workload": "mixed", "read_pct": 95, "clients": 8, "pipeline": 16, "keys": 100000, "key_size": 16, "value_size": 64, "warmup_s": 1.000, "duration_s": 3.000, "seed": 1221330515, "run_id": "", "io_timeout_s": 20, "latency_scope": "batch round trip, recorded once per command"},
+ "valid": true, "invalid_reasons": [],
+ "termination": {"early_terminated": false, "termination_reason": "duration_elapsed", "planned_duration_s": 3.000, "actual_duration_s": 3.0000, "successful_ops": 3549712,
+   "budget": {"applies": false, "key_budget": 5000000, "memory_budget_bytes": 0, "effective_key_limit": 0, "keys_issued": 0, "bytes_issued": 0, "limit_reached": null, "warmup_truncated": false}},
+ "warmup": {"ok_ops": 1237088, "failed_ops": 0, "error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "configured_s": 1.000},
+ "measure": {
+  "total_ops": 3549712, "ok_ops": 3549712, "failed_ops": 0, "duration_s": 3.0000, "ops_per_sec": 1183237.3, "attempted_ops_per_sec": 1183237.3,
+  "by_op": {"get": {"ok": 3372631, "failed": 0}, "set": {"ok": 177081, "failed": 0}, "del": {"ok": 0, "failed": 0}},
+  "failures": {"error_replies": 0, "bad_replies": 0, "io_errors": 0, "protocol_errors": 0, "ops_finished_after_window": 128},
+  "error_samples": [],
+  "latency_us": {"count": 3549712, "avg": 107.997, "min": 18.000, "p50": 77.311, "p95": 284.671, "p99": 436.223, "p99_9": 663.551, "max": 1142.000},
+  "timeline": [{"t": 1.00, "ops_per_sec": 1198673.8}, {"t": 2.01, "ops_per_sec": 1190566.6}]
+ },
+ "client": {"threads": 8, "cpu_seconds": 2.861, "cpu_percent_of_one_core": 95.2},
+ "dataset": {"needed": true, "keys": 100000, "populated": 100000, "populate_failed": 0, "populate_s": 0.071, "verify_pct": 100, "verify_checked": 100000, "verify_failed": 0, "verify_s": 0.107, "digest": "1a26f731f76dd06e", "digest_match": true},
+ "post_verify": {"done": true, "checked": 100000, "failed": 0},
+ "cleanup": {"done": false, "deleted": 0, "failed": 0}
+}

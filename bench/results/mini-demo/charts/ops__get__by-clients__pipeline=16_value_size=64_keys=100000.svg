@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="400" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">get: throughput vs clients  [pipeline=16, value_size=64, keys=100000]</text>
+<line x1="78" y1="344.0" x2="740" y2="344.0" stroke="#e5e5e5"/>
+<text x="72" y="348.0" text-anchor="end">0</text>
+<line x1="78" y1="286.0" x2="740" y2="286.0" stroke="#e5e5e5"/>
+<text x="72" y="290.0" text-anchor="end">500k</text>
+<line x1="78" y1="228.0" x2="740" y2="228.0" stroke="#e5e5e5"/>
+<text x="72" y="232.0" text-anchor="end">1M</text>
+<line x1="78" y1="170.0" x2="740" y2="170.0" stroke="#e5e5e5"/>
+<text x="72" y="174.0" text-anchor="end">1.5M</text>
+<line x1="78" y1="112.0" x2="740" y2="112.0" stroke="#e5e5e5"/>
+<text x="72" y="116.0" text-anchor="end">2M</text>
+<line x1="78" y1="54.0" x2="740" y2="54.0" stroke="#e5e5e5"/>
+<text x="72" y="58.0" text-anchor="end">2.5M</text>
+<line x1="78" y1="54" x2="78" y2="344" stroke="#444"/>
+<line x1="78" y1="344" x2="740" y2="344" stroke="#444"/>
+<text x="243.5" y="362" text-anchor="middle">1</text>
+<text x="574.5" y="362" text-anchor="middle">8</text>
+<text x="409.0" y="388" text-anchor="middle">clients</text>
+<text transform="translate(16,199.0) rotate(-90)" text-anchor="middle">throughput (ops/s, median, bars = min..max)</text>
+<line x1="243.5" y1="259.4" x2="243.5" y2="253.7" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="259.4" x2="247.5" y2="259.4" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="253.7" x2="247.5" y2="253.7" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="574.5" y1="179.4" x2="574.5" y2="174.8" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="179.4" x2="578.5" y2="179.4" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="174.8" x2="578.5" y2="174.8" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,255.2 574.5,177.3" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="243.5" cy="255.2" r="3.5" fill="#d62728"/>
+<circle cx="574.5" cy="177.3" r="3.5" fill="#d62728"/>
+<rect x="78" y="32" width="12" height="12" fill="#d62728"/>
+<text x="95" y="43">redis</text>
+<line x1="243.5" y1="236.5" x2="243.5" y2="229.6" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="236.5" x2="247.5" y2="236.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="229.6" x2="247.5" y2="229.6" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="574.5" y1="108.5" x2="574.5" y2="102.4" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="108.5" x2="578.5" y2="108.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="102.4" x2="578.5" y2="102.4" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,230.0 574.5,103.1" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="243.5" cy="230.0" r="3.5" fill="#1f77b4"/>
+<circle cx="574.5" cy="103.1" r="3.5" fill="#1f77b4"/>
+<rect x="151" y="32" width="12" height="12" fill="#1f77b4"/>
+<text x="168" y="43">ramus-fast</text>
+<line x1="243.5" y1="234.1" x2="243.5" y2="232.4" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="234.1" x2="247.5" y2="234.1" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="239.5" y1="232.4" x2="247.5" y2="232.4" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="574.5" y1="153.8" x2="574.5" y2="137.1" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="153.8" x2="578.5" y2="153.8" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="570.5" y1="137.1" x2="578.5" y2="137.1" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<polyline points="243.5,233.6 574.5,138.3" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="243.5" cy="233.6" r="3.5" fill="#2ca02c"/>
+<circle cx="574.5" cy="138.3" r="3.5" fill="#2ca02c"/>
+<rect x="259" y="32" width="12" height="12" fill="#2ca02c"/>
+<text x="276" y="43">ramus-safe</text>
+</svg>

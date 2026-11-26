@@ -2,3 +2,5 @@
 .zig-global-cache/
 zig-out/
 .vscode/
+bench/build/
+__pycache__/

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="400" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">get: throughput vs pipeline depth  [clients=8, value_size=64, keys=100000]</text>
+<line x1="78" y1="344.0" x2="740" y2="344.0" stroke="#e5e5e5"/>
+<text x="72" y="348.0" text-anchor="end">0</text>
+<line x1="78" y1="271.5" x2="740" y2="271.5" stroke="#e5e5e5"/>
+<text x="72" y="275.5" text-anchor="end">2M</text>
+<line x1="78" y1="199.0" x2="740" y2="199.0" stroke="#e5e5e5"/>
+<text x="72" y="203.0" text-anchor="end">4M</text>
+<line x1="78" y1="126.5" x2="740" y2="126.5" stroke="#e5e5e5"/>
+<text x="72" y="130.5" text-anchor="end">6M</text>
+<line x1="78" y1="54.0" x2="740" y2="54.0" stroke="#e5e5e5"/>
+<text x="72" y="58.0" text-anchor="end">8M</text>
+<line x1="78" y1="54" x2="78" y2="344" stroke="#444"/>
+<line x1="78" y1="344" x2="740" y2="344" stroke="#444"/>
+<text x="160.8" y="362" text-anchor="middle">1</text>
+<text x="326.2" y="362" text-anchor="middle">16</text>
+<text x="491.8" y="362" text-anchor="middle">64</text>
+<text x="657.2" y="362" text-anchor="middle">256</text>
+<text x="409.0" y="388" text-anchor="middle">pipeline depth</text>
+<text transform="translate(16,199.0) rotate(-90)" text-anchor="middle">throughput (ops/s, median, bars = min..max)</text>
+<line x1="160.8" y1="339.6" x2="160.8" y2="339.5" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="156.8" y1="339.6" x2="164.8" y2="339.6" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="156.8" y1="339.5" x2="164.8" y2="339.5" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="326.2" y1="292.6" x2="326.2" y2="291.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="322.2" y1="292.6" x2="330.2" y2="292.6" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="322.2" y1="291.1" x2="330.2" y2="291.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="491.8" y1="255.5" x2="491.8" y2="253.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="487.8" y1="255.5" x2="495.8" y2="255.5" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="487.8" y1="253.1" x2="495.8" y2="253.1" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="657.2" y1="244.5" x2="657.2" y2="237.3" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="653.2" y1="244.5" x2="661.2" y2="244.5" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<line x1="653.2" y1="237.3" x2="661.2" y2="237.3" stroke="#d62728" stroke-width="1.5" opacity="0.6"/>
+<polyline points="160.8,339.6 326.2,291.9 491.8,253.6 657.2,241.9" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="160.8" cy="339.6" r="3.5" fill="#d62728"/>
+<circle cx="326.2" cy="291.9" r="3.5" fill="#d62728"/>
+<circle cx="491.8" cy="253.6" r="3.5" fill="#d62728"/>
+<circle cx="657.2" cy="241.9" r="3.5" fill="#d62728"/>
+<rect x="78" y="32" width="12" height="12" fill="#d62728"/>
+<text x="95" y="43">redis</text>
+<line x1="160.8" y1="338.6" x2="160.8" y2="338.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="156.8" y1="338.6" x2="164.8" y2="338.6" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="156.8" y1="338.5" x2="164.8" y2="338.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="326.2" y1="270.4" x2="326.2" y2="268.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="322.2" y1="270.4" x2="330.2" y2="270.4" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="322.2" y1="268.5" x2="330.2" y2="268.5" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="491.8" y1="226.1" x2="491.8" y2="222.2" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="487.8" y1="226.1" x2="495.8" y2="226.1" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="487.8" y1="222.2" x2="495.8" y2="222.2" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="657.2" y1="112.2" x2="657.2" y2="88.1" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="653.2" y1="112.2" x2="661.2" y2="112.2" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<line x1="653.2" y1="88.1" x2="661.2" y2="88.1" stroke="#1f77b4" stroke-width="1.5" opacity="0.6"/>
+<polyline points="160.8,338.6 326.2,268.7 491.8,222.2 657.2,88.8" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="160.8" cy="338.6" r="3.5" fill="#1f77b4"/>
+<circle cx="326.2" cy="268.7" r="3.5" fill="#1f77b4"/>
+<circle cx="491.8" cy="222.2" r="3.5" fill="#1f77b4"/>
+<circle cx="657.2" cy="88.8" r="3.5" fill="#1f77b4"/>
+<rect x="151" y="32" width="12" height="12" fill="#1f77b4"/>
+<text x="168" y="43">ramus-fast</text>
+<line x1="160.8" y1="338.8" x2="160.8" y2="338.6" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="156.8" y1="338.8" x2="164.8" y2="338.8" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="156.8" y1="338.6" x2="164.8" y2="338.6" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="326.2" y1="284.6" x2="326.2" y2="279.3" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="322.2" y1="284.6" x2="330.2" y2="284.6" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="322.2" y1="279.3" x2="330.2" y2="279.3" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="491.8" y1="243.4" x2="491.8" y2="242.5" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="487.8" y1="243.4" x2="495.8" y2="243.4" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="487.8" y1="242.5" x2="495.8" y2="242.5" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="657.2" y1="163.9" x2="657.2" y2="143.5" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="653.2" y1="163.9" x2="661.2" y2="163.9" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<line x1="653.2" y1="143.5" x2="661.2" y2="143.5" stroke="#2ca02c" stroke-width="1.5" opacity="0.6"/>
+<polyline points="160.8,338.6 326.2,279.7 491.8,242.7 657.2,160.0" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="160.8" cy="338.6" r="3.5" fill="#2ca02c"/>
+<circle cx="326.2" cy="279.7" r="3.5" fill="#2ca02c"/>
+<circle cx="491.8" cy="242.7" r="3.5" fill="#2ca02c"/>
+<circle cx="657.2" cy="160.0" r="3.5" fill="#2ca02c"/>
+<rect x="259" y="32" width="12" height="12" fill="#2ca02c"/>
+<text x="276" y="43">ramus-safe</text>
+</svg>

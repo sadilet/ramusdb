@@ -1,0 +1,9 @@
+{
+ "tag": "redis-c1-p16",
+ "server_cpu_pct_during_sample": 59.76256466287726,
+ "threads": 3,
+ "commandstats": [
+  "cmdstat_set:calls=13071328,usec=1791374,usec_per_call=0.14,rejected_calls=0,failed_calls=0",
+  "cmdstat_get:calls=200000,usec=12714,usec_per_call=0.06,rejected_calls=0,failed_calls=0"
+ ]
+}

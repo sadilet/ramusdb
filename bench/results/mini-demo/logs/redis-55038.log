@@ -1,0 +1,12 @@
+88013:C 25 Nov 2026 22:43:37.844 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+88013:C 25 Nov 2026 22:43:37.844 * Redis version=8.12.0, bits=64, commit=00000000, modified=1, pid=88013, just started
+88013:C 25 Nov 2026 22:43:37.844 * Configuration loaded
+88013:M 25 Nov 2026 22:43:37.844 * monotonic clock: ARM CNTVCT @ 1000 ticks/us
+88013:M 25 Nov 2026 22:43:37.844 * Running mode=standalone, port=55038.
+88013:M 25 Nov 2026 22:43:37.844 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+88013:M 25 Nov 2026 22:43:37.845 * Server initialized
+88013:M 25 Nov 2026 22:43:37.845 * Ready to accept connections tcp
+88013:M 25 Nov 2026 22:43:37.845 # WARNING: Redis does not require authentication. Redis will accept connections from any IP address on the configured network interface.
+88013:signal-handler (1795639421) Received SIGTERM scheduling shutdown...
+88013:M 25 Nov 2026 22:43:41.865 * User requested shutdown...
+88013:M 25 Nov 2026 22:43:41.865 # Redis is now ready to exit, bye bye...

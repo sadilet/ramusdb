@@ -1,0 +1,449 @@
+Analysis of sampling update_profile (pid 90202) every 1 millisecond
+Process:         update_profile [90202]
+Path:            /Users/USER/*/update_profile
+Load Address:    0x102ad4000
+Identifier:      update_profile
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-11-26 00:38:59.480 +0200
+Launch Time:     2026-11-26 00:38:55.401 +0200
+OS Version:      macOS 26.6 (25G72)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         15.9M
+Physical footprint (peak):  15.9M
+Idle exit:                  untracked
+----
+
+Call graph:
+    4246 Thread_2199676   DispatchQueue_1: com.apple.main-thread  (serial)
+      4246 start  (in dyld) + 6992  [0x1850504e4]
+        4246 main  (in update_profile) + 6456  [0x102ade41c]  start.zig:754
+          4246 update_profile.runLoop  (in update_profile) + 1528  [0x102adc614]  update_profile.zig:483
+            2176 update_profile.Bench.updateIndex  (in update_profile) + 324  [0x102b18174]  update_profile.zig:330
+            + 2005 trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+            + ! 1530 trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+            + ! : 982 trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+            + ! : | 191 trie_index.releaseNode  (in update_profile) + 152,124,...  [0x102b1a35c,0x102b1a340,...]  trie_index.zig:401
+            + ! : | 154 trie_index.releaseNode  (in update_profile) + 208  [0x102b1a394]  trie_index.zig:401
+            + ! : | + 62 _xzm_free  (in libsystem_malloc.dylib) + 996,0,...  [0x1852384fc,0x185238118,...]
+            + ! : | + 25 trie_index.releaseNode  (in update_profile) + 144,136  [0x102b1a354,0x102b1a34c]  trie_index.zig:400
+            + ! : | + 18 trie_index.releaseNode  (in update_profile) + 232,244  [0x102b1a3ac,0x102b1a3b8]  trie_index.zig:403
+            + ! : | + 16 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | + ! 15 __bzero  (in libsystem_platform.dylib) + 0,24  [0x185425030,0x185425048]
+            + ! : | + ! 1 _platform_memset  (in libsystem_platform.dylib) + 160  [0x185425130]
+            + ! : | + 9 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + ! 9 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44,96,...  [0x18523f870,0x18523f8a4,...]
+            + ! : | + 8 _free  (in libsystem_malloc.dylib) + 0,76,...  [0x185247cd0,0x185247d1c,...]
+            + ! : | + 8 trie_index.releaseNode  (in update_profile) + 124,164  [0x102b1a340,0x102b1a368]  trie_index.zig:401
+            + ! : | + 5 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 156,32  [0x185240a14,0x185240998]
+            + ! : | + 2 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 160  [0x18523f8e4]
+            + ! : | + 1 DYLD-STUB$$free  (in update_profile) + 4  [0x102b1f904]
+            + ! : | 151 trie_index.releaseNode  (in update_profile) + 268  [0x102b1a3d0]  trie_index.zig:403
+            + ! : | + 70 _xzm_free  (in libsystem_malloc.dylib) + 996,0,...  [0x1852384fc,0x185238118,...]
+            + ! : | + 56 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | + ! 34 _platform_memset  (in libsystem_platform.dylib) + 180,176,...  [0x185425144,0x185425140,...]
+            + ! : | + ! 20 __bzero  (in libsystem_platform.dylib) + 0,24  [0x185425030,0x185425048]
+            + ! : | + ! 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+            + ! : | + 11 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + ! 11 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 96,44  [0x18523f8a4,0x18523f870]
+            + ! : | + 6 DYLD-STUB$$free  (in update_profile) + 4  [0x102b1f904]
+            + ! : | + 5 _free  (in libsystem_malloc.dylib) + 0,36  [0x185247cd0,0x185247cf4]
+            + ! : | + 2 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 156  [0x185240a14]
+            + ! : | + 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 160  [0x18523f8e4]
+            + ! : | 134 trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+            + ! : | + 58 trie_index.releaseNode  (in update_profile) + 172,152,...  [0x102b1a370,0x102b1a35c,...]  trie_index.zig:401
+            + ! : | + 26 trie_index.releaseNode  (in update_profile) + 136,144  [0x102b1a34c,0x102b1a354]  trie_index.zig:400
+            + ! : | + 15 trie_index.releaseNode  (in update_profile) + 268  [0x102b1a3d0]  trie_index.zig:403
+            + ! : | + ! 11 _xzm_free  (in libsystem_malloc.dylib) + 0,220,...  [0x185238118,0x1852381f4,...]
+            + ! : | + ! 1 DYLD-STUB$$free  (in update_profile) + 0  [0x102b1f900]
+            + ! : | + ! 1 _free  (in libsystem_malloc.dylib) + 0  [0x185247cd0]
+            + ! : | + ! 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + ! : 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44  [0x18523f870]
+            + ! : | + ! 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | + !   1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x185425160]
+            + ! : | + 11 trie_index.releaseNode  (in update_profile) + 208  [0x102b1a394]  trie_index.zig:401
+            + ! : | + ! 4 _xzm_free  (in libsystem_malloc.dylib) + 252,564,...  [0x185238214,0x18523834c,...]
+            + ! : | + ! 3 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | + ! : 2 __bzero  (in libsystem_platform.dylib) + 0  [0x185425030]
+            + ! : | + ! : 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+            + ! : | + ! 1 DYLD-STUB$$free  (in update_profile) + 4  [0x102b1f904]
+            + ! : | + ! 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + ! : 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44  [0x18523f870]
+            + ! : | + ! 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32  [0x185240998]
+            + ! : | + ! 1 trie_index.releaseNode  (in update_profile) + 232  [0x102b1a3ac]  trie_index.zig:403
+            + ! : | + 8 trie_index.releaseNode  (in update_profile) + 80  [0x102b1a314]  trie_index.zig:399
+            + ! : | + 5 trie_index.releaseNode  (in update_profile) + 232,244,...  [0x102b1a3ac,0x102b1a3b8,...]  trie_index.zig:403
+            + ! : | + 3 trie_index.releaseNode  (in update_profile) + 20,16  [0x102b1a2d8,0x102b1a2d4]  trie_index.zig:0
+            + ! : | + 3 trie_index.releaseNode  (in update_profile) + 8  [0x102b1a2cc]  trie_index.zig:397
+            + ! : | + 3 trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+            + ! : | + ! 1 trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+            + ! : | + ! : 1 trie_index.releaseNode  (in update_profile) + 164  [0x102b1a368]  trie_index.zig:401
+            + ! : | + ! 1 trie_index.releaseNode  (in update_profile) + 208  [0x102b1a394]  trie_index.zig:401
+            + ! : | + ! : 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + ! :   1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 12  [0x18523f850]
+            + ! : | + ! 1 trie_index.releaseNode  (in update_profile) + 172  [0x102b1a370]  trie_index.zig:401
+            + ! : | + 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x185240a84]
+            + ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 1384  [0x185238680]
+            + ! : | 118 trie_index.releaseNode  (in update_profile) + 8  [0x102b1a2cc]  trie_index.zig:397
+            + ! : | 83 trie_index.releaseNode  (in update_profile) + 136,144  [0x102b1a34c,0x102b1a354]  trie_index.zig:400
+            + ! : | 71 trie_index.releaseNode  (in update_profile) + 20,16,...  [0x102b1a2d8,0x102b1a2d4,...]  trie_index.zig:0
+            + ! : | 47 trie_index.releaseNode  (in update_profile) + 232,244,...  [0x102b1a3ac,0x102b1a3b8,...]  trie_index.zig:403
+            + ! : | 14 _xzm_free  (in libsystem_malloc.dylib) + 1380,1384,...  [0x18523867c,0x185238680,...]
+            + ! : | 9 trie_index.releaseNode  (in update_profile) + 80  [0x102b1a314]  trie_index.zig:399
+            + ! : | 6 trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:396
+            + ! : | 4 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x185240a84]
+            + ! : 150 trie_index.releaseNode  (in update_profile) + 268  [0x102b1a3d0]  trie_index.zig:403
+            + ! : | 91 _xzm_free  (in libsystem_malloc.dylib) + 800,0,...  [0x185238438,0x185238118,...]
+            + ! : | 33 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | + 18 _platform_memset  (in libsystem_platform.dylib) + 140,160  [0x18542511c,0x185425130]
+            + ! : | + 13 __bzero  (in libsystem_platform.dylib) + 0,24  [0x185425030,0x185425048]
+            + ! : | + 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+            + ! : | 12 _free  (in libsystem_malloc.dylib) + 36,0,...  [0x185247cf4,0x185247cd0,...]
+            + ! : | 6 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + 6 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44,96  [0x18523f870,0x18523f8a4]
+            + ! : | 4 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 160  [0x18523f8e4]
+            + ! : | 3 DYLD-STUB$$free  (in update_profile) + 4  [0x102b1f904]
+            + ! : | 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32  [0x185240998]
+            + ! : 149 trie_index.releaseNode  (in update_profile) + 8  [0x102b1a2cc]  trie_index.zig:397
+            + ! : 108 trie_index.releaseNode  (in update_profile) + 136,144  [0x102b1a34c,0x102b1a354]  trie_index.zig:400
+            + ! : 62 trie_index.releaseNode  (in update_profile) + 20,16,...  [0x102b1a2d8,0x102b1a2d4,...]  trie_index.zig:0
+            + ! : 45 trie_index.releaseNode  (in update_profile) + 232,308,...  [0x102b1a3ac,0x102b1a3f8,...]  trie_index.zig:403
+            + ! : 8 trie_index.releaseNode  (in update_profile) + 208  [0x102b1a394]  trie_index.zig:401
+            + ! : | 5 _xzm_free  (in libsystem_malloc.dylib) + 0,28,...  [0x185238118,0x185238134,...]
+            + ! : | 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | + 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 96  [0x18523f8a4]
+            + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | + 1 __bzero  (in libsystem_platform.dylib) + 0  [0x185425030]
+            + ! : | 1 trie_index.releaseNode  (in update_profile) + 144  [0x102b1a354]  trie_index.zig:400
+            + ! : 8 trie_index.releaseNode  (in update_profile) + 124  [0x102b1a340]  trie_index.zig:401
+            + ! : 5 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x185240a84]
+            + ! : 5 _xzm_free  (in libsystem_malloc.dylib) + 1568,1384,...  [0x185238738,0x185238680,...]
+            + ! : 5 trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:396
+            + ! : 3 trie_index.releaseNode  (in update_profile) + 80,84  [0x102b1a314,0x102b1a318]  trie_index.zig:399
+            + ! 159 trie_index.releaseNode  (in update_profile) + 268  [0x102b1a3d0]  trie_index.zig:403
+            + ! : 106 _xzm_free  (in libsystem_malloc.dylib) + 0,996,...  [0x185238118,0x1852384fc,...]
+            + ! : 29 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : | 22 __bzero  (in libsystem_platform.dylib) + 0,24  [0x185425030,0x185425048]
+            + ! : | 6 _platform_memset  (in libsystem_platform.dylib) + 140,160  [0x18542511c,0x185425130]
+            + ! : | 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+            + ! : 10 _free  (in libsystem_malloc.dylib) + 0,36,...  [0x185247cd0,0x185247cf4,...]
+            + ! : 7 DYLD-STUB$$free  (in update_profile) + 4  [0x102b1f904]
+            + ! : 3 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32,156  [0x185240998,0x185240a14]
+            + ! : 2 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 160  [0x18523f8e4]
+            + ! : 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : | 1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 96  [0x18523f8a4]
+            + ! : 1 heap.c_allocator_impl.free  (in update_profile) + 12  [0x102b1eeac]  heap.zig:327
+            + ! 129 trie_index.releaseNode  (in update_profile) + 8  [0x102b1a2cc]  trie_index.zig:397
+            + ! 75 trie_index.releaseNode  (in update_profile) + 144,136  [0x102b1a354,0x102b1a34c]  trie_index.zig:400
+            + ! 56 trie_index.releaseNode  (in update_profile) + 16,20,...  [0x102b1a2d4,0x102b1a2d8,...]  trie_index.zig:0
+            + ! 46 trie_index.releaseNode  (in update_profile) + 232,244,...  [0x102b1a3ac,0x102b1a3b8,...]  trie_index.zig:403
+            + ! 5 _xzm_free  (in libsystem_malloc.dylib) + 1384,1568  [0x185238680,0x185238738]
+            + ! 3 trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:396
+            + ! 2 trie_index.releaseNode  (in update_profile) + 124,148  [0x102b1a340,0x102b1a358]  trie_index.zig:401
+            + 150 trie_index.releaseNode  (in update_profile) + 268  [0x102b1a3d0]  trie_index.zig:403
+            + ! 88 _xzm_free  (in libsystem_malloc.dylib) + 800,0,...  [0x185238438,0x185238118,...]
+            + ! 30 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+            + ! : 20 __bzero  (in libsystem_platform.dylib) + 0,24  [0x185425030,0x185425048]
+            + ! : 7 _platform_memset  (in libsystem_platform.dylib) + 140,160  [0x18542511c,0x185425130]
+            + ! : 3 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18524f87c]
+            + ! 10 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+            + ! : 10 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44,96,...  [0x18523f870,0x18523f8a4,...]
+            + ! 7 DYLD-STUB$$free  (in update_profile) + 4,0  [0x102b1f904,0x102b1f900]
+            + ! 6 _free  (in libsystem_malloc.dylib) + 0,76,...  [0x185247cd0,0x185247d1c,...]
+            + ! 5 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 160,148  [0x18523f8e4,0x18523f8d8]
+            + ! 4 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 32  [0x185240998]
+            + 7 _xzm_free  (in libsystem_malloc.dylib) + 1568,1380,...  [0x185238738,0x18523867c,...]
+            + 5 update_profile.Bench.updateIndex  (in update_profile) + 324  [0x102b18174]  update_profile.zig:330
+            + ! 4 trie_index.releaseNode  (in update_profile) + 80  [0x102b1a314]  trie_index.zig:399
+            + ! 1 trie_index.releaseNode  (in update_profile) + 144  [0x102b1a354]  trie_index.zig:400
+            + 3 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 268  [0x185240a84]
+            + 3 trie_index.releaseNode  (in update_profile) + 8  [0x102b1a2cc]  trie_index.zig:397
+            + 3 trie_index.releaseNode  (in update_profile) + 308  [0x102b1a3f8]  trie_index.zig:403
+            1851 update_profile.Bench.updateIndex  (in update_profile) + 268  [0x102b1813c]  update_profile.zig:329
+            + 1515 trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+            + ! 1086 trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+            + ! : 368 trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+            + ! : | 209 trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+            + ! : | + 105 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,336,...  [0x18523d058,0x18523d08c,...]
+            + ! : | + 43 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+            + ! : | + ! 18 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+            + ! : | + ! : 18 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112,24,...  [0x18523ebf0,0x18523eb98,...]
+            + ! : | + ! 16 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+            + ! : | + ! : 16 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,160,...  [0x18523f914,0x18523f988,...]
+            + ! : | + ! 8 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 184,80,...  [0x18523f034,0x18523efcc,...]
+            + ! : | + ! 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18523f9cc]
+            + ! : | + 16 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,180,...  [0x185237958,0x185237a04,...]
+            + ! : | + 12 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 424,84,...  [0x18523e848,0x18523e6f4,...]
+            + ! : | + 11 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,212,...  [0x1852371cc,0x185237230,...]
+            + ! : | + 10 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 120,64,...  [0x185247134,0x1852470fc,...]
+            + ! : | + 5 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1928,1944  [0x18523f704,0x18523f714]
+            + ! : | + 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+            + ! : | + ! 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 92,28  [0x18523ebdc,0x18523eb9c]
+            + ! : | + 2 DYLD-STUB$$malloc  (in update_profile) + 4  [0x102b1f910]
+            + ! : | + 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18523ee30]
+            + ! : | 38 trie_index.insertAt  (in update_profile) + 1452,1204,...  [0x102b1adb8,0x102b1acc0,...]  trie_index.zig:461
+            + ! : | 29 trie_index.insertAt  (in update_profile) + 1556,1564,...  [0x102b1ae20,0x102b1ae28,...]  trie_index.zig:463
+            + ! : | 19 trie_index.insertAt  (in update_profile) + 1592,1496  [0x102b1ae44,0x102b1ade4]  trie_index.zig:0
+            + ! : | 19 trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+            + ! : | + 13 trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+            + ! : | + ! 7 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 336,284,...  [0x18523d08c,0x18523d058,...]
+            + ! : | + ! 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+            + ! : | + ! : 3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+            + ! : | + ! : | 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588,200  [0x18523edcc,0x18523ec48]
+            + ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+            + ! : | + ! :   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18523f988]
+            + ! : | + ! 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112  [0x1852371cc]
+            + ! : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+            + ! : | + !   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18523ebf0]
+            + ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+            + ! : | + 1 trie_index.insertAt  (in update_profile) + 444  [0x102b1a9c8]  trie_index.zig:0
+            + ! : | + 1 trie_index.insertAt  (in update_profile) + 1172  [0x102b1aca0]  trie_index.zig:444
+            + ! : | + ! 1 trie_index.insertAt  (in update_profile) + 1172  [0x102b1aca0]  trie_index.zig:444
+            + ! : | + !   1 mem.eql__func_23  (in update_profile) + 56  [0x102b1cc6c]  mem.zig:803
+            + ! : | + 1 trie_index.insertAt  (in update_profile) + 1172  [0x102b1aca0]  trie_index.zig:444
+            + ! : | + 1 trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+            + ! : | + ! 1 trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+            + ! : | + !   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 40  [0x18523cf64]
+            + ! : | + 1 trie_index.insertAt  (in update_profile) + 1204  [0x102b1acc0]  trie_index.zig:461
+            + ! : | 15 trie_index.insertAt  (in update_profile) + 1488  [0x102b1addc]  trie_index.zig:462
+            + ! : | 13 trie_index.insertAt  (in update_profile) + 1172  [0x102b1aca0]  trie_index.zig:444
+            + ! : | + 11 mem.eql__func_23  (in update_profile) + 0,16,...  [0x102b1cc34,0x102b1cc44,...]  mem.zig:803
+            + ! : | + 2 trie_index.insertAt  (in update_profile) + 1172  [0x102b1aca0]  trie_index.zig:444
+            + ! : | +   1 mem.eql__func_23  (in update_profile) + 284  [0x102b1cd50]  mem.zig:0
+            + ! : | +   1 mem.eql__func_23  (in update_profile) + 260  [0x102b1cd38]  mem.zig:803
+            + ! : | 9 trie_index.insertAt  (in update_profile) + 528,468  [0x102b1aa1c,0x102b1a9e0]  trie_index.zig:438
+            + ! : | 5 trie_index.insertAt  (in update_profile) + 52  [0x102b1a840]  trie_index.zig:417
+            + ! : | 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+            + ! : | 3 trie_index.insertAt  (in update_profile) + 1192,584  [0x102b1acb4,0x102b1aa54]  trie_index.zig:459
+            + ! : | 2 trie_index.insertAt  (in update_profile) + 20,24  [0x102b1a820,0x102b1a824]  trie_index.zig:416
+            + ! : | 2 trie_index.insertAt  (in update_profile) + 428  [0x102b1a9b8]  trie_index.zig:425
+            + ! : | 2 trie_index.insertAt  (in update_profile) + 536  [0x102b1aa24]  trie_index.zig:455
+            + ! : 233 trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+            + ! : | 125 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 284,336,...  [0x18523d058,0x18523d08c,...]
+            + ! : | 46 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+            + ! : | + 19 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+            + ! : | + ! 19 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112,588,...  [0x18523ebf0,0x18523edcc,...]
+            + ! : | + 14 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+            + ! : | + ! 14 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,12,...  [0x18523f914,0x18523f8f4,...]
+            + ! : | + 7 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 184,40,...  [0x18523f034,0x18523efa4,...]
+            + ! : | + 3 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18523f9cc]
+            + ! : | + 3 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18523ee30]
+            + ! : | 20 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 424,288,...  [0x18523e848,0x18523e7c0,...]
+            + ! : | 10 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,136,...  [0x1852371cc,0x1852371e4,...]
+            + ! : | 10 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,180,...  [0x185237958,0x185237a04,...]
+            + ! : | 9 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 64,120,...  [0x1852470fc,0x185247134,...]
+            + ! : | 9 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+            + ! : | + 9 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 200,112,...  [0x18523ec48,0x18523ebf0,...]
+            + ! : | 3 DYLD-STUB$$malloc  (in update_profile) + 4  [0x102b1f910]
+            + ! : | 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1944  [0x18523f714]
+            + ! : 206 trie_index.insertAt  (in update_profile) + 1524,1556,...  [0x102b1ae00,0x102b1ae20,...]  trie_index.zig:463
+            + ! : 174 trie_index.insertAt  (in update_profile) + 1420,1452,...  [0x102b1ad98,0x102b1adb8,...]  trie_index.zig:461
+            + ! : 39 trie_index.insertAt  (in update_profile) + 1592,1624,...  [0x102b1ae44,0x102b1ae64,...]  trie_index.zig:0
+            + ! : 28 trie_index.insertAt  (in update_profile) + 1488  [0x102b1addc]  trie_index.zig:462
+            + ! : 14 trie_index.insertAt  (in update_profile) + 468,528  [0x102b1a9e0,0x102b1aa1c]  trie_index.zig:438
+            + ! : 7 trie_index.insertAt  (in update_profile) + 52  [0x102b1a840]  trie_index.zig:417
+            + ! : 4 trie_index.insertAt  (in update_profile) + 584  [0x102b1aa54]  trie_index.zig:459
+            + ! : 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+            + ! : 3 trie_index.insertAt  (in update_profile) + 20,24,...  [0x102b1a820,0x102b1a824,...]  trie_index.zig:416
+            + ! : 3 trie_index.insertAt  (in update_profile) + 428  [0x102b1a9b8]  trie_index.zig:425
+            + ! : 3 trie_index.insertAt  (in update_profile) + 1144  [0x102b1ac84]  trie_index.zig:443
+            + ! : 1 trie_index.insertAt  (in update_profile) + 552  [0x102b1aa34]  trie_index.zig:455
+            + ! 210 trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+            + ! : 99 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 336,284,...  [0x18523d08c,0x18523d058,...]
+            + ! : 36 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+            + ! : | 18 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+            + ! : | + 18 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 588,24,...  [0x18523edcc,0x18523eb98,...]
+            + ! : | 9 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 80,184,...  [0x18523efcc,0x18523f034,...]
+            + ! : | 6 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+            + ! : | + 6 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 76,12,...  [0x18523f934,0x18523f8f4,...]
+            + ! : | 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18523f9cc]
+            + ! : | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18523ee30]
+            + ! : 19 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,192,...  [0x185237958,0x185237a10,...]
+            + ! : 14 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,136,...  [0x1852371cc,0x1852371e4,...]
+            + ! : 12 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+            + ! : | 12 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112,200,...  [0x18523ebf0,0x18523ec48,...]
+            + ! : 11 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 84,352,...  [0x18523e6f4,0x18523e800,...]
+            + ! : 10 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 12,44,...  [0x1852470c8,0x1852470e8,...]
+            + ! : 5 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1944,1928  [0x18523f714,0x18523f704]
+            + ! : 3 DYLD-STUB$$malloc  (in update_profile) + 4  [0x102b1f910]
+            + ! : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 260  [0x18523e7a4]
+            + ! :   1 _malloc_ulock_self_owner_value  (in libsystem_malloc.dylib) + 4  [0x18523ef70]
+            + ! 81 trie_index.insertAt  (in update_profile) + 1452,1460,...  [0x102b1adb8,0x102b1adc0,...]  trie_index.zig:461
+            + ! 70 trie_index.insertAt  (in update_profile) + 1556,1564,...  [0x102b1ae20,0x102b1ae28,...]  trie_index.zig:463
+            + ! 24 trie_index.insertAt  (in update_profile) + 1592,1496,...  [0x102b1ae44,0x102b1ade4,...]  trie_index.zig:0
+            + ! 24 trie_index.insertAt  (in update_profile) + 1488  [0x102b1addc]  trie_index.zig:462
+            + ! 6 trie_index.insertAt  (in update_profile) + 428  [0x102b1a9b8]  trie_index.zig:425
+            + ! 5 trie_index.insertAt  (in update_profile) + 20,24,...  [0x102b1a820,0x102b1a824,...]  trie_index.zig:416
+            + ! 5 trie_index.insertAt  (in update_profile) + 468,528,...  [0x102b1a9e0,0x102b1aa1c,...]  trie_index.zig:438
+            + ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+            + ! 2 trie_index.insertAt  (in update_profile) + 560,568  [0x102b1aa3c,0x102b1aa44]  trie_index.zig:455
+            + 134 trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+            + ! 78 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 336,88,...  [0x18523d08c,0x18523cf94,...]
+            + ! 17 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+            + ! : 7 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+            + ! : | 7 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112,992  [0x18523ebf0,0x18523ef60]
+            + ! : 5 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+            + ! : | 5 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 76,160,...  [0x18523f934,0x18523f988,...]
+            + ! : 4 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 80,40,...  [0x18523efcc,0x18523efa4,...]
+            + ! : 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18523f9cc]
+            + ! 12 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 12,120,...  [0x1852470c8,0x185247134,...]
+            + ! 8 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,0,...  [0x1852371cc,0x18523715c,...]
+            + ! 7 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,192,...  [0x185237958,0x185237a10,...]
+            + ! 6 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+            + ! : 6 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 28,92,...  [0x18523eb9c,0x18523ebdc,...]
+            + ! 4 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 84,756  [0x18523e6f4,0x18523e994]
+            + ! 1 DYLD-STUB$$malloc  (in update_profile) + 4  [0x102b1f910]
+            + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1928  [0x18523f704]
+            + 84 trie_index.insertAt  (in update_profile) + 1452,1460,...  [0x102b1adb8,0x102b1adc0,...]  trie_index.zig:461
+            + 46 trie_index.insertAt  (in update_profile) + 1556,1584,...  [0x102b1ae20,0x102b1ae3c,...]  trie_index.zig:463
+            + 40 trie_index.insertAt  (in update_profile) + 1488  [0x102b1addc]  trie_index.zig:462
+            + 17 trie_index.insertAt  (in update_profile) + 1616,344,...  [0x102b1ae5c,0x102b1a964,...]  trie_index.zig:0
+            + 5 trie_index.insertAt  (in update_profile) + 428  [0x102b1a9b8]  trie_index.zig:425
+            + 3 trie_index.insertAt  (in update_profile) + 468,524  [0x102b1a9e0,0x102b1aa18]  trie_index.zig:438
+            + 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+            + 2 trie_index.insertAt  (in update_profile) + 24  [0x102b1a824]  trie_index.zig:416
+            + 2 trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+            + 1 trie_index.insertAt  (in update_profile) + 584  [0x102b1aa54]  trie_index.zig:459
+            167 update_profile.Bench.updateIndex  (in update_profile) + 144  [0x102b180c0]  update_profile.zig:329
+            + 57 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+            + ! 36 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+            + ! : 36 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112,200,...  [0x18523ebf0,0x18523ec48,...]
+            + ! 8 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 80,204,...  [0x18523efcc,0x18523f048,...]
+            + ! 7 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+            + ! : 7 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44,160,...  [0x18523f914,0x18523f988,...]
+            + ! 4 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 228  [0x18523f9cc]
+            + ! 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18523ee30]
+            + 30 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,348,...  [0x18523cf94,0x18523d098,...]
+            + 26 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 424,288,...  [0x18523e848,0x18523e7c0,...]
+            + 14 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+            + ! 14 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 92,16,...  [0x18523ebdc,0x18523eb90,...]
+            + 11 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0,112,...  [0x18523715c,0x1852371cc,...]
+            + 10 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,324,...  [0x185237958,0x185237a94,...]
+            + 8 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 12,80,...  [0x1852470c8,0x18524710c,...]
+            + 4 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1944  [0x18523f714]
+            + 2 DYLD-STUB$$malloc  (in update_profile) + 4,8  [0x102b1f910,0x102b1f914]
+            + 2 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 688  [0x18523ee30]
+            + 2 heap.c_allocator_impl.alloc  (in update_profile) + 0  [0x102b1ee48]  heap.zig:211
+            + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 260  [0x18523e7a4]
+            +   1 _malloc_ulock_self_owner_value  (in libsystem_malloc.dylib) + 4  [0x18523ef70]
+            14 update_profile.Bench.updateIndex  (in update_profile) + 236  [0x102b1811c]  update_profile.zig:329
+            + 7 hash.wyhash.Wyhash.hash  (in update_profile) + 52  [0x102af56c0]  wyhash.zig:181
+            + 6 hash.wyhash.Wyhash.hash  (in update_profile) + 440,444  [0x102af5844,0x102af5848]  wyhash.zig:195
+            + 1 hash.wyhash.Wyhash.hash  (in update_profile) + 28  [0x102af56a8]  wyhash.zig:178
+            12 update_profile.Bench.updateIndex  (in update_profile) + 124,188,...  [0x102b180ac,0x102b180ec,...]  update_profile.zig:329
+            11 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 816  [0x18523e9d0]
+            10 trie_index.insertAt  (in update_profile) + 1624,1612,...  [0x102b1ae64,0x102b1ae58,...]  trie_index.zig:0
+            5 update_profile.Bench.updateIndex  (in update_profile) + 308  [0x102b18164]  update_profile.zig:330
+
+Total number in stack (recursive counted multiple, when >=5):
+        17       _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18523eb80]
+        14       _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 0  [0x18523f844]
+        13       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x185238118]
+        11       _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 0  [0x18523f8e8]
+        11       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 0  [0x18523e6a0]
+        10       _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 0  [0x185240978]
+        10       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18523ef7c]
+        9       _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x1852409f8]
+        8       _xzm_free  (in libsystem_malloc.dylib) + 352  [0x185238278]
+        7       DYLD-STUB$$free  (in update_profile) + 0  [0x102b1f900]
+        7       __bzero  (in libsystem_platform.dylib) + 0  [0x185425030]
+        7       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0  [0x18523cf3c]
+        7       trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:400
+        7       trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:401
+        7       trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:403
+        6       <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18523715c]
+        6       _free  (in libsystem_malloc.dylib) + 0  [0x185247cd0]
+        6       _platform_memset  (in libsystem_platform.dylib) + 0  [0x185425090]
+        6       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18523f024]
+        6       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18523f0cc]
+        6       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18523e798]
+        6       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18523e7e4]
+        6       trie_index.insertAt  (in update_profile) + 0  [0x102b1a80c]  trie_index.zig:0
+        6       trie_index.insertAt  (in update_profile) + 488  [0x102b1a9f4]  trie_index.zig:438
+        6       trie_index.releaseNode  (in update_profile) + 136  [0x102b1a34c]  trie_index.zig:401
+        5       DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 0  [0x18524f870]
+        5       DYLD-STUB$$malloc  (in update_profile) + 0  [0x102b1f90c]
+        5       _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x1852470bc]
+        5       _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x185237950]
+        5       trie_index.insertAt  (in update_profile) + 0  [0x102b1a80c]  trie_index.zig:461
+        5       trie_index.insertAt  (in update_profile) + 568  [0x102b1aa44]  trie_index.zig:455
+        5       trie_index.releaseNode  (in update_profile) + 0  [0x102b1a2c4]  trie_index.zig:397
+        5       trie_index.releaseNode  (in update_profile) + 268  [0x102b1a3d0]  trie_index.zig:403
+
+Sort by top of stack, same collapsed (when >= 5):
+        trie_index.releaseNode  (in update_profile)        1385
+        trie_index.insertAt  (in update_profile)        1036
+        _xzm_free  (in libsystem_malloc.dylib)        469
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        445
+        _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        156
+        _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib)        95
+        __bzero  (in libsystem_platform.dylib)        93
+        _platform_memset  (in libsystem_platform.dylib)        67
+        _xzm_xzone_malloc  (in libsystem_malloc.dylib)        62
+        _xzm_chunk_list_pop  (in libsystem_malloc.dylib)        60
+        <deduplicated_symbol>  (in libsystem_malloc.dylib)        55
+        _xzm_chunk_list_push  (in libsystem_malloc.dylib)        55
+        _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        52
+        _malloc_zone_malloc  (in libsystem_malloc.dylib)        49
+        _free  (in libsystem_malloc.dylib)        42
+        _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib)        29
+        DYLD-STUB$$free  (in update_profile)        26
+        update_profile.Bench.updateIndex  (in update_profile)        17
+        hash.wyhash.Wyhash.hash  (in update_profile)        14
+        mem.eql__func_23  (in update_profile)        14
+        DYLD-STUB$$malloc  (in update_profile)        11
+        DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib)        9
+
+Binary Images:
+       0x102ad4000 -        0x102b2e0d7 +update_profile (0) <9742692A-1273-3A12-99BF-0A6CDE9DC1C8> /Users/*/update_profile
+       0x184fa8000 -        0x184ffab4b  libobjc.A.dylib (951.7) <40277974-D20C-3EC8-B25C-43AE30D8CC60> /usr/lib/libobjc.A.dylib
+       0x184ffb000 -        0x18502fd58  libdyld.dylib (1387) <634959D0-592E-349C-B549-B91F2FF09858> /usr/lib/system/libdyld.dylib
+       0x185030000 -        0x1850e34ff  dyld (1.0.0 - 1387) <DF42DD9D-AD11-33A7-8849-9AD5DF30A274> /usr/lib/dyld
+       0x1850e4000 -        0x1850e7228  libsystem_blocks.dylib (96) <A712B95E-BCEE-3F12-9F9B-58E6C2060E53> /usr/lib/system/libsystem_blocks.dylib
+       0x1850e8000 -        0x18513c55f  libxpc.dylib (3102.160.5) <40BBE226-77D4-332E-9DA8-F0B5BACFB86D> /usr/lib/system/libxpc.dylib
+       0x18513d000 -        0x18515d9ff  libsystem_trace.dylib (1861.160.4) <E043667E-AD01-3228-837F-A381F32F2B30> /usr/lib/system/libsystem_trace.dylib
+       0x18515e000 -        0x18520c5f7  libcorecrypto.dylib (1922.160.10) <D54389FC-4078-370D-A863-9FEF16E00DFD> /usr/lib/system/libcorecrypto.dylib
+       0x18520d000 -        0x18525d257  libsystem_malloc.dylib (812.160.5) <971CDCFE-4D20-300E-A1D6-EC8672FDD258> /usr/lib/system/libsystem_malloc.dylib
+       0x18525e000 -        0x1852a523f  libdispatch.dylib (1542.160.2) <243E06A0-7BFF-3C3F-8A9B-D7732729B361> /usr/lib/system/libdispatch.dylib
+       0x1852a6000 -        0x1852a8ffb  libsystem_featureflags.dylib (103) <5E7CDBD5-44AB-34C0-A0F5-FC72F6116CDC> /usr/lib/system/libsystem_featureflags.dylib
+       0x1852a9000 -        0x18532a1e7  libsystem_c.dylib (1752.160.4) <FDC4E366-5C14-3A1E-BC35-D933D28CDCF3> /usr/lib/system/libsystem_c.dylib
+       0x18532b000 -        0x1853bbae7  libc++.1.dylib (2100.43) <C6DC2145-7B94-3E01-ADE5-96A6C2D078BC> /usr/lib/libc++.1.dylib
+       0x1853bc000 -        0x1853d675f  libc++abi.dylib (2100.43) <DDE77B06-5E25-380B-85B7-BA1A27D09021> /usr/lib/libc++abi.dylib
+       0x1853d7000 -        0x1854142e7  libsystem_kernel.dylib (12377.161.13) <7CFB3A10-ADB2-32C4-99B5-922A111B3224> /usr/lib/system/libsystem_kernel.dylib
+       0x185415000 -        0x185421b3b  libsystem_pthread.dylib (539.100.4) <12342372-0084-37A5-9EA6-2E4DC940C685> /usr/lib/system/libsystem_pthread.dylib
+       0x185422000 -        0x18542a963  libsystem_platform.dylib (375.120.2) <4C6BD0FE-25F2-38D8-BE5C-24DAC1DEDCFB> /usr/lib/system/libsystem_platform.dylib
+       0x18542b000 -        0x18545a6eb  libsystem_info.dylib (600) <7402662E-F235-3F48-BB65-F64C8CF0F2BB> /usr/lib/system/libsystem_info.dylib
+       0x1893f8000 -        0x189401e5f  libsystem_darwin.dylib (1752.160.4) <A095E4FE-0EE1-34DF-B00A-7D349FBC55E0> /usr/lib/system/libsystem_darwin.dylib
+       0x189863000 -        0x1898751b6  libsystem_notify.dylib (348.160.3) <F9B1BAFF-4D09-3A1F-839B-189C21EB5FBB> /usr/lib/system/libsystem_notify.dylib
+       0x18bb34000 -        0x18bb4ef7b  libsystem_networkextension.dylib (2226.160.6) <01D14A9E-16DC-372C-8AA8-CC7AD39E797F> /usr/lib/system/libsystem_networkextension.dylib
+       0x18bbd1000 -        0x18bbe8fdf  libsystem_asl.dylib (406) <FF57F6FA-F3A1-343D-815D-57B769D31445> /usr/lib/system/libsystem_asl.dylib
+       0x18d78a000 -        0x18d792387  libsystem_symptoms.dylib (2169.160.3) <CE07A0DF-31B6-3528-B7CE-91CAD89AA519> /usr/lib/system/libsystem_symptoms.dylib
+       0x191a2f000 -        0x191a675b7  libsystem_containermanager.dylib (725.160.3) <2E14025A-52C2-361D-8A8F-5DD45825A2C9> /usr/lib/system/libsystem_containermanager.dylib
+       0x192e41000 -        0x192e455d7  libsystem_configuration.dylib (1405.160.3) <A14ED142-2F56-33A6-A23C-EEB8417DC90E> /usr/lib/system/libsystem_configuration.dylib
+       0x192e46000 -        0x192e4c99f  libsystem_sandbox.dylib (2680.160.6) <6592D3CE-38C6-3C08-9EA5-75D64F37993F> /usr/lib/system/libsystem_sandbox.dylib
+       0x1944a1000 -        0x1944a41fb  libquarantine.dylib (196.160.2) <78C5B827-8152-358D-90E9-B02F02A68B17> /usr/lib/system/libquarantine.dylib
+       0x194c40000 -        0x194c46d03  libsystem_coreservices.dylib (191.5.1) <F335DA14-69E8-336E-85A3-11EE239255F0> /usr/lib/system/libsystem_coreservices.dylib
+       0x1951cf000 -        0x19520ca77  libsystem_m.dylib (3312.100.1) <3739A40F-2C17-3503-92D6-098141E56E89> /usr/lib/system/libsystem_m.dylib
+       0x19520e000 -        0x195211527  libmacho.dylib (1387) <3E43AF47-AD89-3BB4-82B9-A9533F4334DF> /usr/lib/system/libmacho.dylib
+       0x19522b000 -        0x1952383a7  libcommonCrypto.dylib (600035) <72D94140-1281-3886-971B-37C810403C03> /usr/lib/system/libcommonCrypto.dylib
+       0x195239000 -        0x195242ca3  libunwind.dylib (2100.2) <B21A1015-83D4-31D8-BA41-88688962D9A6> /usr/lib/system/libunwind.dylib
+       0x19524b000 -        0x195255bef  libcopyfile.dylib (240.160.2.0.1) <58F425CF-7D4F-34FD-9620-706A2A7F8BDC> /usr/lib/system/libcopyfile.dylib
+       0x195256000 -        0x195259987  libcompiler_rt.dylib (103.3) <D60A9B54-A909-3FD5-93B9-3F38BE0A2BE8> /usr/lib/system/libcompiler_rt.dylib
+       0x19525a000 -        0x19525e78b  libsystem_collections.dylib (1752.160.4) <BDA28F78-F479-3C22-B9C7-4ABCB6801592> /usr/lib/system/libsystem_collections.dylib
+       0x19525f000 -        0x1952624cf  libsystem_secinit.dylib (168.100.7) <C85AF062-AA9B-35BB-904C-C055B2C21602> /usr/lib/system/libsystem_secinit.dylib
+       0x195263000 -        0x195265bf7  libremovefile.dylib (85.100.6) <DA9C2B48-7A9C-32EA-888D-6C7AEB5250E6> /usr/lib/system/libremovefile.dylib
+       0x195266000 -        0x195266f27  libkeymgr.dylib (31) <18EFA1CE-C535-3EAC-BC2C-7955593B7382> /usr/lib/system/libkeymgr.dylib
+       0x195267000 -        0x19526fe37  libsystem_dnssd.dylib (2881.160.4) <2C4C3043-008E-3BD8-BC29-AB9AD235DBA9> /usr/lib/system/libsystem_dnssd.dylib
+       0x195270000 -        0x19527509b  libcache.dylib (95) <EA7C2E0B-52BF-3D45-9A33-38F54A535452> /usr/lib/system/libcache.dylib
+       0x195276000 -        0x195277ce3  libSystem.B.dylib (1356) <4CC4CAD6-45A6-361E-9343-DE636A0B5C02> /usr/lib/libSystem.B.dylib
+       0x28921f000 -        0x289226349  libRosetta.dylib (367.9) <F41D814B-FE1F-311A-A778-5F0699628188> /usr/lib/libRosetta.dylib
+       0x28ae32000 -        0x28ae35a4b  libsystem_darwindirectory.dylib (122) <6C03D78B-BFAB-3C7A-B713-50881791EE08> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28ae36000 -        0x28ae4039b  libsystem_eligibility.dylib (319.160.17) <A279E124-8499-3FFC-A788-655070028F97> /usr/lib/system/libsystem_eligibility.dylib
+       0x28ae41000 -        0x28ae4888b  libsystem_sanitizers.dylib (26.1) <C92FAEE5-DAED-3340-96B3-0C42B005ADF9> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28ae49000 -        0x28ae49bb7  libsystem_trial.dylib (474.2.18.2) <2FF186A6-F448-38CD-9A30-8B5B1AEFCA10> /usr/lib/system/libsystem_trial.dylib
