@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="ramusDB">
+  <title>ramusDB</title>
+  
+  <g fill="#0A0A0A" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" >
+    <path fill="none" d="M11 32 L29 17 M11 32 L29 47 M29 17 L53 6 M29 17 L53 26 M29 47 L53 38 M29 47 L53 58"/>
+    <circle cx="11" cy="32" r="4.5" stroke="none"/>
+    <circle cx="29" cy="17" r="4.5" stroke="none"/>
+    <circle cx="29" cy="47" r="4.5" stroke="none"/>
+    <circle cx="53" cy="6" r="4.5" stroke="none"/>
+    <circle cx="53" cy="26" r="4.5" stroke="none"/>
+    <circle cx="53" cy="38" r="4.5" stroke="none"/>
+    <circle cx="53" cy="58" r="4.5" stroke="none"/>
+  </g>
+</svg>
