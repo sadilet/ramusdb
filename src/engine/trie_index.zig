@@ -117,7 +117,12 @@ pub const Stats = struct {
 /// Levels 0..12 are tables; level 13 means "hash exhausted": a bucket.
 const bucket_level = 13;
 
-const node_align: Alignment = .of(Node);
+/// A table is a header followed by `Slot`s, which are reached through an aligned
+/// pointer, so the allocation must be aligned for `Slot`, not just for the header. (`.of(Node)`
+/// is only 4: it worked because libc and the debug allocator round sizes up, and fails
+/// on an allocator that honors only the requested alignment, e.g. an arena.)
+const node_align: Alignment = .of(Slot);
+/// An entry is a header and bytes; 4 is enough, and bit 0 of its address is the tag.
 const entry_align: Alignment = .of(Entry);
 
 /// Header of a table or bucket; the slots follow it in the same allocation.
