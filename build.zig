@@ -48,12 +48,56 @@ pub fn build(b: *std.Build) void {
     const bench_step = b.step("bench", "Run the time and memory benchmark");
     bench_step.dependOn(&b.addRunArtifact(bench).step);
 
-    // All tests are reachable from src/main.zig (see its `test` block).
-    const unit_tests = b.addTest(.{ .root_module = root_module });
+    // Ownership verification (src/tests/ownership_test.zig) is configured here: tier,
+    // seed and size are compiled in as the `verify_options` module (see docs/TESTING.md).
+    const verify_options = b.addOptions();
+    verify_options.addOption(VerifyTier, "tier", b.option(
+        VerifyTier,
+        "tier",
+        "Ownership verification tier: quick (default), regular or stress",
+    ) orelse .quick);
+    verify_options.addOption(?u64, "seed", b.option(
+        u64,
+        "seed",
+        "Ownership verification: run only this seed (a failure prints the seed to use)",
+    ));
+    verify_options.addOption(?usize, "ops", b.option(
+        usize,
+        "ops",
+        "Ownership verification: operations per run (overrides the tier)",
+    ));
+    verify_options.addOption(?usize, "check-every", b.option(
+        usize,
+        "check-every",
+        "Ownership verification: full check every N operations (1 pinpoints a failing step)",
+    ));
+    verify_options.addOption(bool, "fuzz-log", b.option(
+        bool,
+        "fuzz-log",
+        "Ownership verification: print one summary line per run",
+    ) orelse false);
+
+    // All tests are reachable from src/main.zig (see its `test` block). The test module
+    // is separate from the executables' so that changing verification options does not
+    // rebuild them.
+    const test_module = createModule(b, "src/main.zig", target, optimize);
+    test_module.addOptions("verify_options", verify_options);
+    const unit_tests = b.addTest(.{ .root_module = test_module });
     const run_unit_tests = b.addRunArtifact(unit_tests);
     const test_step = b.step("test", "Run all tests");
     test_step.dependOn(&run_unit_tests.step);
+
+    // Only the ownership verification, for the heavier tiers:
+    // `zig build test-ownership -Dtier=regular`.
+    const ownership_module = createModule(b, "src/ownership_tests.zig", target, optimize);
+    ownership_module.addOptions("verify_options", verify_options);
+    const ownership_tests = b.addTest(.{ .root_module = ownership_module });
+    const run_ownership_tests = b.addRunArtifact(ownership_tests);
+    const ownership_step = b.step("test-ownership", "Run only the ownership verification tests (see -Dtier)");
+    ownership_step.dependOn(&run_ownership_tests.step);
 }
+
+const VerifyTier = enum { quick, regular, stress };
 
 fn createModule(
     b: *std.Build,

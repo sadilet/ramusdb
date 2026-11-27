@@ -70,5 +70,6 @@ Plain key-value operations on a single branch (`main`), same C load generator fo
 
 - [`docs/SERVER.md`](docs/SERVER.md): commands, RESP support, production build, architecture of the server.
 - [`docs/MEMORY.md`](docs/MEMORY.md): how the index and branches own and free memory.
+- [`docs/TESTING.md`](docs/TESTING.md): test tiers, ownership verification, randomized branch-isolation fuzz, mutation survey.
 - [`bench/README.md`](bench/README.md): benchmark suite, methodology and results.
 - [`LIMITATIONS.md`](LIMITATIONS.md): known limitations, bugs and assumptions.

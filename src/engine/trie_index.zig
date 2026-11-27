@@ -1266,3 +1266,187 @@ pub fn checkRefcounts(self: *const TrieIndex, roots: []const Root) CheckError!vo
     }
     if (reachable != self.stats.liveBytes()) return error.LiveBytesMismatch;
 }
+
+// --- structural digests and integrity (test and debug utilities) -------------------
+//
+// Nothing in the engine calls these: they exist so tests can prove that a version was
+// not touched (`physicalDigest`), that a version has exactly the shape a tree built
+// from scratch would have (`shapeDigest`), and that the trie obeys its own invariants
+// (`checkStructure`). None of them allocates or modifies anything, and none of them is
+// compiled into a build that does not call it.
+
+/// 64-bit digest of the *logical and structural* content of `root`: the length, the
+/// bitmap of every table, the position of every entry and every key and value byte.
+/// It does not depend on addresses or reference counts, and it does not depend on the
+/// order of the slots of a hash-exhaustion bucket (a bucket is a set: that order
+/// depends on the insertion history, the contents do not).
+///
+/// Because the shape of the trie is canonical, two roots built with the same hash
+/// function and seed hold the same keys and values if and only if their digests are
+/// equal (up to hash collisions of the digest itself), whatever the history of
+/// inserts, deletes, forks and in-place edits that produced them.
+pub fn shapeDigest(root: Root) u64 {
+    var w = std.hash.Wyhash.init(0x5348_4150);
+    digestU64(&w, root.len);
+    if (root.node) |node| digestU64(&w, shapeNode(node, 0)) else digestU64(&w, 0);
+    return w.final();
+}
+
+fn digestU64(w: *std.hash.Wyhash, v: u64) void {
+    w.update(std.mem.asBytes(&v));
+}
+
+/// Digest of one entry's key and value (lengths included, so the split is unambiguous).
+fn entryContentDigest(e: *const Entry) u64 {
+    var w = std.hash.Wyhash.init(0x454e_5452);
+    digestU64(&w, e.key_len);
+    w.update(e.key());
+    digestU64(&w, e.value_len);
+    w.update(e.value());
+    return w.final();
+}
+
+fn shapeNode(node: *const Node, level: u32) u64 {
+    var w = std.hash.Wyhash.init(0x4e4f_4445 + level);
+    const n = node.slotCount(level);
+    // `slots` takes a mutable node; reading through it changes nothing.
+    const slots = @constCast(node).slots(n);
+    if (level >= bucket_level) {
+        // A set of entries: combine with an order-independent sum.
+        var sum: u64 = 0;
+        for (slots) |slot| sum +%= entryContentDigest(slot.entry());
+        digestU64(&w, n);
+        digestU64(&w, sum);
+        return w.final();
+    }
+    digestU64(&w, node.bits);
+    for (slots) |slot| {
+        if (slot.isEntry()) {
+            digestU64(&w, 1);
+            digestU64(&w, entryContentDigest(slot.entry()));
+        } else {
+            digestU64(&w, 2);
+            digestU64(&w, shapeNode(slot.node(), level + 1));
+        }
+    }
+    return w.final();
+}
+
+/// 64-bit digest of the *physical* state reachable from `root`: the address and the
+/// bitmap of every table, every slot exactly as stored (including the order of bucket
+/// entries and which allocation each slot points at) and the bytes of every entry.
+/// Reference counts are left out on purpose: a version that nobody writes to may
+/// legitimately see them change when another branch forks from it or copies a path
+/// next to it.
+///
+/// This is the witness for "this version must not change": if the digest of a version
+/// that no branch has written to differs from the one recorded earlier, some write
+/// reached memory it did not exclusively own, even when every `get` still looks right.
+pub fn physicalDigest(root: Root) u64 {
+    var w = std.hash.Wyhash.init(0x5048_5953);
+    digestU64(&w, root.len);
+    if (root.node) |node| {
+        digestU64(&w, @intFromPtr(node));
+        digestU64(&w, physicalNode(node, 0));
+    } else {
+        digestU64(&w, 0);
+    }
+    return w.final();
+}
+
+fn physicalNode(node: *const Node, level: u32) u64 {
+    var w = std.hash.Wyhash.init(0x5048_4e44 + level);
+    const n = node.slotCount(level);
+    digestU64(&w, @intFromPtr(node));
+    digestU64(&w, node.bits);
+    for (@constCast(node).slots(n)) |slot| {
+        digestU64(&w, slot.raw);
+        if (slot.isEntry()) {
+            digestU64(&w, entryContentDigest(slot.entry()));
+        } else {
+            digestU64(&w, physicalNode(slot.node(), level + 1));
+        }
+    }
+    return w.final();
+}
+
+pub const StructureError = error{
+    /// `root.len` differs from the number of entries found.
+    LenMismatch,
+    /// A table with no slots, or a table whose bitmap uses bits that level cannot have.
+    BadTable,
+    /// A non-root table whose only slot is an entry: canonical form moves such an
+    /// entry up into the parent.
+    UncollapsedTable,
+    /// An entry whose key hashes to a different position than the one it is stored at.
+    MisplacedEntry,
+    /// A bucket with fewer than two entries, or with entries of different hashes or
+    /// with the same key twice.
+    BadBucket,
+    /// A reference count of zero on a reachable table or entry.
+    DeadNodeReachable,
+};
+
+/// Checks the invariants the persistent and the in-place code both promise to keep,
+/// by walking `root` and re-hashing every key:
+///   * every entry sits where its hash leads (fragment by fragment, level by level);
+///   * no table is empty, and none but the root is a lone entry (canonical form);
+///   * a bucket has at least two entries, all with the same full hash and distinct keys;
+///   * `root.len` equals the number of entries;
+///   * nothing reachable has a zero reference count.
+/// Together with `checkRefcounts` this covers the structure; `shapeDigest` against a
+/// freshly built tree then covers the contents. Does not allocate.
+pub fn checkStructure(self: *const TrieIndex, root: Root) StructureError!void {
+    var count: usize = 0;
+    if (root.node) |node| try self.checkNode(node, 0, 0, &count);
+    if (count != root.len) return error.LenMismatch;
+}
+
+/// `prefix` holds the hash fragments chosen on the way down (levels below `level`).
+fn checkNode(self: *const TrieIndex, node: *const Node, level: u32, prefix: u64, count: *usize) StructureError!void {
+    if (node.refs == 0) return error.DeadNodeReachable;
+    const n = node.slotCount(level);
+    if (n == 0) return error.BadTable;
+    const slots = @constCast(node).slots(n);
+
+    if (level >= bucket_level) {
+        if (n < 2) return error.BadBucket;
+        for (slots, 0..) |slot, i| {
+            if (!slot.isEntry()) return error.BadBucket;
+            const e = slot.entry();
+            if (e.refs == 0) return error.DeadNodeReachable;
+            if (self.hash_fn(self.seed, e.key()) != prefix) return error.BadBucket;
+            for (slots[0..i]) |earlier| {
+                if (std.mem.eql(u8, earlier.entry().key(), e.key())) return error.BadBucket;
+            }
+        }
+        count.* += n;
+        return;
+    }
+
+    // Level 12 has only 4 hash bits left, so only the first 16 positions exist there.
+    if (level == bucket_level - 1 and node.bits >> 16 != 0) return error.BadTable;
+    if (level > 0 and n == 1 and slots[0].isEntry()) return error.UncollapsedTable;
+
+    var bits = node.bits;
+    var pos: usize = 0;
+    while (bits != 0) : (pos += 1) {
+        const frag = @ctz(bits);
+        bits &= bits - 1;
+        const here = prefix | (@as(u64, frag) << @intCast(level * 5));
+        const slot = slots[pos];
+        if (slot.isEntry()) {
+            const e = slot.entry();
+            if (e.refs == 0) return error.DeadNodeReachable;
+            const h = self.hash_fn(self.seed, e.key());
+            // The hash bits consumed up to and including this level (level 12 is the last
+            // one and ends exactly at bit 64).
+            const used = (level + 1) * 5;
+            const mask: u64 = if (used >= 64) std.math.maxInt(u64) else (@as(u64, 1) << @intCast(used)) - 1;
+            if (h & mask != here) return error.MisplacedEntry;
+            count.* += 1;
+        } else {
+            try self.checkNode(slot.node(), level + 1, here, count);
+        }
+    }
+}
