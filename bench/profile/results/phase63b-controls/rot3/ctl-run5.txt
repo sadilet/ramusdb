@@ -1,0 +1,21 @@
+# optimize=fast link_libc=true init.gpa is SmpAllocator=false
+# sizes: Node header 8 B, Slot 8 B, Entry header 12 B
+# set_profile timing n=1000000 batch=100000 reps=10 (rep 0 discarded) optimize=fast allocator=libc
+# keys=16B values=64B; each batch inserts fresh ids (never reused in this process); tree restored to n keys after each batch
+
+  growth from empty (Engine.set of ids 0..n, one pass; includes every table growth):
+    ids [       0,     100)    226.7 ns/insert  allocs 2.02 frees 0.69 bytes 157
+    ids [     100,    1000)     87.7 ns/insert  allocs 2.01 frees 0.70 bytes 165
+    ids [    1000,   10000)     79.4 ns/insert  allocs 2.01 frees 0.78 bytes 149
+    ids [   10000,  100000)    109.1 ns/insert  allocs 2.01 frees 0.68 bytes 158
+    ids [  100000, 1000000)    216.6 ns/insert  allocs 2.01 frees 0.70 bytes 166
+  GET existing (Engine.get)                                   97.6 ns/op (min 65.1, max 170.2)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  GET miss, fresh key (traversal only)                        52.0 ns/op (min 34.6, max 68.5)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  UPDATE existing (Engine.set, exclusive, in place)          184.0 ns/op (min 144.0, max 239.2)  allocs 1.000  frees 1.000  bytes 92.0  freed 92.0
+  UPDATE existing, Index.tryUpdateInPlace (old walk, A/B)    116.8 ns/op (min 102.7, max 137.6)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  UPDATE existing, Index.trySetInPlace (combined walk, A/B)   128.1 ns/op (min 107.4, max 154.3)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  INSERT new key, exclusive (Engine.set)                     149.8 ns/op (min 143.5, max 158.7)  allocs 2.012  frees 0.613  bytes 173.6  freed 67.2  inplace_inserts 1000000 inplace_updates 0 fallbacks 0
+  INSERT new key, persistent (Index.set + release old)       699.8 ns/op (min 668.4, max 987.9)  allocs 5.663  frees 4.264  bytes 1075.3  freed 968.9
+  SPLIT: Index.set only (old roots kept alive)               471.9 ns/op (min 448.3, max 589.1)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  SPLIT: release of the superseded roots                     494.6 ns/op (min 472.4, max 691.9)  allocs 0.000  frees 0.000  bytes 0.0  freed 0.0
+  INSERT new key, in place (Index.tryInsertInPlace, exclusive root)   178.3 ns/op (min 162.6, max 289.0)  allocs 2.012  frees 0.613  bytes 173.6  freed 67.2

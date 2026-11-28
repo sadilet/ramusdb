@@ -10,6 +10,8 @@ Two levels of measurement:
 |---|---|---|
 | server (TCP) | `server_bench.py` | one `ramusdb-server` build (or several) and Redis under `rbench`, P=16, 1 and 8 clients |
 | index / engine (in process) | `index_bench.sh` + `harness/*.zig` | ns per operation and allocations per operation, no network |
+| branches (in process) | `branch_bench.sh` + `harness/branch_profile.zig` | fork cost, writes after a fork, recovery of in-place mutation, memory per branch, discarding (Phase 6.2, `reports/BRANCH_REPORT.md`) |
+| COW write cost (in process) | `cow_bench.sh` + `harness/cow_profile.zig` | exact per-write counts of a shared-path write, timing by path class, and the shared-suffix experiment; runs on generated copies of `trie_index.zig` (Phase 6.3, `reports/COW_REPORT.md`) |
 
 The server level is what the README numbers come from. The index level explains them.
 
@@ -62,16 +64,47 @@ python3 bench/profile/tools/sample_analyze.py split FILE engine.set engine.del
 python3 bench/profile/tools/sample_analyze.py threads FILE        # also: alloc-free, lines
 ```
 
+Branch economics (Phase 6.2): fork cost, post-fork writes uniform and Zipf, memory, many branches, discard:
+
+```sh
+bench/profile/branch_bench.sh build
+bench/profile/branch_bench.sh all bench/profile/results/branch/run3        # about 2.5 minutes, 1M keys
+python3 bench/profile/summarize_branch.py bench/profile/results/branch/run3
+bench/profile/branch_bench.sh run diverge --n 1m --dists zipf --arms base,fork,drop --reps 3   # one question
+```
+
+The harness uses only `Stats` and `census` from production, plus a counting allocator of its own; timing
+and memory are separate passes (see `reports/BRANCH_REPORT.md`, "How far to trust the numbers").
+
+COW write cost (Phase 6.3): what a write on a shared path does, and an experiment that avoids copying the exclusively owned part of the path (experiment copies only, production is not modified):
+
+```sh
+bench/profile/cow_bench.sh build                       # generates bench/build/profile/trie_index_cow_{count,time}.zig and compiles
+bench/profile/cow_bench.sh run selftest --ops 200k     # differential fuzz of the experiment against the production fallback
+bench/profile/cow_bench.sh all bench/profile/results/cow/run3          # about 5 minutes, 1M keys
+python3 bench/profile/summarize_cow.py bench/profile/results/cow/run3/time.txt
+python3 bench/profile/fit_cow_cost.py bench/profile/results/cow/run3/counts.txt bench/profile/results/cow/run3/time.txt
+python3 bench/profile/model_fanout.py                  # path size of a 2^b-way trie (model, not an implementation)
+```
+
 ## Layout
 
 ```
 server_bench.py        server-level A/B/Redis runs (build / run / summary)
 index_bench.sh         harness build / run / ab / matrix / move-matrix
+branch_bench.sh        branch-economics harness: build / run / all (Phase 6.2)
+summarize_branch.py    tables from branch_bench.sh output
+cow_bench.sh           COW-cost harness: build / run / all (Phase 6.3)
+summarize_cow.py       medians and spreads of the cow_profile `time` records
+compare_branch_ab.py   before/after tables of two sets of branch_bench.sh all runs (Phase 6.3b: `base=<dirs> new=<dirs>`)
+rot_compare.py         per-run listing of rotation experiments (set_profile binaries), shows bimodal results (Phase 6.3b)
+fit_cow_cost.py        least-squares ns per slot copied from the counts and timings
+model_fanout.py        path size of a 2^b-way hash trie over random hashes (model)
 summarize_index.py     medians and spreads of index-<variant>-<n>-run<k>.txt files
-harness/               set_profile.zig, del_profile.zig, update_profile.zig and the generators of the
-                       instrumented copies of trie_index.zig (make_*.py)
+harness/               set_profile.zig, del_profile.zig, update_profile.zig, branch_profile.zig, cow_profile.zig
+                       and the generators of the instrumented / experiment copies of trie_index.zig (make_*.py)
 tools/                 server_sample.py (sample a live server), sample_analyze.py (read the samples)
-reports/               UPDATE_REPORT.md, DEL_REPORT.md, SET_REPORT.md: the investigations (history)
+reports/               UPDATE_REPORT.md, DEL_REPORT.md, SET_REPORT.md: the investigations (history); BRANCH_REPORT.md (Phase 6.2), COW_REPORT.md (Phase 6.3)
 results/               raw outputs, see below
 ```
 
@@ -90,6 +123,11 @@ names differ between studies (`server-grow-1m-base-c1-r1.json`, `grow-1m-base-c1
 | `results/del/investigation/` | the DEL investigation before the change: index runs, Ramus vs Redis, one profile |
 | `results/update/inplace-ab/` | in-place UPDATE before/after: `server-{baseline,opt}-c{1,8}-p16.json` (single runs, 100,000 keys), index runs `index-{baseline,opt}-*.txt` |
 | `results/update/investigation/` | the UPDATE investigation (Ramus vs Redis, samples, timings) |
+| `results/branch/run1/`, `run2/` | Phase 6.2: raw `R ...` records of every mode (`fork`, `diverge`, `insert`, `branches`, `branches-parent`, `discard-dev`, `discard-main`), `env.txt`, `summary.md`; `run1` is the reported run, `run2` a repeat |
+| `results/branch/phase63b/` | Phase 6.3b, integrated `Engine.set`: `new1`, `base1`, `base2`, `new2` (full `branch_bench.sh all` runs, order new, base, base, new; `run_final.sh`), `compare.md` (`compare_branch_ab.py`), `mutation_survey.py` and `.txt`. `results/branch/phase63b-inl-variant/` is the same set for the first version without `noinline` (kept as a record) |
+| `results/{update,set,del}/phase63b-ab/` | Phase 6.3b: `index_bench.sh ab`, 7 runs, 100k and 1M keys, base vs integrated (`summarize_index.py <dir> base new`) |
+| `results/phase63b-controls/` | Phase 6.3b: the first (inlined) version's `ab` runs and the control experiments `rot3` (base, inlined, control with the suffix call unreachable) and `rot4` (base, `noinline`, inlined); scripts `rot3.sh`, `rot4.sh`; read with `rot_compare.py` |
+| `results/cow/` | Phase 6.3: `counts.txt` (exact per-write counts, `R path`, `R audit`), `counts_insert.txt`, `time.txt` (6 variants, 6 stages, uniform and Zipf), `time_insert.txt`, `time_smp.txt`, `time_full1m.txt`, `bykt.txt`, `selftest.txt`, `env.txt`. Produced by the commands of `cow_bench.sh all`, run one by one into this directory |
 | `results/validation/` | short runs made with the consolidated tools after the cleanup (3 reps) |
 | `results/runs/` | default output of `server_bench.py run` and `tools/server_sample.py` |
 

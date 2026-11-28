@@ -1,0 +1,14 @@
+# Manual mutation survey of the shared-suffix SET, final code (Phase 6.3b).
+# `python3 bench/profile/results/branch/phase63b/mutation_survey.py [M<n> ...]`; `zig build test -Doptimize=ReleaseSafe`, 267 tests.
+# M1-M5 and M7-M9 come from one full run; M6 was invalid in that run (`p` became an unused capture, a compile
+# error, so the tests did not see it), was corrected (`_ = p;`) and re-run alone. The source file was restored
+# after every run and checked to be identical to the final version.
+M1 skip releaseNode(shared)                                    CAUGHT (suite failed, 208/267 passed)
+M2 release the shared table twice                              CAUGHT (suite failed, 208/267 passed)
+M3 root.len not updated on an insert                           CAUGHT (suite failed, 240/267 passed)
+M4 always report .updated                                      CAUGHT (suite failed, 261/267 passed)
+M5 no errdefer freeEntry (leak on failure)                     CAUGHT (suite failed, 261/267 passed)
+M6 parent slot not written (suffix replaces the root)          CAUGHT (suite failed, 228/267 passed)
+M7 walk treats refs == 2 as exclusive                          CAUGHT (suite failed, 210/267 passed)
+M8 suffix_writes counter not incremented                       CAUGHT (suite failed, 258/267 passed)
+M9 the shared table is released before the suffix is built     CAUGHT (suite failed, 208/267 passed)

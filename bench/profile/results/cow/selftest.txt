@@ -1,0 +1,8 @@
+# RamusDB COW investigation harness: optimize=fast libc=true key=16B value=64B
+R selftest ok ops=200000 keyspace=3000 low_entropy_hash=false sets=124255 suffix_hits=103185 base_fallbacks=115679 exp_fallbacks=115679 base_allocs=531798 exp_allocs=406745 leak_free=true
+R selftest ok ops=200000 keyspace=3000 low_entropy_hash=true sets=123896 suffix_hits=102624 base_fallbacks=115079 exp_fallbacks=115079 base_allocs=1831822 exp_allocs=1707483 leak_free=true
+R selftest ok ops=200000 keyspace=300 low_entropy_hash=false sets=124182 suffix_hits=83890 base_fallbacks=96151 exp_fallbacks=96151 base_allocs=393659 exp_allocs=305345 leak_free=true
+R selftest ok ops=200000 keyspace=300 low_entropy_hash=true sets=123606 suffix_hits=83781 base_fallbacks=96106 exp_fallbacks=96106 base_allocs=680266 exp_allocs=592193 leak_free=true
+R selftest ok ops=200000 keyspace=40000 low_entropy_hash=false sets=123691 suffix_hits=105628 base_fallbacks=119401 exp_fallbacks=119401 base_allocs=542281 exp_allocs=413524 leak_free=true
+R selftest ok ops=50000 keyspace=3000 low_entropy_hash=false sets=31080 suffix_hits=24357 base_fallbacks=27577 exp_fallbacks=27577 base_allocs=122780 exp_allocs=94201 leak_free=true
+R selftest ok ops=50000 keyspace=3000 low_entropy_hash=true sets=31092 suffix_hits=24562 base_fallbacks=27757 exp_fallbacks=27757 base_allocs=399902 exp_allocs=371064 leak_free=true

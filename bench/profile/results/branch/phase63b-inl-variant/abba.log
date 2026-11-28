@@ -1,0 +1,33 @@
+### new1 (new) Sat Nov 28 02:07:34 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/new1
+### base1 (base) Sat Nov 28 02:09:50 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/base1
+### base2 (base) Sat Nov 28 02:12:18 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/base2
+### new2 (new) Sat Nov 28 02:14:55 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/new2
+### ALL DONE Sat Nov 28 02:17:19 EET 2026

@@ -1,0 +1,39 @@
+### new1 (new) Sat Nov 28 03:26:47 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/new1
+### base1 (base) Sat Nov 28 03:29:03 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/base1
+### base2 (base) Sat Nov 28 03:31:26 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/base2
+### new2 (new) Sat Nov 28 03:33:54 EET 2026
+== fork
+== diverge
+== insert
+== branches (children first)
+== branches (parent first)
+== discard
+done: python3 bench/profile/summarize_branch.py bench/profile/results/branch/phase63b/new2
+### index ab update Sat Nov 28 03:36:15 EET 2026
+done: python3 bench/profile/summarize_index.py bench/profile/results/update/phase63b-ab base new
+### index ab set Sat Nov 28 03:38:27 EET 2026
+done: python3 bench/profile/summarize_index.py bench/profile/results/set/phase63b-ab base new
+### index ab del Sat Nov 28 03:42:10 EET 2026
+done: python3 bench/profile/summarize_index.py bench/profile/results/del/phase63b-ab base new
+### ALL DONE Sat Nov 28 03:43:52 EET 2026
