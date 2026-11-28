@@ -5,6 +5,8 @@
 
 **RamusDB is an experimental in-memory key-value database, written in Zig, built around cheap, independently writable branches.** Fork your data like a git branch in nanoseconds, change each copy independently, and connect with `redis-cli`. You pay only for the memory as branches diverge.
 
+**Questions, bugs: [join the Discord](https://discord.gg/MBcJMvvfw).**
+
 ## Branches
 
 `BRANCH dev` creates a branch without copying any data. Both branches point at the same root; a write copies only the path it touches.
