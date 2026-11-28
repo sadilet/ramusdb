@@ -1,6 +1,6 @@
 # Testing
 
-Two layers: the **everyday suite** (`zig build test`, 253 tests) and the **ownership
+Two layers: the **everyday suite** (`zig build test`, 267 tests) and the **ownership
 verification** (`zig build test-ownership`, 12 tests, three tiers) that checks the persistent HAMT,
 reference counting, copy-on-write and in-place mutation against a reference model.
 
@@ -85,7 +85,14 @@ is replayed with the n-th allocation failing, for every n); the **scripted froze
 
 Coverage is asserted for runs of 1,500+ operations: in-place update, insert and delete, both
 fallbacks, branch/delete/freeze, witness checks, oracle builds and at least one induced failure
-all happened.
+all happened (and, except for the collide-all hash, at least one shared-suffix write).
+
+`suffix_set_test.zig` (14 tests, in the everyday suite) covers `Index.setConsuming`, the engine's SET: exact
+allocation accounting and which objects stay in place for every structural case below a shared table (update,
+free slot, split, bucket append, update in a bucket) and for a shared root, the other owner's version bit for bit
+(`physicalDigest`), failure at every allocation point of every case, regained exclusivity, differential runs
+against the persistent `set` + `release` with several hash functions including forced collisions, and an
+engine-level fork scenario.
 
 ## Allocator-failure coverage and limits
 

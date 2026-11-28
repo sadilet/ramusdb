@@ -659,6 +659,10 @@ const Fuzzer = struct {
         try testing.expect(s.in_place_inserts > 0);
         try testing.expect(s.in_place_deletes > 0);
         try testing.expect(s.in_place_fallbacks > 0);
+        // The shared-suffix path of `Engine.set`. With one hash for every key the tree is a single
+        // chain: a write that is not in place copies all of it, so an exclusive table never sits
+        // above a shared one and this path cannot occur.
+        if (!std.mem.eql(u8, f.config.name, "collide-all")) try testing.expect(s.suffix_writes > 0);
         try testing.expect(s.in_place_delete_fallbacks > 0);
         try testing.expect(c.branches > 0 and c.delbranches > 0 and c.freezes > 0);
         try testing.expect(c.witness_checks > 0 and c.oracle_builds > 0);
@@ -1016,6 +1020,7 @@ fn runScenario(config: HashConfig, n_keys: usize) !void {
     try testing.expect(st.in_place_inserts > stats0.in_place_inserts);
     try testing.expect(st.in_place_deletes > stats0.in_place_deletes);
     try testing.expect(st.in_place_fallbacks > stats0.in_place_fallbacks);
+    if (!std.mem.eql(u8, config.name, "collide-all")) try testing.expect(st.suffix_writes > stats0.suffix_writes); // see assertCoverage
     try testing.expect(st.in_place_delete_fallbacks > stats0.in_place_delete_fallbacks);
 }
 

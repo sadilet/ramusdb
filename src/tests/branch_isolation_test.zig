@@ -324,12 +324,15 @@ test "divergence costs a path per write, not a dataset per write" {
     const allocated = engine.index.stats.alloc_bytes - before.alloc_bytes;
     const held_growth = engine.index.stats.liveBytes() - before.liveBytes();
 
-    // Each write allocates one path: measured about 1 KB. The bound is per write, so
-    // it does not depend on the dataset size. Unlike the arena-based predecessor the
-    // superseded paths are freed again (the branch is the only owner of the paths it
-    // has already copied), so what stays held is less than what was allocated.
-    try testing.expect(allocated <= writes * 2048);
-    try testing.expect(held_growth < allocated);
+    // Each write allocates the shared suffix of one path (the tables from the first one
+    // that `main` also holds, down) and an entry: about 180 B here, 1 KB before the
+    // exclusive prefix stopped being copied. The bound is per write, so it does not
+    // depend on the dataset size. Nothing is superseded and freed any more (everything
+    // the writes replaced is still held by `main`, and the exclusive tables above are
+    // changed in place), so what stays held equals what was allocated; `checkIndex`
+    // below proves the live bytes are exactly what is reachable.
+    try testing.expect(allocated <= writes * 1024);
+    try testing.expect(held_growth <= allocated);
     try expectFilled(&engine, main, keys);
     try engine.checkIndex();
 }

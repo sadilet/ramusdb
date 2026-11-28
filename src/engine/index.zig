@@ -17,7 +17,13 @@
 //!       Consuming write for a uniquely owned path (see trie_index.zig): replaces an
 //!       existing key (.updated) or adds a new one (.inserted) in a single walk, and
 //!       updates the caller's `Root`. `tryInsertInPlace` is the insert-only variant
-//!       (.exists for a present key). The engine tries `trySetInPlace` before `set`.
+//!       (.exists for a present key).
+//!   setConsuming(*root, key, value) !SetInPlaceResult
+//!       The engine's SET: like `trySetInPlace` but never `.ineligible`. Exclusively
+//!       owned tables on the walked path are changed in place; the first shared table
+//!       and everything below it is path-copied (see trie_index.zig). Updates the
+//!       caller's `Root`; the caller keeps its one reference. On OutOfMemory nothing
+//!       changes.
 //!   delete(root, key) !Root      (owned reference; the same version if key is absent)
 //!   tryDeleteInPlace(*root, key) !DeleteInPlaceResult
 //!       Consuming removal for a uniquely owned path (see trie_index.zig); it updates

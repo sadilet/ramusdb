@@ -35,7 +35,9 @@
 //! Reads touch no counters. A path-copying write on a path of depth d allocates d
 //! tables, copies their slots and does one reference-count increment per copied slot
 //! (up to 32 per level, on memory that may be cold); `release` of the old version does
-//! the matching decrements. An exclusive existing-key update via `tryUpdateInPlace`
+//! the matching decrements. `setConsuming` (the engine's SET) avoids that for the part of the
+//! path the writer owns exclusively: only the tables from the first shared one downward are
+//! copied. An exclusive existing-key update via `tryUpdateInPlace`
 //! allocates only the new entry. An exclusive delete via `tryDeleteInPlace` allocates at
 //! most one table (none when a table collapses into its parent) and touches no sibling
 //! reference count. An exclusive insert of a new key via `trySetInPlace` /
@@ -97,6 +99,11 @@ pub const Stats = struct {
     in_place_delete_fallbacks: usize = 0,
     /// Successful in-place insertions of a new key (see `trySetInPlace`).
     in_place_inserts: usize = 0,
+    /// Writes of `setConsuming` that mutated an exclusively owned prefix of the path in
+    /// place and path-copied only the shared suffix below it. Every such write is also
+    /// counted in `in_place_fallbacks` (it was not fully in place); the writes whose root
+    /// table was itself shared are in `in_place_fallbacks` only.
+    suffix_writes: usize = 0,
 
     pub fn liveBytes(s: Stats) usize {
         return s.alloc_bytes - s.freed_bytes;
@@ -638,12 +645,33 @@ pub fn tryInsertInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: [
 /// Consuming, ownership-aware write of `key`: replaces the entry of an existing key
 /// (`.updated`, exactly what `tryUpdateInPlace` does) or adds a new key (`.inserted`).
 /// One walk decides which, so a new key does not pay for a failed update probe first.
-/// This is what `Engine.set` calls. Everything else is described at `setInPlace`.
+/// `Engine.set` calls `setConsuming`, which does the same walk but does not stop at a shared
+/// table. Everything else is described at `setInPlace`.
 pub fn trySetInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8) Allocator.Error!SetInPlaceResult {
     return self.setInPlace(root, key, value, .upsert);
 }
 
-const SetMode = enum { insert_only, upsert };
+/// Consuming, ownership-aware write of `key` that never reports `.ineligible`: the
+/// engine's SET. Like `trySetInPlace`, one walk and one hash decide everything, and a
+/// path that the caller owns exclusively is changed in place exactly as there. The
+/// difference is what happens when the walk meets a shared table (`refs > 1`):
+///   * the shared table is the root table: the persistent path copy of the whole path
+///     replaces the root (the root table cannot be changed in place), and the old root
+///     table is released, as `set` followed by `release` of the old root does;
+///   * otherwise the tables above it are exclusively owned by the caller and stay in
+///     place. Only the shared suffix is path-copied (`insertAt` from the shared table
+///     down, with the same hash), the result is stored into the exclusive parent's slot
+///     and the parent's reference to the replaced shared table is dropped (it cannot
+///     reach zero: the table is shared). The exclusive tables are not copied, their
+///     siblings are not retained and the old versions of them are never released.
+/// Returns `.inserted` for a new key and `.updated` for an existing one; never
+/// `.ineligible` or `.exists`. Soundness and failure atomicity: see `setInPlace`; on
+/// `error.OutOfMemory` the tree, `root` and every reference count are unchanged.
+pub fn setConsuming(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8) Allocator.Error!SetInPlaceResult {
+    return self.setInPlace(root, key, value, .write);
+}
+
+const SetMode = enum { insert_only, upsert, write };
 
 /// Where the walk of `setInPlace` ended.
 const SetTerminal = enum {
@@ -668,7 +696,8 @@ const SetTerminal = enum {
 /// table's `refs == 1` means this caller is its only `Root` holder; a child's means
 /// exactly one parent slot points at it). The key's own entry `refs` is irrelevant. An
 /// empty version is trivially exclusive. If a shared table is met first the result is
-/// `.ineligible`, even if the key turns out to be absent further down.
+/// `.ineligible`, even if the key turns out to be absent further down; in `.write` mode
+/// (`setConsuming`) it is handled by `setBelowShared` instead.
 ///
 /// Structural cases, all producing exactly the shape the persistent `set` builds:
 ///   * free slot in the terminal table: ONE new table with one more slot replaces it in
@@ -715,6 +744,10 @@ fn setInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8,
     walk: while (true) {
         if (node.refs != 1) {
             self.stats.in_place_fallbacks += 1;
+            if (mode == .write) {
+                // `last` is the exclusively owned table whose slot points at `node`
+                return self.setBelowShared(root, key, value, h, if (level == 0) null else last, node, level);
+            }
             return .ineligible;
         }
         parent = last;
@@ -797,6 +830,40 @@ fn setInPlace(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8,
     root.len += 1;
     self.stats.in_place_inserts += 1;
     return .inserted;
+}
+
+/// The shared-suffix step of `setConsuming`: `shared` (`refs > 1`, at `level`) is the first
+/// table of the walked path that somebody else also holds. `parent` is the table above
+/// it, which the caller owns exclusively together with everything above it, or null when
+/// `shared` is the root table.
+///
+/// Builds the new suffix with the persistent `insertAt` (it allocates the new entry and a
+/// table per level, retains the siblings it copies, and on failure frees everything and
+/// takes no reference), and only then, with nothing left that can fail, stores it: into
+/// `parent`'s slot, or as the root table. The old `shared` table loses the reference that
+/// the replaced slot (or `root`) held; the other holders keep it, unchanged.
+///
+/// `noinline`: left to the optimizer, this single-call-site function is inlined into
+/// `setInPlace(.write)` and slows the exclusive in-place hot path of `Engine.set` (measured,
+/// see `bench/profile/reports/COW_REPORT.md`, integration); out of line, that path is as lean
+/// as before.
+noinline fn setBelowShared(self: *TrieIndex, root: *Root, key: []const u8, value: []const u8, h: u64, parent: ?PathStep, shared: *Node, level: u32) Allocator.Error!SetInPlaceResult {
+    std.debug.assert(shared.refs >= 2);
+    const entry = try self.newEntry(key, value);
+    // `insertAt` does not consume `entry` when it fails.
+    errdefer self.freeEntry(entry);
+
+    var added = false;
+    const suffix = try self.insertAt(shared, level, h, entry, &added);
+    if (parent) |p| {
+        p.node.slots(p.n)[p.pos] = .fromNode(suffix);
+        self.stats.suffix_writes += 1;
+    } else {
+        root.node = suffix;
+    }
+    self.releaseNode(shared, level); // shared: this only decrements, it never frees
+    if (added) root.len += 1;
+    return if (added) .inserted else .updated;
 }
 
 /// Returns a new root equal to `root` without `key`. `root` is unchanged and still
