@@ -3,7 +3,7 @@
   <img src="docs/logo/logo-fan-white.svg#gh-dark-mode-only" alt="ramusDB" width="320">
 </p>
 
-**RamusDB is an experimental in-memory key-value database, written in Zig, built around cheap, independently writable branches.** Fork your data like a git branch, change each copy on its own, and talk to it with `redis-cli` over a small subset of the Redis protocol (RESP2).
+**RamusDB is an experimental in-memory key-value database, written in Zig, built around cheap, independently writable branches.** Fork your data like a git branch in nanoseconds, change each copy independently, and connect with `redis-cli`. You pay only for the memory as branches diverge.
 
 ## Branches
 
