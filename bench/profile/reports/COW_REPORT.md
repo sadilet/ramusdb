@@ -303,7 +303,9 @@ fork lives and behaves the same; medians; ns per write; bytes allocated per writ
 
 The run-to-run ranges of the per-run medians of a window are 1-10% on the base side and 0-12% on the new side
 (`compare.md`); the speedups of 1.5x to 2.5x are far outside them. The unforked arm of the same runs: 158 ns
-(153-162) for base and 176 ns (154-209) for new, both 92 B and 1 allocation per write (see 10.5).
+(153-162) for base and 176 ns (154-209) for new, both 92 B and 1 allocation per write (see 10.5). For the README
+chart the new unforked arm is grouped like the fork rows: 181 ns (first 1k writes), 170 ns (10k-30k), 176 ns (whole
+run), always 92 B. The new fork rows reach this level from about 30k writes on (179 ns vs 165 ns in that window).
 
 | other workloads, whole 1M-write run | base ns | new ns | speedup | base B / allocs | new B / allocs |
 |---|---:|---:|---:|---|---|
@@ -398,7 +400,7 @@ copy's logic; they are **not** the claim for production. The integrated engine r
 
 | uniform update, 1M keys, fork | prototype (generated copy) | integrated `Engine` |
 |---|---|---|
-| first 1,000 writes | 490 -> 317 ns (1.55x), 1,064 -> 458 B | 538 -> 360 ns (1.49x), 1,064 -> 455 B |
+| first 1,000 writes | 490 -> 317 ns (1.55x), 1,064 -> 458 B | 538 -> 360 ns (1.49x), 1,063 -> 455 B |
 | around 10k-30k writes | 506 -> 225 ns (2.25x), 958 -> 230 B | 522 -> 232 ns (2.25x), 876 -> 200 B |
 | 100k writes | 371 -> 135 ns (2.75x), 570 -> 111 B | 100k-300k window: 348 -> 148 ns (2.35x), 472 -> 104 B |
 | late (300k-1M writes) | 279 -> 134 ns (2.1x) at 300k | 247 -> 163 ns (1.51x) |

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="290" viewBox="0 0 800 290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Overhead of writing on a forked branch compared with a branch that was never forked: time and bytes per write">
+<rect x="0.5" y="0.5" width="799" height="289" rx="8" fill="#ffffff" stroke="#d6d3d1"/>
+<line x1="401" y1="14" x2="401" y2="252" stroke="#e7e5e4"/>
+<text x="16" y="30" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Time per write on a fork</text>
+<text x="16" y="47" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="start">1M keys, existing keys, uniform</text>
+<text x="16" y="62" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="start">ns per write, lower is better</text>
+<text x="16" y="84" font-size="10.5" font-weight="600" fill="#44403c" text-anchor="start">first 1k writes</text>
+<rect x="16" y="91" width="220.0" height="16" rx="2" fill="#0f766e"/>
+<text x="241.0" y="103" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">360 ns</text>
+<rect x="16" y="111" width="110.4" height="16" rx="2" fill="#ca8a04"/>
+<text x="131.36469821188285" y="123" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">181 ns</text>
+<text x="16" y="145" font-size="10.5" font-weight="600" fill="#44403c" text-anchor="start">10k-30k writes</text>
+<rect x="16" y="152" width="141.7" height="16" rx="2" fill="#0f766e"/>
+<text x="162.7287444338091" y="164" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">232 ns</text>
+<rect x="16" y="172" width="103.8" height="16" rx="2" fill="#ca8a04"/>
+<text x="124.82454534104622" y="184" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">170 ns</text>
+<text x="16" y="206" font-size="10.5" font-weight="600" fill="#44403c" text-anchor="start">whole 1M run</text>
+<rect x="16" y="213" width="100.3" height="16" rx="2" fill="#0f766e"/>
+<text x="121.33718811991066" y="225" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">164 ns</text>
+<rect x="16" y="233" width="107.2" height="16" rx="2" fill="#ca8a04"/>
+<text x="128.187017076588" y="245" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">176 ns</text>
+<text x="417" y="30" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Memory allocated per write</text>
+<text x="417" y="47" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="start">same runs</text>
+<text x="417" y="62" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="start">bytes per write, lower is better</text>
+<text x="417" y="84" font-size="10.5" font-weight="600" fill="#44403c" text-anchor="start">first 1k writes</text>
+<rect x="417" y="91" width="220.0" height="16" rx="2" fill="#0f766e"/>
+<text x="642.0" y="103" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">455 B</text>
+<rect x="417" y="111" width="44.5" height="16" rx="2" fill="#ca8a04"/>
+<text x="466.4590884129599" y="123" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">92 B</text>
+<text x="417" y="145" font-size="10.5" font-weight="600" fill="#44403c" text-anchor="start">10k-30k writes</text>
+<rect x="417" y="152" width="96.5" height="16" rx="2" fill="#0f766e"/>
+<text x="518.4568918176826" y="164" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">200 B</text>
+<rect x="417" y="172" width="44.5" height="16" rx="2" fill="#ca8a04"/>
+<text x="466.4590884129599" y="184" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">92 B</text>
+<text x="417" y="206" font-size="10.5" font-weight="600" fill="#44403c" text-anchor="start">whole 1M run</text>
+<rect x="417" y="213" width="50.4" height="16" rx="2" fill="#0f766e"/>
+<text x="472.35472597473915" y="225" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">104 B</text>
+<rect x="417" y="233" width="44.5" height="16" rx="2" fill="#ca8a04"/>
+<text x="466.4590884129599" y="245" font-size="10.5" font-weight="600" fill="#292524" text-anchor="start">92 B</text>
+<rect x="16" y="267" width="10.0" height="10" rx="2" fill="#0f766e"/>
+<text x="31" y="276" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="start">write on a fork</text>
+<rect x="150" y="267" width="10.0" height="10" rx="2" fill="#ca8a04"/>
+<text x="165" y="276" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="start">write on a branch that was never forked</text>
+<text x="784" y="276" font-size="10.5" font-weight="400" fill="#57534e" text-anchor="end">one laptop · 2 x 5 runs</text>
+</svg>

@@ -66,6 +66,14 @@ Plain key-value operations on a single branch (`main`), same C load generator fo
 
 > **Preliminary.** One small machine, short measurement windows, client and servers sharing cores. The GET runs are 3 repetitions of 3 s on 100k keys, taken at an earlier commit (`3ca9030`); the SET runs are 5 repetitions of 0.8-1.5 s. In the GET runs RamusDB used about 2-2.5 cores of server CPU against 0.7-0.9 for Redis. DEL is not shown: RamusDB is ahead with 1 client and behind (0.73x) with 8. Branch operations are not benchmarked here. Methodology, other workloads and raw data: [`bench/README.md`](bench/README.md), [`mini-demo` summary](bench/results/mini-demo/summary.txt). Regenerate the chart from those files with `python3 bench/readme_chart.py`.
 
+## Cost of a write on a branch
+
+![Writes on a forked branch, before and after: time and bytes per write](docs/bench/readme-cow.svg)
+
+A write on a branch that still shares its tree with another branch used to copy the whole path from the root. Now it mutates what the branch owns exclusively and copies only the shared part. Results and memory are the same, the writes are cheaper: with 1M keys and a fork that keeps writing existing keys while `main` is alive, 289 → 164 ns and 336 → 104 B per write over the first million writes (1.76x; before the change). New keys: 1.5x. Zipf-distributed keys: 1.5x. The chart shows the overhead that remains compared with a branch that was never forked: about twice the time right after a fork, gone after roughly 30k writes.
+
+> **Preliminary.** One laptop, in-process (no network), uniform keys unless stated. A write on a branch that owns its path was not changed (92 B, 170-180 ns here); the first writes after a fork still cost up to twice that, and DEL is not changed. A cost of up to about 10% on that exclusive update cannot be excluded ([L87](LIMITATIONS.md)). Methodology and raw data: [`COW_REPORT.md`](bench/profile/reports/COW_REPORT.md) (section 10). Regenerate the chart from the result files with `python3 bench/readme_cow_chart.py`.
+
 ## More
 
 - [`docs/SERVER.md`](docs/SERVER.md): commands, RESP support, production build, architecture of the server.
