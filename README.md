@@ -81,3 +81,7 @@ A write on a branch that still shares its tree with another branch used to copy 
 - [`docs/TESTING.md`](docs/TESTING.md): test tiers, ownership verification, randomized branch-isolation fuzz, mutation survey.
 - [`bench/README.md`](bench/README.md): benchmark suite, methodology and results.
 - [`LIMITATIONS.md`](LIMITATIONS.md): known limitations, bugs and assumptions.
+
+## License
+
+Apache License 2.0, see [`LICENSE`](LICENSE). The vendored C library in [`vendor/hamt`](vendor/hamt) keeps its own MIT license.
