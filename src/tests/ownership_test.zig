@@ -664,6 +664,8 @@ const Fuzzer = struct {
         // above a shared one and this path cannot occur.
         if (!std.mem.eql(u8, f.config.name, "collide-all")) try testing.expect(s.suffix_writes > 0);
         try testing.expect(s.in_place_delete_fallbacks > 0);
+        // The shared-suffix path of `Engine.del`; the same reason excludes collide-all.
+        if (!std.mem.eql(u8, f.config.name, "collide-all")) try testing.expect(s.suffix_deletes > 0);
         try testing.expect(c.branches > 0 and c.delbranches > 0 and c.freezes > 0);
         try testing.expect(c.witness_checks > 0 and c.oracle_builds > 0);
         if (f.oom_percent > 0) try testing.expect(c.oom_hit > 0);
@@ -1022,6 +1024,7 @@ fn runScenario(config: HashConfig, n_keys: usize) !void {
     try testing.expect(st.in_place_fallbacks > stats0.in_place_fallbacks);
     if (!std.mem.eql(u8, config.name, "collide-all")) try testing.expect(st.suffix_writes > stats0.suffix_writes); // see assertCoverage
     try testing.expect(st.in_place_delete_fallbacks > stats0.in_place_delete_fallbacks);
+    if (!std.mem.eql(u8, config.name, "collide-all")) try testing.expect(st.suffix_deletes > stats0.suffix_deletes); // see assertCoverage
 }
 
 test "frozen branches stay physically unchanged through every kind of sharing and its loss" {

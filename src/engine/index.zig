@@ -27,8 +27,13 @@
 //!   delete(root, key) !Root      (owned reference; the same version if key is absent)
 //!   tryDeleteInPlace(*root, key) !DeleteInPlaceResult
 //!       Consuming removal for a uniquely owned path (see trie_index.zig); it updates
-//!       the caller's `Root` in place. The engine tries it before `delete`; `delete`
-//!       itself stays purely persistent.
+//!       the caller's `Root` in place, or reports `.ineligible`. `delete` itself stays
+//!       purely persistent.
+//!   deleteConsuming(*root, key) !DeleteInPlaceResult
+//!       The engine's DEL: like `tryDeleteInPlace` but never `.ineligible`. Exclusively
+//!       owned tables on the walked path are changed in place; the first shared table and
+//!       everything below it is path-copied (see trie_index.zig). Updates the caller's
+//!       `Root`; the caller keeps its one reference. On OutOfMemory nothing changes.
 //!   len(root) usize
 //!   retain(root)                 release(root)
 //!

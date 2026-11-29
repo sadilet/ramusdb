@@ -40,7 +40,9 @@
 //! copied. An exclusive existing-key update via `tryUpdateInPlace`
 //! allocates only the new entry. An exclusive delete via `tryDeleteInPlace` allocates at
 //! most one table (none when a table collapses into its parent) and touches no sibling
-//! reference count. An exclusive insert of a new key via `trySetInPlace` /
+//! reference count. `deleteConsuming` (the engine's DEL) does the same for an exclusive path
+//! and, like `setConsuming`, copies only the tables from the first shared one downward
+//! otherwise (none when the shared suffix collapses into a single entry). An exclusive insert of a new key via `trySetInPlace` /
 //! `tryInsertInPlace` allocates the entry plus one table (a free slot or a bucket) or the
 //! pair tables of a split, rebuilds only the terminal table and touches no sibling
 //! reference count. Deleting a large branch frees everything only it owned in one call.
@@ -95,7 +97,10 @@ pub const Stats = struct {
     in_place_deletes: usize = 0,
     /// `tryDeleteInPlace` proved the key absent along an exclusively owned path.
     in_place_delete_misses: usize = 0,
-    /// `tryDeleteInPlace` returned ineligible (some node on the path is shared).
+    /// DELs that met a shared table on the walked path: `tryDeleteInPlace` returned ineligible,
+    /// or `deleteConsuming` (the engine's DEL) took a shared route (the shared suffix, or the whole
+    /// path from a shared root table), hit or miss. `deleteConsuming` counts it only once the DEL
+    /// has succeeded. Every DEL counted in `suffix_deletes` is also counted here.
     in_place_delete_fallbacks: usize = 0,
     /// Successful in-place insertions of a new key (see `trySetInPlace`).
     in_place_inserts: usize = 0,
@@ -104,6 +109,15 @@ pub const Stats = struct {
     /// counted in `in_place_fallbacks` (it was not fully in place); the writes whose root
     /// table was itself shared are in `in_place_fallbacks` only.
     suffix_writes: usize = 0,
+    /// DELs of `deleteConsuming` that changed an exclusively owned prefix of the path in place and
+    /// path-copied only the shared suffix below it (the counterpart of `suffix_writes`). DELs whose
+    /// root table was itself shared, and misses, are in `in_place_delete_fallbacks` only.
+    ///
+    /// Appended last so that the offsets of the existing counters stay what they were. (The
+    /// exclusive in-place UPDATE of `Engine.set` at 1M keys has a slow process-level mode, L87;
+    /// the Phase 6.4b measurements in `bench/profile/results/phase64b-controls/` show it is not
+    /// determined by the code: identical machine code ran in either mode.)
+    suffix_deletes: usize = 0,
 
     pub fn liveBytes(s: Stats) usize {
         return s.alloc_bytes - s.freed_bytes;
@@ -438,16 +452,17 @@ pub fn tryUpdateInPlace(self: *TrieIndex, root: Root, key: []const u8, value: []
     }
 }
 
-/// Result of `tryDeleteInPlace`.
+/// Result of `tryDeleteInPlace` and `deleteConsuming`.
 pub const DeleteInPlaceResult = enum {
-    /// The key existed on an exclusively owned path and was removed. `root.node` and
-    /// `root.len` were updated; no new root reference was acquired.
+    /// The key existed and was removed. `root.node` and `root.len` were updated; no new root
+    /// reference was acquired. (`tryDeleteInPlace`: the path was exclusively owned.)
     removed,
     /// The key is absent, established while walking an exclusively owned path (or the
-    /// root is empty). Nothing changed.
+    /// root is empty; `deleteConsuming`: also below a shared table). Nothing changed.
     absent,
-    /// Some table on the walked path has `refs > 1`. The tree is untouched; the caller
-    /// should fall back to `delete` (persistent) and `release` the old root.
+    /// (`tryDeleteInPlace` only.) Some table on the walked path has `refs > 1`. The tree is
+    /// untouched; the caller should fall back to `delete` (persistent) and `release` the old
+    /// root, or use `deleteConsuming`.
     ineligible,
 };
 
@@ -499,6 +514,44 @@ const PathStep = struct {
 /// happens before anything is written. On `error.OutOfMemory` the tree and `root` are
 /// unchanged. The remaining steps cannot fail.
 pub fn tryDeleteInPlace(self: *TrieIndex, root: *Root, key: []const u8) Allocator.Error!DeleteInPlaceResult {
+    return self.deleteInPlace(root, key, .in_place_only);
+}
+
+/// Consuming, ownership-aware removal of `key` that never reports `.ineligible`: the engine's
+/// DEL. The same walk and the same in-place removal as `tryDeleteInPlace` (one hash, one walk)
+/// for a path the caller owns exclusively. The difference is what happens when the walk meets a
+/// shared table (`refs > 1`), see `deleteBelowShared`:
+///   * the shared table is below the root: the tables above it are exclusively owned by the
+///     caller and stay in place. Only the shared suffix is rebuilt (the persistent `removeAt`
+///     from the shared table down, with the same hash) and stored into the exclusive parent's
+///     slot; when the suffix collapses to a single entry (canonical form) that entry is stored
+///     instead, into the first exclusive ancestor that keeps it, and the exclusive one-slot
+///     tables it climbs over are freed. The parent's reference to the replaced shared table is
+///     dropped (it cannot reach zero: the table is shared). The exclusive tables are not
+///     copied, their siblings are not retained and old versions of them are never released;
+///   * the shared table is the root table: the persistent path copy of the whole path replaces
+///     the root, and the old root table is released, as `delete` followed by `release` of the
+///     old root does (without taking and dropping a root reference around it).
+/// A miss below a shared table is `.absent` with nothing changed and nothing allocated.
+///
+/// Soundness: only tables with `refs == 1` all the way from the root are written, the criterion
+/// of `tryDeleteInPlace`; everything from the shared table down is the unchanged persistent
+/// code, which leaves the old shared tables to their other holders. Same single-holder
+/// assumption on `root` as `tryDeleteInPlace` (L63a).
+///
+/// Failure atomicity: on the shared routes the only fallible step is `removeAt`, which runs
+/// before anything is written and frees what it built when it fails; the statistics are
+/// updated only after it succeeded. On `error.OutOfMemory` the tree, `root`, every reference
+/// count and every counter are unchanged.
+pub fn deleteConsuming(self: *TrieIndex, root: *Root, key: []const u8) Allocator.Error!DeleteInPlaceResult {
+    return self.deleteInPlace(root, key, .consume);
+}
+
+const DeleteMode = enum { in_place_only, consume };
+
+/// Shared body of `tryDeleteInPlace` and `deleteConsuming`; see there. `mode` is comptime, so
+/// `tryDeleteInPlace` cannot reach `deleteBelowShared`.
+fn deleteInPlace(self: *TrieIndex, root: *Root, key: []const u8, comptime mode: DeleteMode) Allocator.Error!DeleteInPlaceResult {
     const root_node = root.node orelse {
         self.stats.in_place_delete_misses += 1;
         return .absent;
@@ -511,6 +564,8 @@ pub fn tryDeleteInPlace(self: *TrieIndex, root: *Root, key: []const u8) Allocato
     var level: u32 = 0;
     const leaf: u32 = walk: while (true) {
         if (node.refs != 1) {
+            // `path[0..level]` are the exclusively owned tables above `node`.
+            if (mode == .consume) return self.deleteBelowShared(root, key, h, &path, node, level);
             self.stats.in_place_delete_fallbacks += 1;
             return .ineligible;
         }
@@ -615,6 +670,81 @@ pub fn tryDeleteInPlace(self: *TrieIndex, root: *Root, key: []const u8) Allocato
     self.releaseEntry(removed);
     root.len -= 1;
     self.stats.in_place_deletes += 1;
+    return .removed;
+}
+
+/// The shared step of `deleteConsuming`: `shared` (`refs > 1`, at `level`) is the first table of
+/// the walked path that somebody else also holds; `path[0..level]` are the tables above it, all
+/// exclusively owned (proven by the walk), each with `pos` naming the slot taken on the way down.
+///
+/// `removeAt` builds the new suffix (it allocates a table per rebuilt level, retains the siblings
+/// it copies, and on failure frees everything and takes no reference) before anything is written;
+/// what follows cannot fail. Its result is applied to the exclusive prefix:
+///   * `.not_found`: nothing to do;
+///   * `.node`: stored into the parent's slot;
+///   * `.entry`: the suffix collapsed to one entry, borrowed from `shared`. The slot that stores it
+///     takes a reference first. Canonical form moves it over every exclusive non-root one-slot
+///     ancestor (each is left with nothing else) into the first ancestor that keeps it (the root
+///     always does); the tables climbed over are freed without releasing their single slot, which
+///     is the one leading to `shared`;
+///   * `.empty`: cannot happen below the root of a canonical tree (a non-root subtree holds at least
+///     two entries). Nothing has been written or allocated at that point, so it is handed to the
+///     whole-path route, which handles any shape exactly as `delete` + `release` would.
+/// Then the parent's reference to `shared` is dropped: `shared` keeps its other holders, so this only
+/// decrements.
+///
+/// `noinline`: keeps the exclusive in-place path of `deleteInPlace(.consume)` as lean as
+/// `tryDeleteInPlace`, as for `setBelowShared` (L87).
+noinline fn deleteBelowShared(self: *TrieIndex, root: *Root, key: []const u8, h: u64, path: *const [bucket_level + 1]PathStep, shared: *Node, level: u32) Allocator.Error!DeleteInPlaceResult {
+    std.debug.assert(shared.refs >= 2);
+    if (level == 0) return self.deleteWholePath(root, key, h);
+    switch (try self.removeAt(shared, level, h, key)) {
+        .not_found => {
+            self.stats.in_place_delete_fallbacks += 1;
+            return .absent;
+        },
+        .empty => return self.deleteWholePath(root, key, h),
+        .node => |new| {
+            const p = path[level - 1];
+            p.node.slots(p.n)[p.pos] = .fromNode(new);
+        },
+        .entry => |e| {
+            retainEntry(e);
+            var top: u32 = level - 1;
+            while (top > 0 and path[top].n == 1) top -= 1;
+            path[top].node.slots(path[top].n)[path[top].pos] = .fromEntry(e);
+            for (top + 1..level) |lvl| self.freeNode(path[lvl].node, path[lvl].n);
+        },
+    }
+    self.releaseNode(shared, level); // shared: this only decrements, it never frees
+    root.len -= 1;
+    self.stats.in_place_delete_fallbacks += 1;
+    self.stats.suffix_deletes += 1;
+    return .removed;
+}
+
+/// The whole-path route of `deleteConsuming`: the persistent removal from the root table down,
+/// then the old root table is released. Exactly what `delete` followed by `release` of the old root
+/// builds and frees, without acquiring and releasing a root reference around it (as for SET, L86).
+/// Used when the root table is shared (the release only decrements it) and for the non-canonical
+/// `.empty` case of `deleteBelowShared` (the root is exclusive, so the release frees the old path
+/// down to the first shared table). Failure atomicity as `delete`: `removeAt` is the only fallible
+/// step and runs first.
+fn deleteWholePath(self: *TrieIndex, root: *Root, key: []const u8, h: u64) Allocator.Error!DeleteInPlaceResult {
+    const old = root.node.?;
+    switch (try self.removeAt(old, 0, h, key)) {
+        .not_found => {
+            self.stats.in_place_delete_fallbacks += 1;
+            return .absent;
+        },
+        .empty => root.node = null,
+        .node => |new| root.node = new,
+        // Only returned for levels above the root.
+        .entry => unreachable,
+    }
+    self.releaseNode(old, 0);
+    root.len -= 1;
+    self.stats.in_place_delete_fallbacks += 1;
     return .removed;
 }
 

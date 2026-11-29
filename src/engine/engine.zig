@@ -10,10 +10,11 @@
 //!     branch owns exclusively are changed in place; the first table that is shared
 //!     with another version, and everything below it, is path-copied, and the branch
 //!     keeps its one root reference. If the index fails, the branch is unchanged.
-//!   * DEL: try `index.tryDeleteInPlace` first (consuming; mutates the branch's own
-//!     `Root` when the whole root-to-entry path is exclusively owned). On
-//!     `.ineligible`, fall back to `new = index.delete(old)`, then `release(old)`,
-//!     then store `new`. If the index fails, the branch is left unchanged.
+//!   * DEL: `index.deleteConsuming` (consuming; removes the key and updates the branch's
+//!     own `Root`). The tables of the walked path that the branch owns exclusively are
+//!     changed in place; the first table that is shared with another version, and
+//!     everything below it, is path-copied, and the branch keeps its one root reference.
+//!     If the index fails, the branch is unchanged.
 //!   * create branch: the new branch shares the source's root and `retain`s it.
 //!   * delete branch: `release` its root and free its name.
 //!
@@ -127,24 +128,16 @@ pub fn set(self: *Engine, branch: []const u8, key: []const u8, value: []const u8
 
 /// DEL. Returns whether the key existed. If this fails, the branch is unchanged.
 ///
-/// When the branch uniquely owns the root-to-entry path the entry is removed in place
-/// (see `Index.tryDeleteInPlace`, which also updates `b.root`). Otherwise the
-/// persistent `delete` runs and the old root is released as before. `Index.delete`
-/// itself is unchanged.
+/// One walk and one hash (see `Index.deleteConsuming`). When the branch uniquely owns the
+/// root-to-entry path the entry is removed in place. When the walk meets a table that another
+/// version also holds, the tables above it (all exclusively owned) are still changed in place
+/// and only the shared suffix is path-copied; a shared root table is replaced by a path copy of
+/// the whole path. The branch keeps its one root reference throughout and `Index` updates the
+/// stored `Root`; the persistent `delete` and a `release` of the old root are no longer
+/// involved.
 pub fn del(self: *Engine, branch: []const u8, key: []const u8) Error!bool {
     const b = self.branches.getPtr(branch) orelse return error.BranchNotFound;
-    switch (try self.index.tryDeleteInPlace(&b.root, key)) {
-        .removed => return true,
-        .absent => return false,
-        .ineligible => {},
-    }
-    // An absent key yields the same version again (with an extra reference), so
-    // the key counts tell whether anything was removed.
-    const new_root = try self.index.delete(b.root, key);
-    const existed = new_root.len != b.root.len;
-    self.index.release(b.root);
-    b.root = new_root;
-    return existed;
+    return (try self.index.deleteConsuming(&b.root, key)) == .removed;
 }
 
 /// EXISTS for a single key.
