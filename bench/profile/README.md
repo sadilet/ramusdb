@@ -12,6 +12,7 @@ Two levels of measurement:
 | index / engine (in process) | `index_bench.sh` + `harness/*.zig` | ns per operation and allocations per operation, no network |
 | branches (in process) | `branch_bench.sh` + `harness/branch_profile.zig` | fork cost, writes after a fork, recovery of in-place mutation, memory per branch, discarding (Phase 6.2, `reports/BRANCH_REPORT.md`) |
 | COW write cost (in process) | `cow_bench.sh` + `harness/cow_profile.zig` | exact per-write counts of a shared-path write, timing by path class, and the shared-suffix experiment; runs on generated copies of `trie_index.zig` (Phase 6.3, `reports/COW_REPORT.md`) |
+| shared-path DEL (in process) | `del_cow_bench.sh` + `harness/del_cow_profile.zig` | exact per-DEL counts on a fork by path class and collapse, timing, and the shared-suffix DEL experiment with differential fuzz and OOM sweep; runs on generated copies of `trie_index.zig` (Phase 6.4, `reports/DEL_COW_REPORT.md`) |
 
 The server level is what the README numbers come from. The index level explains them.
 
@@ -97,6 +98,10 @@ summarize_branch.py    tables from branch_bench.sh output
 cow_bench.sh           COW-cost harness: build / run / all (Phase 6.3)
 summarize_cow.py       medians and spreads of the cow_profile `time` records
 compare_branch_ab.py   before/after tables of two sets of branch_bench.sh all runs (Phase 6.3b: `base=<dirs> new=<dirs>`)
+del_cow_bench.sh       shared-path DEL harness: build [--src] [--copies] [--name] / run / all (Phase 6.4, 6.4b)
+summarize_del_cow.py   tables and the cost fit of a del_cow_bench.sh run directory (Phase 6.4)
+compare_del_ab.py      before/after of production Engine.del from del_cow_profile passes (Phase 6.4b)
+summarize_del_rot.py   exclusive-DEL gate: base / new / ctl rotation (Phase 6.4b)
 rot_compare.py         per-run listing of rotation experiments (set_profile binaries), shows bimodal results (Phase 6.3b)
 fit_cow_cost.py        least-squares ns per slot copied from the counts and timings
 model_fanout.py        path size of a 2^b-way hash trie over random hashes (model)
@@ -128,6 +133,10 @@ names differ between studies (`server-grow-1m-base-c1-r1.json`, `grow-1m-base-c1
 | `results/{update,set,del}/phase63b-ab/` | Phase 6.3b: `index_bench.sh ab`, 7 runs, 100k and 1M keys, base vs integrated (`summarize_index.py <dir> base new`) |
 | `results/phase63b-controls/` | Phase 6.3b: the first (inlined) version's `ab` runs and the control experiments `rot3` (base, inlined, control with the suffix call unreachable) and `rot4` (base, `noinline`, inlined); scripts `rot3.sh`, `rot4.sh`; read with `rot_compare.py` |
 | `results/cow/` | Phase 6.3: `counts.txt` (exact per-write counts, `R path`, `R audit`), `counts_insert.txt`, `time.txt` (6 variants, 6 stages, uniform and Zipf), `time_insert.txt`, `time_smp.txt`, `time_full1m.txt`, `bykt.txt`, `selftest.txt`, `env.txt`. Produced by the commands of `cow_bench.sh all`, run one by one into this directory |
+| `results/delcow/` | Phase 6.4: `run1` (reported: selftest, counts, time, bykt, `time_soloexp_*`), `run2` (contaminated, kept), `run3` (repeat); see its `README.md` |
+| `results/delcow/phase64b/` | Phase 6.4b, integrated `Engine.del`: `run_final.sh` (every benchmark of the final code, sequential), `run_ab.sh` (DEL before/after, passes `new1 base1 base2 new2`, `compare.md`), `rot_excl.sh` + `rot_final/` (exclusive-DEL gate, base / new / ctl, 30 rotations), `audit-{base,new}.txt` (reclamation audit), `pre-adjustment/` (the same runs of the first integrated version, before `Stats.suffix_deletes` was moved to the end of `Stats`) |
+| `results/phase64b-controls/` | Phase 6.4b: `rot_set.sh` + `rot_set/` (SET/GET rows of the `set` harness, base / new / ctl, 15 rotations, final code), `rot_set-pre-adjustment/`, `rot_abl.sh` + `rot_abl/` (layout ablation: base, new, `statsend`, `statsonly`) |
+| `results/{del,set}/phase64b-ab/` | Phase 6.4b: `index_bench.sh ab del|set`, 7 runs, 100k and 1M keys, final code (`summary.txt`); `*-pre-adjustment/` the first integrated version; `results/del/phase64b/` the mutation survey |
 | `results/validation/` | short runs made with the consolidated tools after the cleanup (3 reps) |
 | `results/runs/` | default output of `server_bench.py run` and `tools/server_sample.py` |
 

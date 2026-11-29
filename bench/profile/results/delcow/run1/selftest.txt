@@ -1,0 +1,20 @@
+# RamusDB shared-path DEL harness: optimize=fast libc=true key=16B value=64B
+R selftest ok hash=wyhash64 ops=100000 keyspace=3000 dels=39802 exp_node=12361 exp_entry=1272 exp_climb=0 exp_climb_tables=0 exp_miss=16627 exp_empty=0 isolation_witnessed=7961 base_allocs=156515 exp_allocs=139866 leak_free=true
+R selftest ok hash=wyhash64 ops=100000 keyspace=300 dels=40160 exp_node=11417 exp_entry=975 exp_climb=4 exp_climb_tables=4 exp_miss=12273 exp_empty=0 isolation_witnessed=8032 base_allocs=124071 exp_allocs=111048 leak_free=true
+R selftest ok hash=low10 ops=100000 keyspace=3000 dels=40036 exp_node=12379 exp_entry=1156 exp_climb=0 exp_climb_tables=0 exp_miss=16575 exp_empty=0 isolation_witnessed=8008 base_allocs=578327 exp_allocs=561937 leak_free=true
+R selftest ok hash=low10 ops=100000 keyspace=300 dels=39957 exp_node=11278 exp_entry=983 exp_climb=0 exp_climb_tables=0 exp_miss=12526 exp_empty=0 isolation_witnessed=7992 base_allocs=198960 exp_allocs=186077 leak_free=true
+R selftest ok hash=low3 ops=100000 keyspace=3000 dels=40064 exp_node=5493 exp_entry=0 exp_climb=0 exp_climb_tables=0 exp_miss=7562 exp_empty=0 isolation_witnessed=8013 base_allocs=412321 exp_allocs=406828 leak_free=true
+R selftest ok hash=low3 ops=100000 keyspace=300 dels=40022 exp_node=6320 exp_entry=0 exp_climb=0 exp_climb_tables=0 exp_miss=6587 exp_empty=0 isolation_witnessed=8005 base_allocs=419475 exp_allocs=413155 leak_free=true
+R selftest ok hash=const ops=100000 keyspace=3000 dels=40091 exp_node=0 exp_entry=0 exp_climb=0 exp_climb_tables=0 exp_miss=0 exp_empty=0 isolation_witnessed=8019 base_allocs=154563 exp_allocs=154563 leak_free=true
+R selftest ok hash=const ops=100000 keyspace=300 dels=40004 exp_node=0 exp_entry=0 exp_climb=0 exp_climb_tables=0 exp_miss=0 exp_empty=0 isolation_witnessed=8001 base_allocs=155204 exp_allocs=155204 leak_free=true
+R selftest ok hash=wyhash64 ops=100000 keyspace=40000 dels=40069 exp_node=3817 exp_entry=39 exp_climb=0 exp_climb_tables=0 exp_miss=28302 exp_empty=0 isolation_witnessed=0 base_allocs=143817 exp_allocs=139096 leak_free=true
+R selftest ok hash=wyhash64 ops=25000 keyspace=3000 dels=9975 exp_node=1840 exp_entry=198 exp_climb=0 exp_climb_tables=0 exp_miss=4834 exp_empty=0 isolation_witnessed=1995 base_allocs=33506 exp_allocs=31085 leak_free=true
+R selftest ok hash=low10 ops=25000 keyspace=3000 dels=9993 exp_node=1964 exp_entry=196 exp_climb=0 exp_climb_tables=0 exp_miss=4883 exp_empty=0 isolation_witnessed=1999 base_allocs=113301 exp_allocs=110784 leak_free=true
+R oom ok hash=wyhash64 keyspace=2000 cases=400 induced_failures=244 deepest_point=1 exp_node=155 exp_entry=74 exp_climb=0 exp_miss=13 leak_free=true
+R oom ok hash=wyhash64 keyspace=200 cases=400 induced_failures=187 deepest_point=1 exp_node=32 exp_entry=34 exp_climb=0 exp_miss=6 leak_free=true
+R oom ok hash=low10 keyspace=2000 cases=400 induced_failures=1837 deepest_point=12 exp_node=146 exp_entry=79 exp_climb=0 exp_miss=28 leak_free=true
+R oom ok hash=low10 keyspace=200 cases=400 induced_failures=222 deepest_point=12 exp_node=38 exp_entry=21 exp_climb=0 exp_miss=5 leak_free=true
+R oom ok hash=low3 keyspace=2000 cases=400 induced_failures=349 deepest_point=1 exp_node=0 exp_entry=0 exp_climb=0 exp_miss=0 leak_free=true
+R oom ok hash=low3 keyspace=200 cases=400 induced_failures=275 deepest_point=13 exp_node=3 exp_entry=0 exp_climb=0 exp_miss=2 leak_free=true
+R oom ok hash=const keyspace=2000 cases=400 induced_failures=351 deepest_point=1 exp_node=0 exp_entry=0 exp_climb=0 exp_miss=0 leak_free=true
+R oom ok hash=const keyspace=200 cases=400 induced_failures=240 deepest_point=1 exp_node=0 exp_entry=0 exp_climb=0 exp_miss=0 leak_free=true

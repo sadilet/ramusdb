@@ -1,0 +1,40 @@
+## GET existing (Engine.get)
+  base   n=15 median   53.9  min   49.1  max   98.8  | 59 58 49 99 62 56 52 51 50 50 50 55 56 54 51
+  new    n=15 median   50.2  min   47.5  max   54.8  | 48 52 50 55 48 52 49 48 51 50 51 50 50 51 53
+  ctl    n=15 median   50.0  min   48.5  max   69.5  | 49 48 50 59 59 70 51 50 53 50 49 50 50 62 55
+## GET miss, fresh key (traversal only)
+  base   n=15 median   39.9  min   37.2  max   42.0  | 40 38 40 38 39 37 40 40 41 42 38 41 40 38 41
+  new    n=15 median   40.7  min   30.9  max   44.1  | 31 41 39 36 40 42 44 40 41 43 40 42 43 41 39
+  ctl    n=15 median   38.7  min   36.5  max   41.2  | 38 37 36 38 37 38 39 40 39 39 40 40 39 41 38
+## UPDATE existing (Engine.set, exclusive, in place)
+  base   n=15 median  116.8  min  110.9  max  178.4  | 125 118 116 178 129 136 138 117 111 113 113 112 114 112 132
+  new    n=15 median  171.6  min  105.5  max  199.2  | 159 106 199 198 167 175 165 171 167 172 172 173 191 170 194
+  ctl    n=15 median  171.5  min  112.2  max  288.6  | 221 240 133 194 250 289 167 112 174 119 113 172 182 167 117
+## UPDATE existing, Index.tryUpdateInPlace (old walk, A/B)
+  base   n=15 median  117.0  min   92.5  max  129.2  | 117 123 114 129 93 117 97 116 92 118 113 117 120 116 118
+  new    n=15 median  162.6  min  104.7  max  196.1  | 165 114 196 119 163 105 158 160 164 168 113 168 163 108 178
+  ctl    n=15 median  126.1  min  102.1  max  199.2  | 199 121 126 105 134 118 164 130 102 129 129 122 125 116 150
+## UPDATE existing, Index.trySetInPlace (combined walk, A/B)
+  base   n=15 median  108.2  min   90.5  max  122.2  | 109 110 105 122 103 116 105 106 90 108 106 103 109 109 114
+  new    n=15 median  162.8  min  115.8  max  201.1  | 155 117 201 136 163 116 162 163 165 169 118 166 166 122 178
+  ctl    n=15 median  118.5  min  100.8  max  176.4  | 176 114 120 114 122 120 156 123 101 118 118 118 116 113 136
+## INSERT new key, exclusive (Engine.set)
+  base   n=15 median  160.2  min  151.3  max  168.2  | 156 151 156 158 158 159 168 161 164 166 160 167 157 165 167
+  new    n=15 median  181.5  min  135.6  max  276.9  | 136 147 220 154 158 245 182 190 277 168 158 186 196 158 208
+  ctl    n=15 median  164.7  min  153.4  max  223.7  | 195 153 156 159 224 182 176 156 165 163 159 165 171 159 177
+## INSERT new key, fully shared root (1 SET per fork)
+  base   n=15 median  518.0  min  454.5  max  877.6  | 455 464 518 652 484 454 474 829 483 540 547 476 878 548 532
+  new    n=15 median  505.8  min  446.2  max  542.6  | 543 511 458 472 506 464 446 480 514 493 481 515 523 528 519
+  ctl    n=15 median  508.8  min  449.8  max  934.0  | 555 450 450 495 480 482 473 484 509 535 934 538 736 524 525
+## INSERT new key, sustained on a fork (parent alive)
+  base   n=15 median  252.6  min  219.5  max  275.4  | 220 223 253 275 223 226 228 224 260 264 259 251 255 263 257
+  new    n=15 median  246.1  min  210.4  max  307.5  | 308 248 228 210 228 213 216 249 251 247 246 247 248 245 246
+  ctl    n=15 median  259.7  min  220.8  max  312.5  | 271 222 221 276 225 224 312 258 260 260 230 261 247 262 260
+## INSERT new key, parent after branching (fork alive)
+  base   n=15 median  223.8  min  209.0  max  246.3  | 215 209 227 226 246 210 210 212 218 228 226 220 224 227 224
+  new    n=15 median  209.5  min  198.6  max  214.7  | 207 199 206 201 202 212 200 213 212 208 210 215 215 210 214
+  ctl    n=15 median  224.1  min  207.9  max  237.6  | 228 208 224 228 219 212 231 220 220 223 227 224 222 229 238
+## INSERT new key, after dropping the fork (exclusive again)
+  base   n=15 median  184.3  min  169.3  max  203.1  | 178 169 189 191 203 176 174 172 183 183 187 184 190 185 190
+  new    n=15 median  172.5  min  162.0  max  181.5  | 165 162 164 164 162 173 164 172 174 174 172 182 178 176 177
+  ctl    n=15 median  186.2  min  173.4  max  200.7  | 186 173 174 190 189 176 201 180 182 180 186 187 186 194 192

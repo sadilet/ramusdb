@@ -1,0 +1,3 @@
+# RamusDB shared-path DEL harness: optimize=fast libc=true key=16B value=64B
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=0 ns_op=173.3 allocs=0.728 bytes=63.9 frees=0.728 freed=63.9 in_place=0.7241 fallback=0.2759 existed=1000000
+R paudit variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=0 check=ok live_bytes=104931080 census_bytes=104931080 drop_frees=0 drop_freed=0 live_after_drop=104931080

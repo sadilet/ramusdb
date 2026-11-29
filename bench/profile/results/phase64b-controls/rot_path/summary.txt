@@ -1,0 +1,50 @@
+## GET existing (Engine.get)
+  base   n= 8 median   77.5  min   68.1  max   93.5  | 68 69 70 77 94 92 85 78
+  new    n= 8 median   73.3  min   61.9  max   77.9  | 62 77 71 76 69 68 77 78
+  final64 n= 8 median   76.7  min   65.3  max   84.0  | 70 84 65 77 75 80 76 78
+  statsend n= 8 median   80.2  min   74.3  max   96.6  | 87 81 82 77 97 74 76 79
+## GET miss, fresh key (traversal only)
+  base   n= 8 median   42.1  min   38.2  max   46.6  | 43 47 42 43 41 38 40 43
+  new    n= 8 median   44.4  min   37.4  max   47.8  | 37 44 46 48 44 44 45 43
+  final64 n= 8 median   42.8  min   37.6  max   44.8  | 45 38 44 41 42 41 45 45
+  statsend n= 8 median   41.8  min   38.6  max   47.1  | 39 40 39 47 40 44 44 44
+## UPDATE existing (Engine.set, exclusive, in place)
+  base   n= 8 median  202.6  min  154.9  max  379.2  | 243 191 182 155 379 202 203 217
+  new    n= 8 median  257.4  min  153.4  max  361.8  | 242 362 153 159 254 261 261 274
+  final64 n= 8 median  208.3  min  159.1  max  266.2  | 185 257 192 197 159 266 219 261
+  statsend n= 8 median  257.1  min  211.6  max  557.9  | 265 249 379 220 558 214 212 280
+## UPDATE existing, Index.tryUpdateInPlace (old walk, A/B)
+  base   n= 8 median  180.5  min  132.0  max  238.0  | 216 179 178 164 238 182 132 182
+  new    n= 8 median  165.6  min  143.9  max  190.9  | 144 179 149 191 164 170 166 166
+  final64 n= 8 median  153.4  min  137.0  max  263.9  | 137 156 148 150 174 264 140 172
+  statsend n= 8 median  212.6  min  159.2  max  278.4  | 278 208 218 173 254 160 159 277
+## UPDATE existing, Index.trySetInPlace (combined walk, A/B)
+  base   n= 8 median  177.1  min  137.7  max  320.1  | 225 173 168 148 320 181 138 185
+  new    n= 8 median  167.1  min  134.2  max  218.4  | 134 176 171 218 153 178 151 164
+  final64 n= 8 median  146.4  min  129.9  max  252.5  | 130 145 147 141 172 252 142 162
+  statsend n= 8 median  216.1  min  174.5  max  356.7  | 334 220 212 192 274 177 174 357
+## INSERT new key, exclusive (Engine.set)
+  base   n= 8 median  245.5  min  213.9  max  351.5  | 232 323 251 215 214 277 240 352
+  new    n= 8 median  268.8  min  184.7  max  316.1  | 185 225 277 224 316 289 268 269
+  final64 n= 8 median  268.5  min  215.3  max  323.3  | 215 255 220 323 287 227 296 282
+  statsend n= 8 median  222.7  min  189.8  max  354.2  | 190 223 222 264 221 241 354 205
+## INSERT new key, fully shared root (1 SET per fork)
+  base   n= 8 median  759.5  min  704.0  max  796.8  | 754 748 704 717 768 797 765 774
+  new    n= 8 median  756.3  min  646.0  max  801.3  | 646 695 799 718 775 737 783 801
+  final64 n= 8 median  768.1  min  688.2  max  813.3  | 688 813 736 763 773 787 780 757
+  statsend n= 8 median  787.2  min  670.1  max  797.4  | 670 685 794 796 797 789 786 768
+## INSERT new key, sustained on a fork (parent alive)
+  base   n= 8 median  373.0  min  359.2  max  401.4  | 359 366 373 370 401 373 386 398
+  new    n= 8 median  372.4  min  328.2  max  394.9  | 328 376 360 356 374 371 376 395
+  final64 n= 8 median  376.8  min  353.1  max  387.7  | 374 353 380 379 375 371 381 388
+  statsend n= 8 median  359.6  min  350.0  max  371.6  | 353 354 372 350 370 359 361 367
+## INSERT new key, parent after branching (fork alive)
+  base   n= 8 median  358.6  min  309.3  max  412.3  | 309 412 316 348 360 362 364 357
+  new    n= 8 median  341.1  min  300.3  max  373.1  | 309 320 300 344 338 356 373 364
+  final64 n= 8 median  354.1  min  309.8  max  366.5  | 314 310 320 354 354 355 359 366
+  statsend n= 8 median  327.2  min  298.0  max  364.5  | 299 298 310 298 360 364 345 356
+## INSERT new key, after dropping the fork (exclusive again)
+  base   n= 8 median  260.6  min  232.8  max  353.6  | 233 354 236 261 260 259 265 264
+  new    n= 8 median  248.8  min  218.2  max  351.7  | 229 258 218 238 240 261 352 265
+  final64 n= 8 median  250.2  min  235.1  max  351.0  | 236 235 247 246 254 265 351 262
+  statsend n= 8 median  245.2  min  214.3  max  312.8  | 221 225 246 214 262 313 244 254

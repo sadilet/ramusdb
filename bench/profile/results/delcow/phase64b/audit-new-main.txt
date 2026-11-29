@@ -1,0 +1,33 @@
+# RamusDB shared-path DEL harness: optimize=fast libc=true key=16B value=64B
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000 rep=0 ns_op=421.8 allocs=1.921 bytes=347.2 frees=0.006 freed=0.9 in_place=0.0060 fallback=0.9940 existed=1000
+R paudit variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000 rep=0 check=ok live_bytes=105277440 census_bytes=105277440 drop_frees=1915 drop_freed=346360 live_after_drop=104931080
+R time variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=0 m=1000 rep=0 ns_op=232.6 allocs=0.631 bytes=67.2 frees=2.014 freed=173.3 in_place=1.0000 fallback=0.0000 existed=1000
+R paudit variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=0 m=1000 rep=0 check=ok live_bytes=104824952 census_bytes=104824952 drop_frees=0 drop_freed=0 live_after_drop=104824952
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 ns_op=333.7 allocs=1.064 bytes=139.8 frees=0.126 freed=18.3 in_place=0.1168 fallback=0.8832 existed=2500
+R paudit variant=prod dist=uniform warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 check=ok live_bytes=108048624 census_bytes=108048624 drop_frees=28345 drop_freed=3117544 live_after_drop=104931080
+R time variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 ns_op=255.3 allocs=0.616 bytes=66.8 frees=2.013 freed=173.2 in_place=1.0000 fallback=0.0000 existed=2500
+R paudit variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 check=ok live_bytes=104665208 census_bytes=104665208 drop_frees=0 drop_freed=0 live_after_drop=104665208
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 ns_op=273.6 allocs=0.648 bytes=71.3 frees=0.604 freed=74.9 in_place=0.5076 fallback=0.4924 existed=20000
+R paudit variant=prod dist=uniform warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 check=ok live_bytes=120599648 census_bytes=120599648 drop_frees=184938 drop_freed=15668568 live_after_drop=104931080
+R time variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 ns_op=231.3 allocs=0.614 bytes=67.5 frees=2.012 freed=173.9 in_place=1.0000 fallback=0.0000 existed=20000
+R paudit variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 check=ok live_bytes=102803768 census_bytes=102803768 drop_frees=0 drop_freed=0 live_after_drop=102803768
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 ns_op=320.8 allocs=0.614 bytes=67.5 frees=1.578 freed=138.2 in_place=0.9387 fallback=0.0614 existed=20000
+R paudit variant=prod dist=uniform warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 check=ok live_bytes=173865312 census_bytes=173865312 drop_frees=890716 drop_freed=68934232 live_after_drop=104931080
+R time variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 ns_op=293.4 allocs=0.614 bytes=67.5 frees=2.012 freed=173.9 in_place=1.0000 fallback=0.0000 existed=20000
+R paudit variant=prod_solo dist=uniform warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 check=ok live_bytes=102803768 census_bytes=102803768 drop_frees=0 drop_freed=0 live_after_drop=102803768
+R time variant=prod dist=zipf warm=set op=hit n=1000000 w0=0 m=1000 rep=0 ns_op=394.3 allocs=1.903 bytes=347.3 frees=0.008 freed=1.4 in_place=0.0080 fallback=0.9920 existed=1000
+R paudit variant=prod dist=zipf warm=set op=hit n=1000000 w0=0 m=1000 rep=0 check=ok live_bytes=105277024 census_bytes=105277024 drop_frees=1895 drop_freed=345944 live_after_drop=104931080
+R time variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=0 m=1000 rep=0 ns_op=277.8 allocs=0.617 bytes=69.8 frees=2.011 freed=176.1 in_place=1.0000 fallback=0.0000 existed=1000
+R paudit variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=0 m=1000 rep=0 check=ok live_bytes=104824776 census_bytes=104824776 drop_frees=0 drop_freed=0 live_after_drop=104824776
+R time variant=prod dist=zipf warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 ns_op=303.8 allocs=0.998 bytes=133.5 frees=0.536 freed=51.4 in_place=0.2920 fallback=0.7080 existed=2500
+R paudit variant=prod dist=zipf warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 check=ok live_bytes=106848432 census_bytes=106848432 drop_frees=16094 drop_freed=1917352 live_after_drop=104931080
+R time variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 ns_op=226.7 allocs=0.603 bytes=69.3 frees=2.010 freed=175.8 in_place=1.0000 fallback=0.0000 existed=2500
+R paudit variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=10000 m=2500 rep=0 check=ok live_bytes=104664808 census_bytes=104664808 drop_frees=0 drop_freed=0 live_after_drop=104664808
+R time variant=prod dist=zipf warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 ns_op=216.4 allocs=0.722 bytes=84.8 frees=0.917 freed=93.4 in_place=0.5590 fallback=0.4411 existed=20000
+R paudit variant=prod dist=zipf warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 check=ok live_bytes=112858560 census_bytes=112858560 drop_frees=80241 drop_freed=7927480 live_after_drop=104931080
+R time variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 ns_op=214.7 allocs=0.614 bytes=68.5 frees=2.013 freed=174.9 in_place=1.0000 fallback=0.0000 existed=20000
+R paudit variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=100000 m=20000 rep=0 check=ok live_bytes=102803528 census_bytes=102803528 drop_frees=0 drop_freed=0 live_after_drop=102803528
+R time variant=prod dist=zipf warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 ns_op=212.2 allocs=0.617 bytes=68.6 frees=1.682 freed=151.3 in_place=0.8983 fallback=0.1018 existed=20000
+R paudit variant=prod dist=zipf warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 check=ok live_bytes=128525992 census_bytes=128525992 drop_frees=296962 drop_freed=23594912 live_after_drop=104931080
+R time variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 ns_op=239.2 allocs=0.614 bytes=68.5 frees=2.013 freed=174.9 in_place=1.0000 fallback=0.0000 existed=20000
+R paudit variant=prod_solo dist=zipf warm=set op=hit n=1000000 w0=1000000 m=20000 rep=0 check=ok live_bytes=102803528 census_bytes=102803528 drop_frees=0 drop_freed=0 live_after_drop=102803528

@@ -1,0 +1,38 @@
+
+## n = 100,000   runs: base 7, new 7
+operation                                                                   base ns  spread     new ns  spread  after/before   allocs/frees/bytes/freed per op   in-place
+GET existing (Engine.get)                                                      24.9     10%*       25.1     30%*         1.01x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+GET miss, fresh key (traversal only)                                           22.7     10%        21.4     20%*         0.94x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+UPDATE existing (Engine.set, exclusive, in place)                              98.7      4%        97.9      8%          0.99x   1.00/1.00/92/92 -> 1.00/1.00/92/92   -
+UPDATE existing, Index.tryUpdateInPlace (old walk, A/B)                        85.3      4%        85.0     11%*         1.00x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+UPDATE existing, Index.trySetInPlace (combined walk, A/B)                      84.3      4%        85.0     13%*         1.01x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+INSERT new key, exclusive (Engine.set)                                         95.6      6%       104.5     10%          1.09x   2.01/0.78/140/36 -> 2.01/0.78/140/36   -
+INSERT new key, persistent (Index.set + release old)                          471.8      5%       470.9      4%          1.00x   5.06/3.83/915/812 -> 5.06/3.83/915/812   -
+SPLIT: Index.set only (old roots kept alive)                                  216.0      6%       214.3     11%*         0.99x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+SPLIT: release of the superseded roots                                        262.5      8%       260.8      9%          0.99x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+INSERT new key, in place (Index.tryInsertInPlace, exclusive root)              97.0      6%        98.5     11%*         1.02x   2.01/0.78/140/36 -> 2.01/0.78/140/36   -
+INSERT new key, fully shared root (1 SET per fork)                            230.9      6%       233.2      5%          1.01x   5.05/0.00/912/0 -> 5.05/0.00/912/0   -
+INSERT new key, sustained on a fork (parent alive)                            105.7      7%       106.1     41%*         1.00x   2.18/0.15/168/13 -> 2.18/0.15/168/13   -
+INSERT new key, parent after branching (fork alive)                            98.1      8%       103.4      9%          1.05x   2.18/0.15/168/13 -> 2.18/0.15/168/13   -
+INSERT new key, after dropping the fork (exclusive again)                      96.0      8%        98.9      9%          1.03x   2.01/0.80/139/36 -> 2.01/0.80/139/36   -
+MODEL lower bound, in-place insert (walk + 1 table + 1 entry)                  60.5     16%*       64.6     31%*         1.07x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+
+## n = 1,000,000   runs: base 7, new 7
+operation                                                                   base ns  spread     new ns  spread  after/before   allocs/frees/bytes/freed per op   in-place
+GET existing (Engine.get)                                                      50.1      7%        50.9     12%*         1.02x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+GET miss, fresh key (traversal only)                                           41.4     16%*       40.7     10%          0.98x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+UPDATE existing (Engine.set, exclusive, in place)                             112.9     26%*      173.6     40%*         1.54x   1.00/1.00/92/92 -> 1.00/1.00/92/92   -
+UPDATE existing, Index.tryUpdateInPlace (old walk, A/B)                       114.3     18%*      119.2     58%*         1.04x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+UPDATE existing, Index.trySetInPlace (combined walk, A/B)                     107.2      6%       113.0     63%*         1.05x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+INSERT new key, exclusive (Engine.set)                                        166.1      8%       165.9     22%*         1.00x   2.01/0.61/174/67 -> 2.01/0.61/174/67   -
+INSERT new key, persistent (Index.set + release old)                          737.9      5%       756.8     11%*         1.03x   5.66/4.26/1075/969 -> 5.66/4.26/1075/969   -
+SPLIT: Index.set only (old roots kept alive)                                  555.2     18%*      554.2     12%*         1.00x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+SPLIT: release of the superseded roots                                        563.8     11%*      570.8      2%          1.01x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+INSERT new key, in place (Index.tryInsertInPlace, exclusive root)             142.2      5%       137.4     10%          0.97x   2.01/0.61/174/67 -> 2.01/0.61/174/67   -
+INSERT new key, fully shared root (1 SET per fork)                            544.5     75%*      566.6     15%*         1.04x   5.64/0.00/1070/0 -> 5.64/0.00/1070/0   -
+INSERT new key, sustained on a fork (parent alive)                            260.6     22%*      291.5     17%*         1.12x   2.23/0.27/209/42 -> 2.23/0.27/209/42   -
+INSERT new key, parent after branching (fork alive)                           247.4     11%*      248.2      8%          1.00x   2.23/0.27/209/42 -> 2.23/0.27/209/42   -
+INSERT new key, after dropping the fork (exclusive again)                     199.4      5%       181.3     10%          0.91x   2.01/0.61/172/65 -> 2.01/0.61/172/65   -
+MODEL lower bound, in-place insert (walk + 1 table + 1 entry)                 115.6      8%       120.7     44%*         1.04x   0.00/0.00/0/0 -> 0.00/0.00/0/0   -
+
+* spread over runs above 10%: noisy / inconclusive

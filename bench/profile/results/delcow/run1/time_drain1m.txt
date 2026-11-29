@@ -1,0 +1,13 @@
+# RamusDB shared-path DEL harness: optimize=fast libc=true key=16B value=64B
+R time variant=solo dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=0 ns_op=176.4 allocs=0.701 bytes=60.2 frees=2.010 freed=165.2 in_place=1.0000 fallback=0.0000 existed=1000000
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=0 ns_op=371.3 allocs=1.798 bytes=313.7 frees=1.798 freed=313.7 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=base dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=0 ns_op=441.2 allocs=1.798 bytes=313.7 frees=1.798 freed=313.7 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=suffix dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=0 ns_op=153.1 allocs=0.728 bytes=63.9 frees=0.728 freed=63.9 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=1 ns_op=303.4 allocs=1.798 bytes=313.7 frees=1.798 freed=313.7 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=base dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=1 ns_op=297.4 allocs=1.798 bytes=313.7 frees=1.798 freed=313.7 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=suffix dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=1 ns_op=147.6 allocs=0.728 bytes=63.9 frees=0.728 freed=63.9 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=solo dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=1 ns_op=192.7 allocs=0.701 bytes=60.2 frees=2.010 freed=165.2 in_place=1.0000 fallback=0.0000 existed=1000000
+R time variant=base dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=2 ns_op=293.2 allocs=1.798 bytes=313.7 frees=1.798 freed=313.7 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=suffix dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=2 ns_op=150.5 allocs=0.728 bytes=63.9 frees=0.728 freed=63.9 in_place=0.7241 fallback=0.2759 existed=1000000
+R time variant=solo dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=2 ns_op=206.5 allocs=0.701 bytes=60.2 frees=2.010 freed=165.2 in_place=1.0000 fallback=0.0000 existed=1000000
+R time variant=prod dist=uniform warm=set op=hit n=1000000 w0=0 m=1000000 rep=2 ns_op=294.6 allocs=1.798 bytes=313.7 frees=1.798 freed=313.7 in_place=0.7241 fallback=0.2759 existed=1000000
