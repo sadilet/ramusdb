@@ -1,0 +1,4 @@
+# archstudy_profile: optimize=safe libc=true engine=ledger key=16B value=64B
+R sweep eng=ledger seeds=10 ops=60 runs=3418 runs_with_failure=3398 failure_checks=3398 script_allocs_total=3398 index_allocs=3126 ledger_allocs=156 final_records_total=46
+# archstudy_profile: optimize=safe libc=true engine=origin key=16B value=64B
+R sweep eng=origin seeds=10 ops=60 runs=3706 runs_with_failure=3686 failure_checks=3686 script_allocs_total=3686 index_allocs=3570 ledger_allocs=0 final_records_total=0

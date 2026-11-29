@@ -1,0 +1,108 @@
+# archstudy_profile: optimize=fast libc=true engine=plain key=16B value=64B
+R life eng=prod what=branch_value_size bytes=32
+R life eng=prod what=fork_delete_pair ns=40
+R life eng=prod what=delete_child_with_changes k=1000 ns=199708
+R life eng=prod what=delete_child_with_changes k=10000 ns=1487750
+R life eng=prod what=delete_child_with_changes k=100000 ns=11785791
+R life eng=prod what=delete_child_with_changes k=1000000 ns=48518291
+R life eng=prod what=nested_chain_10x1k build_ns=5405042 delete_all_ns=2980000
+R life eng=prod what=100_branches fork_ns=14875 delete_ns=3292
+# archstudy_profile: optimize=fast libc=true engine=plain key=16B value=64B
+R life eng=ctl what=branch_value_size bytes=32
+R life eng=ctl what=fork_delete_pair ns=32
+R life eng=ctl what=delete_child_with_changes k=1000 ns=169917
+R life eng=ctl what=delete_child_with_changes k=10000 ns=1558125
+R life eng=ctl what=delete_child_with_changes k=100000 ns=12142500
+R life eng=ctl what=delete_child_with_changes k=1000000 ns=49092375
+R life eng=ctl what=nested_chain_10x1k build_ns=4870333 delete_all_ns=2580417
+R life eng=ctl what=100_branches fork_ns=11709 delete_ns=2541
+# archstudy_profile: optimize=fast libc=true engine=origin key=16B value=64B
+R life eng=origin what=branch_value_size bytes=56
+R life eng=origin what=fork_delete_pair ns=55
+R life eng=origin what=delete_child_with_changes k=1000 ns=194334
+R life eng=origin what=delete_child_with_changes k=10000 ns=1693459
+R life eng=origin what=delete_child_with_changes k=100000 ns=15147959
+R life eng=origin what=delete_child_with_changes k=1000000 ns=63635792
+R life eng=origin what=nested_chain_10x1k build_ns=4898750 delete_all_ns=2515083
+R life eng=origin what=100_branches fork_ns=25208 delete_ns=2750
+# archstudy_profile: optimize=fast libc=true engine=ledger key=16B value=64B
+R life eng=ledger what=branch_value_size bytes=56
+R life eng=ledger what=fork_delete_pair ns=40
+R life eng=ledger what=delete_child_with_changes k=1000 ns=192958
+R life eng=ledger what=delete_child_with_changes k=10000 ns=1574250
+R life eng=ledger what=delete_child_with_changes k=100000 ns=13159917
+R life eng=ledger what=delete_child_with_changes k=1000000 ns=59611250
+R life eng=ledger what=nested_chain_10x1k build_ns=6412667 delete_all_ns=2648958
+R life eng=ledger what=100_branches fork_ns=24333 delete_ns=2917
+# archstudy_profile: optimize=fast libc=true engine=plain key=16B value=64B
+R life eng=prod what=branch_value_size bytes=32
+R life eng=prod what=fork_delete_pair ns=50
+R life eng=prod what=delete_child_with_changes k=1000 ns=184417
+R life eng=prod what=delete_child_with_changes k=10000 ns=1649334
+R life eng=prod what=delete_child_with_changes k=100000 ns=13516166
+R life eng=prod what=delete_child_with_changes k=1000000 ns=53533125
+R life eng=prod what=nested_chain_10x1k build_ns=4799416 delete_all_ns=2733459
+R life eng=prod what=100_branches fork_ns=8875 delete_ns=2542
+# archstudy_profile: optimize=fast libc=true engine=plain key=16B value=64B
+R life eng=ctl what=branch_value_size bytes=32
+R life eng=ctl what=fork_delete_pair ns=38
+R life eng=ctl what=delete_child_with_changes k=1000 ns=184250
+R life eng=ctl what=delete_child_with_changes k=10000 ns=1546250
+R life eng=ctl what=delete_child_with_changes k=100000 ns=12197417
+R life eng=ctl what=delete_child_with_changes k=1000000 ns=47876584
+R life eng=ctl what=nested_chain_10x1k build_ns=4961416 delete_all_ns=2571584
+R life eng=ctl what=100_branches fork_ns=11417 delete_ns=2458
+# archstudy_profile: optimize=fast libc=true engine=origin key=16B value=64B
+R life eng=origin what=branch_value_size bytes=56
+R life eng=origin what=fork_delete_pair ns=35
+R life eng=origin what=delete_child_with_changes k=1000 ns=217917
+R life eng=origin what=delete_child_with_changes k=10000 ns=1675834
+R life eng=origin what=delete_child_with_changes k=100000 ns=11739000
+R life eng=origin what=delete_child_with_changes k=1000000 ns=48753625
+R life eng=origin what=nested_chain_10x1k build_ns=4802958 delete_all_ns=2544000
+R life eng=origin what=100_branches fork_ns=18125 delete_ns=2583
+# archstudy_profile: optimize=fast libc=true engine=ledger key=16B value=64B
+R life eng=ledger what=branch_value_size bytes=56
+R life eng=ledger what=fork_delete_pair ns=43
+R life eng=ledger what=delete_child_with_changes k=1000 ns=213375
+R life eng=ledger what=delete_child_with_changes k=10000 ns=1644042
+R life eng=ledger what=delete_child_with_changes k=100000 ns=13004041
+R life eng=ledger what=delete_child_with_changes k=1000000 ns=58839166
+R life eng=ledger what=nested_chain_10x1k build_ns=6523458 delete_all_ns=2663208
+R life eng=ledger what=100_branches fork_ns=14709 delete_ns=2791
+# archstudy_profile: optimize=fast libc=true engine=plain key=16B value=64B
+R life eng=prod what=branch_value_size bytes=32
+R life eng=prod what=fork_delete_pair ns=35
+R life eng=prod what=delete_child_with_changes k=1000 ns=212334
+R life eng=prod what=delete_child_with_changes k=10000 ns=1530583
+R life eng=prod what=delete_child_with_changes k=100000 ns=12108292
+R life eng=prod what=delete_child_with_changes k=1000000 ns=49111709
+R life eng=prod what=nested_chain_10x1k build_ns=5030167 delete_all_ns=2789791
+R life eng=prod what=100_branches fork_ns=10041 delete_ns=2917
+# archstudy_profile: optimize=fast libc=true engine=plain key=16B value=64B
+R life eng=ctl what=branch_value_size bytes=32
+R life eng=ctl what=fork_delete_pair ns=43
+R life eng=ctl what=delete_child_with_changes k=1000 ns=173083
+R life eng=ctl what=delete_child_with_changes k=10000 ns=1519167
+R life eng=ctl what=delete_child_with_changes k=100000 ns=12539167
+R life eng=ctl what=delete_child_with_changes k=1000000 ns=48389958
+R life eng=ctl what=nested_chain_10x1k build_ns=4939375 delete_all_ns=2556917
+R life eng=ctl what=100_branches fork_ns=11625 delete_ns=2667
+# archstudy_profile: optimize=fast libc=true engine=origin key=16B value=64B
+R life eng=origin what=branch_value_size bytes=56
+R life eng=origin what=fork_delete_pair ns=37
+R life eng=origin what=delete_child_with_changes k=1000 ns=191792
+R life eng=origin what=delete_child_with_changes k=10000 ns=1509834
+R life eng=origin what=delete_child_with_changes k=100000 ns=12164375
+R life eng=origin what=delete_child_with_changes k=1000000 ns=47885209
+R life eng=origin what=nested_chain_10x1k build_ns=4871416 delete_all_ns=2513875
+R life eng=origin what=100_branches fork_ns=11959 delete_ns=2500
+# archstudy_profile: optimize=fast libc=true engine=ledger key=16B value=64B
+R life eng=ledger what=branch_value_size bytes=56
+R life eng=ledger what=fork_delete_pair ns=42
+R life eng=ledger what=delete_child_with_changes k=1000 ns=188417
+R life eng=ledger what=delete_child_with_changes k=10000 ns=1648250
+R life eng=ledger what=delete_child_with_changes k=100000 ns=14017250
+R life eng=ledger what=delete_child_with_changes k=1000000 ns=58646750
+R life eng=ledger what=nested_chain_10x1k build_ns=6380958 delete_all_ns=2625875
+R life eng=ledger what=100_branches fork_ns=13375 delete_ns=2833

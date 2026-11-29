@@ -13,6 +13,7 @@ Two levels of measurement:
 | branches (in process) | `branch_bench.sh` + `harness/branch_profile.zig` | fork cost, writes after a fork, recovery of in-place mutation, memory per branch, discarding (Phase 6.2, `reports/BRANCH_REPORT.md`) |
 | COW write cost (in process) | `cow_bench.sh` + `harness/cow_profile.zig` | exact per-write counts of a shared-path write, timing by path class, and the shared-suffix experiment; runs on generated copies of `trie_index.zig` (Phase 6.3, `reports/COW_REPORT.md`) |
 | shared-path DEL (in process) | `del_cow_bench.sh` + `harness/del_cow_profile.zig` | exact per-DEL counts on a fork by path class and collapse, timing, and the shared-suffix DEL experiment with differential fuzz and OOM sweep; runs on generated copies of `trie_index.zig` (Phase 6.4, `reports/DEL_COW_REPORT.md`) |
+| branch net DIFF, Phase 7 (in process, research only) | `netdiff_bench.sh` + `harness/netdiff_profile.zig` (7a, origin root); `archstudy_bench.sh` / `archstudy_variant.sh` + `harness/archstudy_profile.zig` (origin root vs net-change ledger) | prototype DIFF latency, retained memory and write-path impact on generated copies of the engine; DIFF is deferred and not in production (`docs/research/README.md`, `docs/research/PHASE7_DIFF_DECISION.md`) |
 
 The server level is what the README numbers come from. The index level explains them.
 

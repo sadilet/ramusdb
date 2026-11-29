@@ -1,0 +1,2 @@
+# archstudy_profile: optimize=safe libc=true engine=ledger key=16B value=64B
+R sweep eng=ledger seeds=10 ops=60 runs=3414 runs_with_failure=3394 failure_checks=3394 script_allocs_total=3394 index_allocs=3126 ledger_allocs=152 final_records_total=46

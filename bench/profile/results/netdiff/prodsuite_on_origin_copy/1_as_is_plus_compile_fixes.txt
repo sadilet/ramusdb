@@ -1,0 +1,46 @@
+test
++- run test 269 pass, 15 fail (284 total)
+error: 'tests.branch_test.test.every branch owns exactly one root reference' failed:
+       expected 3, found 5
+error: 'tests.branch_isolation_test.test.model-based: random operations over several branches match a plain-copy model' failed:
+       expected 5, found 10
+       model-based test failed with seed 1
+error: 'tests.memory_test.test.branches share the tables of their common ancestor, counted exactly' failed:
+       expected 3, found 5
+error: 'tests.inplace_test.test.randomized multi-branch model (seed 1)' failed without output
+error: 'tests.inplace_test.test.randomized multi-branch model (seed 2)' failed without output
+error: 'tests.inplace_test.test.randomized multi-branch model (seed 3)' failed without output
+error: 'tests.inplace_test.test.randomized multi-branch model (seed 4, longer)' failed without output
+error: 'tests.inplace_del_test.test.a snapshot branch never changes while the other branch deletes everything' failed:
+       expected 500, found 390
+error: 'tests.inplace_del_test.test.a DEL on a fork regains exclusivity when the parent branch is dropped' failed:
+       expected 1, found 0
+error: 'tests.inplace_del_test.test.entry shared with another version is released once and survives there' failed:
+       expected 1, found 2
+error: 'tests.inplace_insert_test.test.an insert on a fork regains exclusivity when the parent branch is dropped' failed:
+       expected 1, found 0
+error: 'tests.suffix_set_test.test.Engine.set on a fork: after the first write the root table is never replaced again' failed:
+       expected 2, found 3
+error: 'tests.suffix_del_test.test.Engine.del on a fork: after the first DEL the root table is never replaced again' failed:
+       expected 2, found 3
+error: 'tests.ownership_test.test.ownership fuzz: random SET/DEL/BRANCH/DELBRANCH over many branches, with witnesses and allocation failures' failed:
+       ownership verification: 3 branches but 6 live root references
+       
+       OWNERSHIP VERIFICATION FAILED
+         seed 0 (hash wyhash64), tier quick, operation 24 of 2000, last clean full check at operation 0
+         replay:  zig build test-ownership -Dseed=0 -Dops=25 -Dcheck-every=1
+         (the failing operation is the last one when -Dcheck-every=1; the printed
+          operation may be up to 25 later than the first corrupting one otherwise)
+error: 'tests.ownership_test.test.allocation failure at every allocation of random scripts leaves every branch intact' failed:
+       ownership verification: 7 branches but 13 live root references
+       
+       ALLOCATION-FAILURE SWEEP FAILED: seed 0, failing allocation #3, operation 50
+         replay: zig build test-ownership -Dseed=0 -Dops=50
+failed command: ./.zig-cache/o/02317d835d9d8f6d2e24ec41cc5bc07c/test --cache-dir=./.zig-cache --seed=0x5433d1e --listen=-
+
+Build Summary: 2/4 steps succeeded (1 failed); 269/284 tests passed (15 failed)
+test transitive failure
++- run test 269 pass, 15 fail (284 total)
+   +- compile test safe native success 14s MaxRSS:687M
+      +- options cached
+

@@ -1,0 +1,8 @@
+# archstudy_profile: optimize=safe libc=true engine=ledger key=16B value=64B
+R selftest_directed eng=ledger hash=wyhash64 ok=1
+R selftest_directed eng=ledger hash=12bit ok=1
+R selftest_directed eng=ledger hash=10bit ok=1
+R selftest_directed eng=ledger hash=3bit ok=1
+R selftest_directed eng=ledger hash=collide_all ok=1
+R selftest_cov eng=ledger part=directed seeds=0 ops=0 checks=295 diffs_checked=405 limit_checks=405 added=6500 updated=2820 removed=8075 empty_diffs=110 engine_calls=30405 armed_calls=0 injected_failures=0 failure_checks=0 max_records=2000
+R selftest_cov eng=ledger part=fuzz seeds=300 ops=3000 checks=54180 diffs_checked=278799 limit_checks=278799 added=450075 updated=179457 removed=109097 empty_diffs=72211 engine_calls=904957 armed_calls=90391 injected_failures=35880 failure_checks=35880 max_records=87

@@ -1,0 +1,8 @@
+# netdiff_profile: optimize=safe libc=true origin_engine=true key=16B value=64B
+R selftest_directed hash=wyhash64 ok=1
+R selftest_directed hash=12bit ok=1
+R selftest_directed hash=10bit ok=1
+R selftest_directed hash=3bit ok=1
+R selftest_directed hash=collide_all ok=1
+R selftest_cov part=directed seeds=400 ops=4000 checks=220 diffs_checked=1140 limit_checks=285 added=6440 updated=2760 removed=8015 empty_diffs=80 untouched=20 table_pairs=9654 entry_pairs=3385 one_sided_tables=8445 entry_vs_table_a=599 entry_vs_table_b=218 bucket_pairs=734 bucket_key_cmps=3551361
+R selftest_cov part=fuzz seeds=400 ops=4000 checks=32400 diffs_checked=697224 limit_checks=174306 added=312469 updated=135123 removed=88188 empty_diffs=38669 untouched=30774 table_pairs=1676100 entry_pairs=146778 one_sided_tables=11049 entry_vs_table_a=45475 entry_vs_table_b=12194 bucket_pairs=110023 bucket_key_cmps=14193037

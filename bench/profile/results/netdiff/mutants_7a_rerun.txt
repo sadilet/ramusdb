@@ -1,0 +1,14 @@
+# Regenerated 2026-11-30 (the original Phase 7a output was in a session scratchpad lost to a reboot).
+# Same script (bench/profile/harness/netdiff_mutants.py, unchanged since 7a) against the regenerated origin tree.
+Mon Nov 30 01:25:47 EET 2026
+value_never_compared: CAUGHT (exit 1) error: DiffMismatch
+entry_vs_table_match_ignores_value: CAUGHT (exit 1) error: DiffMismatch
+bucket_by_pointer_only: CAUGHT (exit 1) error: DuplicateChange
+one_sided_wrong_kind: CAUGHT (exit 1) error: DiffMismatch
+different_keys_forget_added: CAUGHT (exit 1) error: DiffMismatch
+intersection_not_union: CAUGHT (exit 1) error: DuplicateChange
+skip_equal_tables_in_wrong_place: CAUGHT (exit 1) error: DiffMismatch
+origin_not_retained: CAUGHT (exit -6) ???:?:?: 0x18a8044e3 in start (/usr/lib/dyld)
+origin_not_released_on_delete: CAUGHT (exit -6) ???:?:?: 0x18a8044e3 in start (/usr/lib/dyld)
+limit_off_by_one: CAUGHT (exit 1) error: LimitCount
+caught 10 / 10

@@ -1,0 +1,18 @@
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R forkcost eng=prod n=1000000 pairs=100000 ns_per_pair_med=28.4
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R forkcost eng=ctl n=1000000 pairs=100000 ns_per_pair_med=87.4
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R forkcost eng=origin n=1000000 pairs=100000 ns_per_pair_med=30.3
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R forkcost eng=prod n=1000000 pairs=100000 ns_per_pair_med=28.5
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R forkcost eng=ctl n=1000000 pairs=100000 ns_per_pair_med=31.0
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R forkcost eng=origin n=1000000 pairs=100000 ns_per_pair_med=32.6
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R forkcost eng=prod n=1000000 pairs=100000 ns_per_pair_med=33.8
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R forkcost eng=ctl n=1000000 pairs=100000 ns_per_pair_med=33.0
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R forkcost eng=origin n=1000000 pairs=100000 ns_per_pair_med=33.2

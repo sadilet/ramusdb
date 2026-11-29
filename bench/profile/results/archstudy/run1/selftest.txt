@@ -1,0 +1,16 @@
+# archstudy_profile: optimize=safe libc=true engine=ledger key=16B value=64B
+R selftest_directed eng=ledger hash=wyhash64 ok=1
+R selftest_directed eng=ledger hash=12bit ok=1
+R selftest_directed eng=ledger hash=10bit ok=1
+R selftest_directed eng=ledger hash=3bit ok=1
+R selftest_directed eng=ledger hash=collide_all ok=1
+R selftest_cov eng=ledger part=directed seeds=0 ops=0 checks=295 diffs_checked=405 limit_checks=405 added=6500 updated=2820 removed=8075 empty_diffs=110 engine_calls=30405 armed_calls=0 injected_failures=0 failure_checks=0 max_records=2000
+R selftest_cov eng=ledger part=fuzz seeds=300 ops=3000 checks=54211 diffs_checked=277106 limit_checks=277106 added=444432 updated=179875 removed=107324 empty_diffs=71642 engine_calls=905003 armed_calls=90138 injected_failures=35911 failure_checks=35911 max_records=81
+# archstudy_profile: optimize=safe libc=true engine=origin key=16B value=64B
+R selftest_directed eng=origin hash=wyhash64 ok=1
+R selftest_directed eng=origin hash=12bit ok=1
+R selftest_directed eng=origin hash=10bit ok=1
+R selftest_directed eng=origin hash=3bit ok=1
+R selftest_directed eng=origin hash=collide_all ok=1
+R selftest_cov eng=origin part=directed seeds=0 ops=0 checks=295 diffs_checked=405 limit_checks=405 added=6500 updated=2820 removed=8075 empty_diffs=110 engine_calls=30405 armed_calls=0 injected_failures=0 failure_checks=0 max_records=0
+R selftest_cov eng=origin part=fuzz seeds=300 ops=3000 checks=51321 diffs_checked=260365 limit_checks=260365 added=414928 updated=170092 removed=101643 empty_diffs=67127 engine_calls=905528 armed_calls=90622 injected_failures=33021 failure_checks=33021 max_records=0

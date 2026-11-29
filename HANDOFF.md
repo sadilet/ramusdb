@@ -1,6 +1,7 @@
 # RamusDB: session handoff
 
-Snapshot for a fresh session. Last updated 2026-11-29 at commit `b414dce`.
+Snapshot for a fresh session. Last updated 2026-11-30 at commit `dc0f5e8`, with the
+closed Phase 7 research uncommitted on top (listed below).
 Read `CLAUDE.md` first, then this file, then verify against the repository.
 
 ## Project
@@ -14,12 +15,15 @@ Overview: [README.md](README.md).
 ## Current state
 
 - Phases 1-5b done; Phase 6 sub-phases 6.1, 6.2, 6.3, 6.3b, 6.4, 6.4b done.
-  The latest completed phase is **6.4b** (shared-suffix DEL in `Engine.del`).
-- Working tree clean on `main` at the time of writing.
-- Recorded gates for 6.4b (from the `LIMITATIONS.md` log, not re-run when this
-  file was written): `zig build test` 284/284 in Debug and ReleaseSafe,
-  `zig build test-ownership` 12/12 in the quick, regular and stress tiers,
-  `zig fmt --check src` clean, mutation survey 15/15.
+  The latest completed implementation phase is **6.4b** (shared-suffix DEL in `Engine.del`).
+- **Phase 7 (branch net DIFF) is closed as a research phase.** DIFF is deferred and not
+  implemented; nothing in `src/`, `build.zig` or production tests changed. Uncommitted:
+  `docs/research/` (12 files incl. `README.md` index and the decision record),
+  `bench/profile/` Phase 7 scripts and harnesses (`*netdiff*`, `*archstudy*`, `*ledger*`,
+  `model_diff.py`), `bench/profile/results/{netdiff,archstudy}/`, edits to `LIMITATIONS.md`,
+  `bench/profile/README.md` (one table row) and this file.
+- Recorded 6.4b gates (LIMITATIONS log, not re-run here): `zig build test` 284/284 Debug and
+  ReleaseSafe; `test-ownership` 12/12 all tiers; `zig fmt --check src` clean; mutants 15/15.
 
 ## Architecture (where to look)
 
@@ -56,18 +60,15 @@ Overview: [README.md](README.md).
 
 | Commit | What |
 |---|---|
+| `dc0f5e8` | `HANDOFF.md` and the session-handoff rules in `CLAUDE.md` |
 | `b414dce` | Graphify skill and `graphify-out/` |
 | `bd716fb` | Phase 6.4b benchmarks and results |
 | `0df0863` | Phase 6.4b: shared-suffix DEL in `Engine.del` (base for A/B: `60fe821`) |
 | `cbc8c4a` | Phase 6.3b benchmarks and results |
 | `99c8f16` | Phase 6.3b: shared-suffix SET in `Engine.set` |
-| `9fc5ac7` | Phase 6.1: ownership verification, randomized branch isolation |
-| `391a89e` | Table allocation alignment fix (L72) |
 
-Measured effect (Apple A18 Pro, 1M keys, details in the reports):
-SET on a fork 1.76x faster over the first 1M writes (289 -> 164 ns,
-336 -> 104 B); DEL on a fork 1.6x-2.6x faster during the first 300k writes,
-64-87% fewer bytes.
+Measured (A18 Pro, 1M keys): SET on a fork 1.76x faster over the first 1M writes;
+DEL on a fork 1.6x-2.6x faster over the first 300k writes, 64-87% fewer bytes.
 
 ## Settled decisions
 
@@ -78,37 +79,61 @@ SET on a fork 1.76x faster over the first 1M writes (289 -> 164 ns,
   Smaller fan-out: only modeled, not recommended.
 - Server is RESP2 only; no persistence, auth or RESP3 (L45, L46, L53).
 
+## Branch net DIFF (Phase 7, closed): decision
+
+Recorded in [PHASE7_DIFF_DECISION.md](docs/research/PHASE7_DIFF_DECISION.md) (authoritative;
+index of all Phase 7 documents and artifacts: [docs/research/README.md](docs/research/README.md)).
+- If DIFF is ever implemented, **origin root (A)** is the preferred architecture.
+- The per-branch **net-change ledger (B / B') is rejected** in its measured form.
+- Origin root is **not approved** for production; **DIFF is deferred** (no demonstrated
+  product need); **Phase 7b is not approved or scheduled**. Revisit only with a concrete use
+  case (the decision record lists what would then apply).
+
+Findings behind it (measured on generated prototypes; one non-idle laptop; details in the
+reports, not repeated here):
+- A: correct (oracle fuzz, injected OOM, 10/10 mutants); pins paths only when both sides
+  diverge or a parent is deleted; write cost 1.00x on a fork, transient losses where the fork
+  version stays shared (up to ~1.6x early, 1.04-1.11x over 1M writes); DIFF cost follows
+  written paths, so cancelled changes cost like real ones. The 7a unforked-DEL gate window
+  (+6.2% / +6.6%) measured 1.023x in a later session: inconclusive.
+- B / B': correct and atomic (35.9k injected OOM failures, sweep, 12/12 mutants), ownership
+  counts identical to the control; but every derivative's writes cost 1.5-1.8x, persistently;
+  B's map made revert churn up to 19.6x, B' (array map) fixes churn only; DIFF 9-22x faster
+  than A; 43-71 B per changed key even when A pins nothing; needs new index API.
+- Provisional semantics, if revisited: DIFF only on derivatives, `[kind, key]`, LIMIT +
+  `more`, no total. No SCAN/KEYS exists (L22).
+
 ## Open issues
 
 Verified as open in [LIMITATIONS.md](LIMITATIONS.md) (statuses there are
 authoritative):
 
-- **L87**: possible residual cost up to ~10% on exclusive UPDATE at 1M keys
-  after 6.3b; code-generation sensitivity of the hot path. Unresolved.
-- **L92**: possible cost up to ~8% on exclusive DEL hits after 6.4b.
-  Unresolved; IQRs overlap in every cell.
-- **L79**: after a fork, uniform writes stay on the COW path for a long time
-  (improved by 6.3b/6.4b; L84 describes the remaining inherent cost).
-- **L59**: server contention on the global command mutex (~62% parked at 8
-  clients).
-- Others open: L20 (branch names unvalidated), L22 (no key enumeration, merge,
-  diff), L23 (manual test registration), L33 (hash flooding, fixed seed), L42
+- **L87** / **L92**: possible residual cost up to ~10% (exclusive UPDATE, 1M keys,
+  after 6.3b) / ~8% (exclusive DEL hits, after 6.4b). Unresolved; IQRs overlap.
+- **L79**: after a fork, uniform writes stay on the COW path for long (L84: inherent).
+- **L59**: server contention on the global command mutex (~62% parked at 8 clients).
+- **L93** (DIFF research, code reading only): a connection's reply buffer keeps its peak
+  capacity until disconnect (`server.zig:155`).
+- **L94** (new, 7a, verified): production binaries write stdout/stderr positionally;
+  appending (`>>`) to a file overwrites it from offset 0. Fix: `initStreaming`.
+- Others open: L20 (branch names unvalidated), L22 (no enumeration/merge/diff; pre-existing,
+  closure note added), L23 (manual test registration), L33 (hash flooding, fixed seed), L42
   (no graceful shutdown), L77 (mutation survey is manual).
 
-Hypotheses, not verified: the reports suggest a Linux run with pinned cores and
-performance counters could settle L87 and L92 (laptop timing modes,
-`DEL_COW_REPORT.md` 10.7). `COW_REPORT.md` names the first-writes privatization
-cost (L84) as a further candidate.
+Hypotheses, not verified: a Linux run with pinned cores and performance counters could
+settle L87 and L92 (`DEL_COW_REPORT.md` 10.7); the first-writes privatization cost (L84)
+is a further candidate (`COW_REPORT.md`).
 
 ## Next agreed task
 
-None recorded in the repository. The candidates above are suggestions from the
-reports, not agreed tasks.
+None agreed. Phase 7 is closed; the next task is **not** Phase 7b (not approved, not
+scheduled; DIFF deferred). Open suggestions from earlier reports, none agreed: L87 / L92
+(a pinned-core Linux run), L84, the L94 fix.
 
 ## References
 
 - [README.md](README.md): overview, benchmark snapshot, COW write cost.
-- [LIMITATIONS.md](LIMITATIONS.md): register (L1-L92) and per-phase log.
+- [LIMITATIONS.md](LIMITATIONS.md): register (L1-L94) and per-phase log.
 - [docs/MEMORY.md](docs/MEMORY.md): memory ownership and invariants.
 - [docs/SERVER.md](docs/SERVER.md): commands, RESP support, server design.
 - [docs/TESTING.md](docs/TESTING.md): test tiers, replay, mutation survey.
@@ -117,4 +142,6 @@ reports, not agreed tasks.
 - Reports in `bench/profile/reports/`: `UPDATE_REPORT.md`, `DEL_REPORT.md`,
   `SET_REPORT.md`, `BRANCH_REPORT.md` (6.2), `COW_REPORT.md` (6.3, 6.3b in
   section 10), `DEL_COW_REPORT.md` (6.4, 6.4b in section 10).
+- [docs/research/README.md](docs/research/README.md): Phase 7 index; decision in
+  [PHASE7_DIFF_DECISION.md](docs/research/PHASE7_DIFF_DECISION.md).
 - `graphify-out/GRAPH_REPORT.md`: code graph (navigation aid only).

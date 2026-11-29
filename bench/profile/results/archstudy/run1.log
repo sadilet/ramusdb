@@ -1,0 +1,10 @@
+== selftest
+== sweep
+== diff
+== diff 10m
+== mem
+== life
+== write
+== latency
+done
+exit=0

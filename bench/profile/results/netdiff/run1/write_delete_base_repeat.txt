@@ -1,0 +1,90 @@
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=244.0 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=227.1 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=248.3 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=249.4 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=240.5 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=254.3 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=277.0 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=240.8 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=275.6 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=252.2 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=254.8 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=238.5 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=254.8 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=253.1 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=240.8 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=243.3 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=228.6 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=248.5 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=245.1 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=237.9 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=239.0 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=237.5 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=242.7 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=248.0 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=237.5 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=246.1 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=235.1 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=248.4 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=249.0 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=236.9 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=240.7 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=235.5 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=237.1 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=234.0 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=231.0 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=239.0 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=239.0 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=257.8 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=249.9 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=237.4 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=241.5 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=233.4 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=266.8 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=250.9 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=236.9 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=286.6 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=238.0 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=247.2 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=253.8 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=242.6 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=236.9 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=257.6 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=244.7 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=249.8 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=238.5 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=307.4 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=270.4 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=234.0 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=246.8 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=239.3 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=286.0 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=254.3 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=253.4 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=264.9 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=prod op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=252.8 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=false key=16B value=64B
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=240.2 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=250.0 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=241.1 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=249.0 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=ctl op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=238.5 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=0 hi=1000 ns_op=293.0 allocs_op=0.619 bytes_op=68.2 inplace_pct=100.0 live=104824792
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=1000 hi=10000 ns_op=251.7 allocs_op=0.614 bytes_op=67.0 inplace_pct=100.0 live=103867656
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=10000 hi=30000 ns_op=237.8 allocs_op=0.619 bytes_op=68.7 inplace_pct=100.0 live=101742056
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=30000 hi=100000 ns_op=255.1 allocs_op=0.622 bytes_op=69.2 inplace_pct=100.0 live=94305416
+R win eng=origin op=delete arm=base rep=0 n=1000000 lo=100000 hi=300000 ns_op=236.9 allocs_op=0.633 bytes_op=69.6 inplace_pct=100.0 live=73093208

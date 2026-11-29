@@ -1,0 +1,9 @@
+== selftest
+== diff
+== diff 10m
+== diffcol
+== mem
+== forkcost
+== write
+done
+exit=0

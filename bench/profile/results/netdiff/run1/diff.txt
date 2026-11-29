@@ -1,0 +1,295 @@
+# netdiff_profile: optimize=fast libc=true origin_engine=true key=16B value=64B
+R diffsetup n=100000 populate_ms=12 live_idx=10514744
+R diffwork main scen=untouched n=100000 variant=b0 table_pairs=0 slots=0 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=untouched n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=untouched n=100000 variant=b0 cold=1 reps=7 changes=0 ns_med=41 ns_min=0 ns_max=42 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b1 cold=1 reps=7 changes=0 ns_med=41 ns_min=0 ns_max=42 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b2 cold=1 reps=7 changes=0 ns_med=2618875 ns_min=1705666 ns_max=2663042 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b3 cold=1 reps=7 changes=0 ns_med=6667833 ns_min=4294458 ns_max=6980500 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b0 cold=0 reps=7 changes=0 ns_med=19 ns_min=16 ns_max=21 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b1 cold=0 reps=7 changes=0 ns_med=18 ns_min=17 ns_max=19 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b2 cold=0 reps=7 changes=0 ns_med=653218 ns_min=633333 ns_max=658312 apply_ms=0
+R difftime main scen=untouched n=100000 variant=b3 cold=0 reps=7 changes=0 ns_med=2326680 ns_min=2162847 ns_max=2440444 apply_ms=0
+R diffwork main scen=noop1 n=100000 variant=b0 table_pairs=1679 slots=24562 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=noop1 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=noop1 n=100000 variant=b0 cold=1 reps=7 changes=0 ns_med=190625 ns_min=183375 ns_max=198750 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b1 cold=1 reps=7 changes=0 ns_med=635458 ns_min=609833 ns_max=685916 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b2 cold=1 reps=7 changes=0 ns_med=2794083 ns_min=2047583 ns_max=2954000 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b3 cold=1 reps=7 changes=0 ns_med=7016042 ns_min=5580375 ns_max=7345833 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b0 cold=0 reps=7 changes=0 ns_med=34568 ns_min=29957 ns_max=41053 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b1 cold=0 reps=7 changes=0 ns_med=404685 ns_min=369988 ns_max=513275 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b2 cold=0 reps=7 changes=0 ns_med=779011 ns_min=628770 ns_max=843819 apply_ms=0
+R difftime main scen=noop1 n=100000 variant=b3 cold=0 reps=7 changes=0 ns_med=2558916 ns_min=2220305 ns_max=3127729 apply_ms=0
+R diffwork main scen=setback1 n=100000 variant=b0 table_pairs=1704 slots=24228 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=setback1 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=setback1 n=100000 variant=b0 cold=1 reps=7 changes=0 ns_med=208083 ns_min=197709 ns_max=363416 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b1 cold=1 reps=7 changes=0 ns_med=646250 ns_min=605958 ns_max=843792 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b2 cold=1 reps=7 changes=0 ns_med=2289250 ns_min=2031791 ns_max=3953167 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b3 cold=1 reps=7 changes=0 ns_med=5494875 ns_min=4997166 ns_max=8864625 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b0 cold=0 reps=7 changes=0 ns_med=36835 ns_min=31180 ns_max=39869 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b1 cold=0 reps=7 changes=0 ns_med=383645 ns_min=375279 ns_max=463704 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b2 cold=0 reps=7 changes=0 ns_med=712078 ns_min=635906 ns_max=784226 apply_ms=0
+R difftime main scen=setback1 n=100000 variant=b3 cold=0 reps=7 changes=0 ns_med=2618291 ns_min=2493805 ns_max=2769541 apply_ms=0
+R diffwork main scen=insdel1 n=100000 variant=b0 table_pairs=1487 slots=23598 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=insdel1 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=insdel1 n=100000 variant=b0 cold=1 reps=7 changes=0 ns_med=106208 ns_min=101625 ns_max=116625 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b1 cold=1 reps=7 changes=0 ns_med=515875 ns_min=505542 ns_max=538708 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b2 cold=1 reps=7 changes=0 ns_med=2658958 ns_min=1701000 ns_max=2824667 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b3 cold=1 reps=7 changes=0 ns_med=5428250 ns_min=3921000 ns_max=6796709 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b0 cold=0 reps=7 changes=0 ns_med=25682 ns_min=22326 ns_max=28316 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b1 cold=0 reps=7 changes=0 ns_med=383157 ns_min=352722 ns_max=412701 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b2 cold=0 reps=7 changes=0 ns_med=719351 ns_min=634791 ns_max=759714 apply_ms=0
+R difftime main scen=insdel1 n=100000 variant=b3 cold=0 reps=7 changes=0 ns_med=2289944 ns_min=2219152 ns_max=2394902 apply_ms=0
+R diffwork main scen=delre1 n=100000 variant=b0 table_pairs=1705 slots=23857 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=delre1 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=delre1 n=100000 variant=b0 cold=1 reps=7 changes=0 ns_med=191458 ns_min=181666 ns_max=198583 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b1 cold=1 reps=7 changes=0 ns_med=567667 ns_min=548292 ns_max=602833 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b2 cold=1 reps=7 changes=0 ns_med=2629166 ns_min=2011167 ns_max=2886292 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b3 cold=1 reps=7 changes=0 ns_med=6900292 ns_min=4693292 ns_max=7124708 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b0 cold=0 reps=7 changes=0 ns_med=34951 ns_min=30690 ns_max=37427 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b1 cold=0 reps=7 changes=0 ns_med=396028 ns_min=364761 ns_max=446454 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b2 cold=0 reps=7 changes=0 ns_med=716390 ns_min=637557 ns_max=777714 apply_ms=0
+R difftime main scen=delre1 n=100000 variant=b3 cold=0 reps=7 changes=0 ns_med=2392930 ns_min=2245889 ns_max=2671333 apply_ms=0
+R diffwork main scen=upd01 n=100000 variant=b0 table_pairs=226 slots=4230 entry_pairs=100 key_bytes=1600 value_bytes=6400 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100 allocs=0 index_allocs=0
+R diffwork main scen=upd01 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100 allocs=0 index_allocs=0
+R difftime main scen=upd01 n=100000 variant=b0 cold=1 reps=7 changes=100 ns_med=35792 ns_min=33000 ns_max=39791 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b1 cold=1 reps=7 changes=100 ns_med=491375 ns_min=476500 ns_max=538959 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b2 cold=1 reps=7 changes=100 ns_med=2719000 ns_min=2033000 ns_max=2832125 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b3 cold=1 reps=7 changes=100 ns_med=6735291 ns_min=4566542 ns_max=6906583 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b0 cold=0 reps=7 changes=100 ns_med=4037 ns_min=3564 ns_max=4404 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b1 cold=0 reps=7 changes=100 ns_med=358336 ns_min=342202 ns_max=433791 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b2 cold=0 reps=7 changes=100 ns_med=696270 ns_min=654125 ns_max=744833 apply_ms=0
+R difftime main scen=upd01 n=100000 variant=b3 cold=0 reps=7 changes=100 ns_med=2340958 ns_min=2190694 ns_max=2494111 apply_ms=0
+R diffwork main scen=upd1 n=100000 variant=b0 table_pairs=1718 slots=24702 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R diffwork main scen=upd1 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R difftime main scen=upd1 n=100000 variant=b0 cold=1 reps=7 changes=1000 ns_med=176542 ns_min=169416 ns_max=185791 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b1 cold=1 reps=7 changes=1000 ns_med=566708 ns_min=545750 ns_max=610584 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b2 cold=1 reps=7 changes=1000 ns_med=2656042 ns_min=2032333 ns_max=2970250 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b3 cold=1 reps=7 changes=1000 ns_med=6793750 ns_min=4621500 ns_max=7048042 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b0 cold=0 reps=7 changes=1000 ns_med=31944 ns_min=29726 ns_max=36985 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b1 cold=0 reps=7 changes=1000 ns_med=360750 ns_min=337863 ns_max=432902 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b2 cold=0 reps=7 changes=1000 ns_med=687932 ns_min=627395 ns_max=805273 apply_ms=0
+R difftime main scen=upd1 n=100000 variant=b3 cold=0 reps=7 changes=1000 ns_med=2674145 ns_min=2380777 ns_max=2817500 apply_ms=0
+R diffwork main scen=upd10 n=100000 variant=b0 table_pairs=10062 slots=65531 entry_pairs=10000 key_bytes=160000 value_bytes=640000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R diffwork main scen=upd10 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R difftime main scen=upd10 n=100000 variant=b0 cold=1 reps=7 changes=10000 ns_med=734500 ns_min=717208 ns_max=760959 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b1 cold=1 reps=7 changes=10000 ns_med=1149042 ns_min=1033583 ns_max=1207334 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b2 cold=1 reps=7 changes=10000 ns_med=3000250 ns_min=2247792 ns_max=3164458 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b3 cold=1 reps=7 changes=10000 ns_med=8060875 ns_min=5597708 ns_max=8213833 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b0 cold=0 reps=7 changes=10000 ns_med=234365 ns_min=223721 ns_max=307068 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b1 cold=0 reps=7 changes=10000 ns_med=557148 ns_min=525437 ns_max=582597 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b2 cold=0 reps=7 changes=10000 ns_med=817988 ns_min=755750 ns_max=835757 apply_ms=1
+R difftime main scen=upd10 n=100000 variant=b3 cold=0 reps=7 changes=10000 ns_med=2996916 ns_min=2835896 ns_max=3142250 apply_ms=1
+R difflimit main scen=upd10 n=100000 limit=100 reported=100 more=1 cold=1 ns_med=13584
+R difflimit main scen=upd10 n=100000 limit=10000 reported=10000 more=0 cold=1 ns_med=650209
+R diffwork main scen=fixed1k n=100000 variant=b0 table_pairs=1678 slots=24530 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R diffwork main scen=fixed1k n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R difftime main scen=fixed1k n=100000 variant=b0 cold=1 reps=7 changes=1000 ns_med=180875 ns_min=172083 ns_max=211541 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b1 cold=1 reps=7 changes=1000 ns_med=617875 ns_min=594750 ns_max=647291 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b2 cold=1 reps=7 changes=1000 ns_med=2801500 ns_min=2697542 ns_max=2876666 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b3 cold=1 reps=7 changes=1000 ns_med=6905708 ns_min=6465791 ns_max=7087834 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b0 cold=0 reps=7 changes=1000 ns_med=34864 ns_min=29186 ns_max=36581 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b1 cold=0 reps=7 changes=1000 ns_med=420857 ns_min=377898 ns_max=472776 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b2 cold=0 reps=7 changes=1000 ns_med=718416 ns_min=681583 ns_max=782726 apply_ms=0
+R difftime main scen=fixed1k n=100000 variant=b3 cold=0 reps=7 changes=1000 ns_med=2435611 ns_min=2190027 ns_max=2964729 apply_ms=0
+R diffwork main scen=mix1 n=100000 variant=b0 table_pairs=1550 slots=23987 entry_pairs=333 key_bytes=6640 value_bytes=21376 one_sided_tables=0 evt_a=77 evt_b=78 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R diffwork main scen=mix1 n=100000 variant=b2 table_pairs=32090 slots=132267 entry_pairs=99512 key_bytes=1595968 value_bytes=6378688 one_sided_tables=0 evt_a=77 evt_b=78 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R difftime main scen=mix1 n=100000 variant=b0 cold=1 reps=7 changes=1000 ns_med=159083 ns_min=145625 ns_max=171166 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b1 cold=1 reps=7 changes=1000 ns_med=565333 ns_min=547041 ns_max=593458 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b2 cold=1 reps=7 changes=1000 ns_med=2335458 ns_min=1687750 ns_max=2851459 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b3 cold=1 reps=7 changes=1000 ns_med=5521917 ns_min=4028375 ns_max=6917292 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b0 cold=0 reps=7 changes=1000 ns_med=29411 ns_min=25963 ns_max=33426 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b1 cold=0 reps=7 changes=1000 ns_med=394724 ns_min=360628 ns_max=1262229 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b2 cold=0 reps=7 changes=1000 ns_med=732172 ns_min=637322 ns_max=761678 apply_ms=0
+R difftime main scen=mix1 n=100000 variant=b3 cold=0 reps=7 changes=1000 ns_med=2476333 ns_min=2323708 ns_max=2757562 apply_ms=0
+R diffwork main scen=upd1par n=100000 variant=b0 table_pairs=1723 slots=24728 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R diffwork main scen=upd1par n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R difftime main scen=upd1par n=100000 variant=b0 cold=1 reps=7 changes=1000 ns_med=186125 ns_min=176417 ns_max=203583 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b1 cold=1 reps=7 changes=1000 ns_med=589708 ns_min=572583 ns_max=608708 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b2 cold=1 reps=7 changes=1000 ns_med=2719000 ns_min=2060208 ns_max=2824333 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b3 cold=1 reps=7 changes=1000 ns_med=6463125 ns_min=4845708 ns_max=8034125 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b0 cold=0 reps=7 changes=1000 ns_med=31967 ns_min=29853 ns_max=41710 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b1 cold=0 reps=7 changes=1000 ns_med=404032 ns_min=368979 ns_max=460825 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b2 cold=0 reps=7 changes=1000 ns_med=755059 ns_min=630895 ns_max=767857 apply_ms=0
+R difftime main scen=upd1par n=100000 variant=b3 cold=0 reps=7 changes=1000 ns_med=2519333 ns_min=2312514 ns_max=3007021 apply_ms=0
+R diffwork main scen=upd50 n=100000 variant=b0 table_pairs=27829 slots=121608 entry_pairs=50000 key_bytes=800000 value_bytes=3200000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=50000 allocs=0 index_allocs=0
+R diffwork main scen=upd50 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=50000 allocs=0 index_allocs=0
+R difftime main scen=upd50 n=100000 variant=b0 cold=1 reps=7 changes=50000 ns_med=2892125 ns_min=2478083 ns_max=3034334 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b1 cold=1 reps=7 changes=50000 ns_med=3201542 ns_min=2404125 ns_max=3325333 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b2 cold=1 reps=7 changes=50000 ns_med=4025125 ns_min=2916666 ns_max=4220917 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b3 cold=1 reps=7 changes=50000 ns_med=13178500 ns_min=9221792 ns_max=14404500 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b0 cold=0 reps=7 changes=50000 ns_med=999944 ns_min=900694 ns_max=1118100 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b1 cold=0 reps=7 changes=50000 ns_med=1051375 ns_min=1007166 ns_max=1137008 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b2 cold=0 reps=7 changes=50000 ns_med=1310614 ns_min=1255364 ns_max=1517396 apply_ms=6
+R difftime main scen=upd50 n=100000 variant=b3 cold=0 reps=7 changes=50000 ns_med=5730209 ns_min=5596750 ns_max=6333166 apply_ms=6
+R diffwork main scen=upd100 n=100000 variant=b0 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100000 allocs=0 index_allocs=0
+R diffwork main scen=upd100 n=100000 variant=b2 table_pairs=32172 slots=132171 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100000 allocs=0 index_allocs=0
+R difftime main scen=upd100 n=100000 variant=b0 cold=1 reps=7 changes=100000 ns_med=4579416 ns_min=3269792 ns_max=10126625 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b1 cold=1 reps=7 changes=100000 ns_med=4608958 ns_min=3356500 ns_max=8462750 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b2 cold=1 reps=7 changes=100000 ns_med=4867250 ns_min=3217166 ns_max=10301291 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b3 cold=1 reps=7 changes=100000 ns_med=15397417 ns_min=8267166 ns_max=16291625 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b0 cold=0 reps=7 changes=100000 ns_med=1126658 ns_min=1078741 ns_max=2978583 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b1 cold=0 reps=7 changes=100000 ns_med=1186058 ns_min=1110158 ns_max=1761708 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b2 cold=0 reps=7 changes=100000 ns_med=1138841 ns_min=1075550 ns_max=1207250 apply_ms=13
+R difftime main scen=upd100 n=100000 variant=b3 cold=0 reps=7 changes=100000 ns_med=4359417 ns_min=4092666 ns_max=4514625 apply_ms=13
+R difflimit main scen=upd100 n=100000 limit=100 reported=100 more=1 cold=1 ns_med=6791
+R difflimit main scen=upd100 n=100000 limit=10000 reported=10000 more=1 cold=1 ns_med=451875
+R diffwork main scen=del100 n=100000 variant=b0 table_pairs=0 slots=0 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=32172 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100000 allocs=0 index_allocs=0
+R diffwork main scen=del100 n=100000 variant=b2 table_pairs=0 slots=0 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=32172 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100000 allocs=0 index_allocs=0
+R difftime main scen=del100 n=100000 variant=b0 cold=1 reps=7 changes=100000 ns_med=973458 ns_min=943708 ns_max=1015875 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b1 cold=1 reps=7 changes=100000 ns_med=1008208 ns_min=962042 ns_max=1030625 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b2 cold=1 reps=7 changes=100000 ns_med=966708 ns_min=948083 ns_max=1062167 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b3 cold=1 reps=7 changes=100000 ns_med=1325709 ns_min=1289500 ns_max=1421041 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b0 cold=0 reps=7 changes=100000 ns_med=287090 ns_min=234971 ns_max=356383 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b1 cold=0 reps=7 changes=100000 ns_med=267668 ns_min=256254 ns_max=321781 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b2 cold=0 reps=7 changes=100000 ns_med=299416 ns_min=250323 ns_max=315833 apply_ms=22
+R difftime main scen=del100 n=100000 variant=b3 cold=0 reps=7 changes=100000 ns_med=539875 ns_min=505304 ns_max=586189 apply_ms=22
+R difflimit main scen=del100 n=100000 limit=100 reported=100 more=1 cold=1 ns_med=2709
+R difflimit main scen=del100 n=100000 limit=10000 reported=10000 more=1 cold=1 ns_med=143375
+R diffsetup n=1000000 populate_ms=185 live_idx=104931080
+R diffwork main scen=untouched n=1000000 variant=b0 table_pairs=0 slots=0 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=untouched n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=untouched n=1000000 variant=b0 cold=1 reps=7 changes=0 ns_med=42 ns_min=0 ns_max=83 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b1 cold=1 reps=7 changes=0 ns_med=42 ns_min=0 ns_max=125 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b2 cold=1 reps=7 changes=0 ns_med=31604500 ns_min=23993625 ns_max=31799875 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b3 cold=1 reps=7 changes=0 ns_med=94238625 ns_min=84566917 ns_max=95330416 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b0 cold=0 reps=7 changes=0 ns_med=17 ns_min=16 ns_max=17 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b1 cold=0 reps=7 changes=0 ns_med=17 ns_min=16 ns_max=17 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b2 cold=0 reps=7 changes=0 ns_med=44785333 ns_min=43979250 ns_max=46172583 apply_ms=0
+R difftime main scen=untouched n=1000000 variant=b3 cold=0 reps=7 changes=0 ns_med=135556709 ns_min=134499875 ns_max=142790417 apply_ms=0
+R diffwork main scen=noop1 n=1000000 variant=b0 table_pairs=16077 slots=221441 entry_pairs=10000 key_bytes=160000 value_bytes=640000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=noop1 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=noop1 n=1000000 variant=b0 cold=1 reps=7 changes=0 ns_med=2362167 ns_min=2256417 ns_max=2488125 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b1 cold=1 reps=7 changes=0 ns_med=11444417 ns_min=11318041 ns_max=11798041 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b2 cold=1 reps=7 changes=0 ns_med=32118042 ns_min=31525083 ns_max=32396708 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b3 cold=1 reps=7 changes=0 ns_med=95825250 ns_min=95538125 ns_max=98771208 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b0 cold=0 reps=7 changes=0 ns_med=500562 ns_min=486731 ns_max=529000 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b1 cold=0 reps=7 changes=0 ns_med=6429583 ns_min=6188875 ns_max=6846709 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b2 cold=0 reps=7 changes=0 ns_med=17776542 ns_min=16261000 ns_max=44157292 apply_ms=8
+R difftime main scen=noop1 n=1000000 variant=b3 cold=0 reps=7 changes=0 ns_med=81548041 ns_min=62454375 ns_max=127049000 apply_ms=8
+R diffwork main scen=setback1 n=1000000 variant=b0 table_pairs=16118 slots=221713 entry_pairs=10000 key_bytes=160000 value_bytes=640000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=setback1 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=setback1 n=1000000 variant=b0 cold=1 reps=7 changes=0 ns_med=2311250 ns_min=1946792 ns_max=2415292 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b1 cold=1 reps=7 changes=0 ns_med=11400750 ns_min=9342125 ns_max=11865834 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b2 cold=1 reps=7 changes=0 ns_med=31573417 ns_min=22897625 ns_max=32137125 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b3 cold=1 reps=7 changes=0 ns_med=95776250 ns_min=84772417 ns_max=105387542 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b0 cold=0 reps=7 changes=0 ns_med=501862 ns_min=476284 ns_max=560254 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b1 cold=0 reps=7 changes=0 ns_med=6575125 ns_min=6078583 ns_max=6731833 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b2 cold=0 reps=7 changes=0 ns_med=20391958 ns_min=16302500 ns_max=38728625 apply_ms=4
+R difftime main scen=setback1 n=1000000 variant=b3 cold=0 reps=7 changes=0 ns_med=82104083 ns_min=62314250 ns_max=127577958 apply_ms=4
+R diffwork main scen=insdel1 n=1000000 variant=b0 table_pairs=12281 slots=210228 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=insdel1 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=insdel1 n=1000000 variant=b0 cold=1 reps=7 changes=0 ns_med=1393083 ns_min=1115167 ns_max=1501250 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b1 cold=1 reps=7 changes=0 ns_med=11241958 ns_min=8890791 ns_max=12050916 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b2 cold=1 reps=7 changes=0 ns_med=31718416 ns_min=21898625 ns_max=32174125 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b3 cold=1 reps=7 changes=0 ns_med=95248584 ns_min=73180209 ns_max=96249542 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b0 cold=0 reps=7 changes=0 ns_med=313585 ns_min=308826 ns_max=336850 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b1 cold=0 reps=7 changes=0 ns_med=6324708 ns_min=6260459 ns_max=6625375 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b2 cold=0 reps=7 changes=0 ns_med=25243500 ns_min=17019667 ns_max=42686416 apply_ms=4
+R difftime main scen=insdel1 n=1000000 variant=b3 cold=0 reps=7 changes=0 ns_med=130953625 ns_min=63304291 ns_max=134727834 apply_ms=4
+R diffwork main scen=delre1 n=1000000 variant=b0 table_pairs=16076 slots=222504 entry_pairs=10000 key_bytes=160000 value_bytes=640000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R diffwork main scen=delre1 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=0 allocs=0 index_allocs=0
+R difftime main scen=delre1 n=1000000 variant=b0 cold=1 reps=7 changes=0 ns_med=2342084 ns_min=1952000 ns_max=2466667 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b1 cold=1 reps=7 changes=0 ns_med=11561917 ns_min=9219292 ns_max=11790167 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b2 cold=1 reps=7 changes=0 ns_med=32209375 ns_min=22170583 ns_max=32900667 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b3 cold=1 reps=7 changes=0 ns_med=96982584 ns_min=76344041 ns_max=104457125 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b0 cold=0 reps=7 changes=0 ns_med=516541 ns_min=448267 ns_max=563180 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b1 cold=0 reps=7 changes=0 ns_med=6512791 ns_min=6127166 ns_max=7656000 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b2 cold=0 reps=7 changes=0 ns_med=17728708 ns_min=16319292 ns_max=43860875 apply_ms=4
+R difftime main scen=delre1 n=1000000 variant=b3 cold=0 reps=7 changes=0 ns_med=75989958 ns_min=63696792 ns_max=143551209 apply_ms=4
+R diffwork main scen=upd01 n=1000000 variant=b0 table_pairs=2302 slots=42778 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R diffwork main scen=upd01 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R difftime main scen=upd01 n=1000000 variant=b0 cold=1 reps=7 changes=1000 ns_med=341584 ns_min=325333 ns_max=387875 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b1 cold=1 reps=7 changes=1000 ns_med=10986250 ns_min=8612041 ns_max=11436625 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b2 cold=1 reps=7 changes=1000 ns_med=31687959 ns_min=21938125 ns_max=32290250 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b3 cold=1 reps=7 changes=1000 ns_med=95099500 ns_min=71231500 ns_max=95529500 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b0 cold=0 reps=7 changes=1000 ns_med=43403 ns_min=42405 ns_max=53873 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b1 cold=0 reps=7 changes=1000 ns_med=6221833 ns_min=6055042 ns_max=6502209 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b2 cold=0 reps=7 changes=1000 ns_med=24327292 ns_min=17150750 ns_max=46023500 apply_ms=0
+R difftime main scen=upd01 n=1000000 variant=b3 cold=0 reps=7 changes=1000 ns_med=132858625 ns_min=62740458 ns_max=135936417 apply_ms=0
+R diffwork main scen=upd1 n=1000000 variant=b0 table_pairs=16124 slots=222542 entry_pairs=10000 key_bytes=160000 value_bytes=640000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R diffwork main scen=upd1 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R difftime main scen=upd1 n=1000000 variant=b0 cold=1 reps=7 changes=10000 ns_med=2284666 ns_min=1840500 ns_max=2326542 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b1 cold=1 reps=7 changes=10000 ns_med=11180833 ns_min=9373917 ns_max=11350000 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b2 cold=1 reps=7 changes=10000 ns_med=31424917 ns_min=22089417 ns_max=32159416 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b3 cold=1 reps=7 changes=10000 ns_med=97105375 ns_min=75730125 ns_max=126296125 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b0 cold=0 reps=7 changes=10000 ns_med=459943 ns_min=433993 ns_max=538050 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b1 cold=0 reps=7 changes=10000 ns_med=6498291 ns_min=6215209 ns_max=6946209 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b2 cold=0 reps=7 changes=10000 ns_med=25004000 ns_min=17439542 ns_max=44923000 apply_ms=3
+R difftime main scen=upd1 n=1000000 variant=b3 cold=0 reps=7 changes=10000 ns_med=89734083 ns_min=63759000 ns_max=136304208 apply_ms=3
+R diffwork main scen=upd10 n=1000000 variant=b0 table_pairs=91967 slots=794445 entry_pairs=100000 key_bytes=1600000 value_bytes=6400000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100000 allocs=0 index_allocs=0
+R diffwork main scen=upd10 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=100000 allocs=0 index_allocs=0
+R difftime main scen=upd10 n=1000000 variant=b0 cold=1 reps=7 changes=100000 ns_med=11870792 ns_min=9268500 ns_max=12027125 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b1 cold=1 reps=7 changes=100000 ns_med=17328833 ns_min=13487375 ns_max=18075417 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b2 cold=1 reps=7 changes=100000 ns_med=35825166 ns_min=26810958 ns_max=35916709 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b3 cold=1 reps=7 changes=100000 ns_med=110387208 ns_min=100046875 ns_max=120138958 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b0 cold=0 reps=7 changes=100000 ns_med=6688208 ns_min=6504375 ns_max=9210417 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b1 cold=0 reps=7 changes=100000 ns_med=10133583 ns_min=9780625 ns_max=13841334 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b2 cold=0 reps=7 changes=100000 ns_med=21245375 ns_min=20808666 ns_max=30455916 apply_ms=29
+R difftime main scen=upd10 n=1000000 variant=b3 cold=0 reps=7 changes=100000 ns_med=75314334 ns_min=74096292 ns_max=101172750 apply_ms=29
+R difflimit main scen=upd10 n=1000000 limit=100 reported=100 more=1 cold=1 ns_med=18833
+R difflimit main scen=upd10 n=1000000 limit=10000 reported=10000 more=1 cold=1 ns_med=1228666
+R diffwork main scen=fixed1k n=1000000 variant=b0 table_pairs=2266 slots=42030 entry_pairs=1000 key_bytes=16000 value_bytes=64000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R diffwork main scen=fixed1k n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000 allocs=0 index_allocs=0
+R difftime main scen=fixed1k n=1000000 variant=b0 cold=1 reps=7 changes=1000 ns_med=340167 ns_min=323375 ns_max=365625 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b1 cold=1 reps=7 changes=1000 ns_med=11293500 ns_min=11004708 ns_max=11710542 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b2 cold=1 reps=7 changes=1000 ns_med=31562834 ns_min=31443667 ns_max=31694333 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b3 cold=1 reps=7 changes=1000 ns_med=95294209 ns_min=94846417 ns_max=121045041 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b0 cold=0 reps=7 changes=1000 ns_med=48102 ns_min=42779 ns_max=78736 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b1 cold=0 reps=7 changes=1000 ns_med=6207959 ns_min=5950583 ns_max=7903750 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b2 cold=0 reps=7 changes=1000 ns_med=16496666 ns_min=15855667 ns_max=42773625 apply_ms=0
+R difftime main scen=fixed1k n=1000000 variant=b3 cold=0 reps=7 changes=1000 ns_med=70487625 ns_min=61900833 ns_max=98618958 apply_ms=0
+R diffwork main scen=mix1 n=1000000 variant=b0 table_pairs=13491 slots=217436 entry_pairs=3326 key_bytes=73744 value_bytes=213376 one_sided_tables=2 evt_a=1278 evt_b=1297 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R diffwork main scen=mix1 n=1000000 variant=b2 table_pairs=306864 slots=1307613 entry_pairs=994096 key_bytes=15967072 value_bytes=63786688 one_sided_tables=2 evt_a=1278 evt_b=1297 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R difftime main scen=mix1 n=1000000 variant=b0 cold=1 reps=7 changes=10000 ns_med=2124459 ns_min=1789125 ns_max=2189458 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b1 cold=1 reps=7 changes=10000 ns_med=11140459 ns_min=9109208 ns_max=12439208 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b2 cold=1 reps=7 changes=10000 ns_med=31826791 ns_min=24176958 ns_max=32057500 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b3 cold=1 reps=7 changes=10000 ns_med=96214917 ns_min=87189000 ns_max=97350292 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b0 cold=0 reps=7 changes=10000 ns_med=455886 ns_min=429381 ns_max=474458 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b1 cold=0 reps=7 changes=10000 ns_med=6490584 ns_min=6347208 ns_max=6751584 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b2 cold=0 reps=7 changes=10000 ns_med=17192167 ns_min=16258708 ns_max=38558750 apply_ms=3
+R difftime main scen=mix1 n=1000000 variant=b3 cold=0 reps=7 changes=10000 ns_med=67433083 ns_min=62886042 ns_max=136822708 apply_ms=3
+R diffwork main scen=upd1par n=1000000 variant=b0 table_pairs=16077 slots=221711 entry_pairs=10000 key_bytes=160000 value_bytes=640000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R diffwork main scen=upd1par n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=10000 allocs=0 index_allocs=0
+R difftime main scen=upd1par n=1000000 variant=b0 cold=1 reps=7 changes=10000 ns_med=2279833 ns_min=1844917 ns_max=2332583 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b1 cold=1 reps=7 changes=10000 ns_med=11390709 ns_min=9193458 ns_max=11845458 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b2 cold=1 reps=7 changes=10000 ns_med=31903750 ns_min=22000292 ns_max=32413917 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b3 cold=1 reps=7 changes=10000 ns_med=96075417 ns_min=75587458 ns_max=96775666 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b0 cold=0 reps=7 changes=10000 ns_med=482068 ns_min=480227 ns_max=520408 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b1 cold=0 reps=7 changes=10000 ns_med=6396250 ns_min=6203084 ns_max=7407875 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b2 cold=0 reps=7 changes=10000 ns_med=17541042 ns_min=16226833 ns_max=40473541 apply_ms=6
+R difftime main scen=upd1par n=1000000 variant=b3 cold=0 reps=7 changes=10000 ns_med=79459625 ns_min=62245125 ns_max=133302916 apply_ms=6
+R diffwork main scen=upd50 n=1000000 variant=b0 table_pairs=250361 slots=1185708 entry_pairs=500000 key_bytes=8000000 value_bytes=32000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=500000 allocs=0 index_allocs=0
+R diffwork main scen=upd50 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=500000 allocs=0 index_allocs=0
+R difftime main scen=upd50 n=1000000 variant=b0 cold=1 reps=7 changes=500000 ns_med=27383583 ns_min=27255791 ns_max=34407667 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b1 cold=1 reps=7 changes=500000 ns_med=30217625 ns_min=29109166 ns_max=37095458 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b2 cold=1 reps=7 changes=500000 ns_med=37148125 ns_min=36185542 ns_max=44498958 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b3 cold=1 reps=7 changes=500000 ns_med=120709458 ns_min=120380209 ns_max=136887292 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b0 cold=0 reps=7 changes=500000 ns_med=25413541 ns_min=25328000 ns_max=27144042 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b1 cold=0 reps=7 changes=500000 ns_med=27164542 ns_min=26945167 ns_max=28546875 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b2 cold=0 reps=7 changes=500000 ns_med=33389291 ns_min=33348208 ns_max=33703292 apply_ms=133
+R difftime main scen=upd50 n=1000000 variant=b3 cold=0 reps=7 changes=500000 ns_med=112296541 ns_min=111954916 ns_max=113159792 apply_ms=133
+R diffwork main scen=upd100 n=1000000 variant=b0 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000000 allocs=0 index_allocs=0
+R diffwork main scen=upd100 n=1000000 variant=b2 table_pairs=308193 slots=1308192 entry_pairs=1000000 key_bytes=16000000 value_bytes=64000000 one_sided_tables=0 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000000 allocs=0 index_allocs=0
+R difftime main scen=upd100 n=1000000 variant=b0 cold=1 reps=7 changes=1000000 ns_med=58934458 ns_min=52033959 ns_max=60767916 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b1 cold=1 reps=7 changes=1000000 ns_med=59104416 ns_min=56963167 ns_max=65169750 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b2 cold=1 reps=7 changes=1000000 ns_med=57932666 ns_min=57310084 ns_max=58634667 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b3 cold=1 reps=7 changes=1000000 ns_med=256481375 ns_min=184522042 ns_max=266180167 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b0 cold=0 reps=7 changes=1000000 ns_med=93951500 ns_min=57405917 ns_max=95011791 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b1 cold=0 reps=7 changes=1000000 ns_med=95041458 ns_min=57685000 ns_max=97960584 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b2 cold=0 reps=7 changes=1000000 ns_med=56894416 ns_min=56509750 ns_max=95786792 apply_ms=267
+R difftime main scen=upd100 n=1000000 variant=b3 cold=0 reps=7 changes=1000000 ns_med=268649292 ns_min=268033917 ns_max=278742916 apply_ms=267
+R difflimit main scen=upd100 n=1000000 limit=100 reported=100 more=1 cold=1 ns_med=8333
+R difflimit main scen=upd100 n=1000000 limit=10000 reported=10000 more=1 cold=1 ns_med=513417
+R diffwork main scen=del100 n=1000000 variant=b0 table_pairs=0 slots=0 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=308193 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000000 allocs=0 index_allocs=0
+R diffwork main scen=del100 n=1000000 variant=b2 table_pairs=0 slots=0 entry_pairs=0 key_bytes=0 value_bytes=0 one_sided_tables=308193 evt_a=0 evt_b=0 bucket_pairs=0 bucket_key_cmps=0 emitted=1000000 allocs=0 index_allocs=0
+R difftime main scen=del100 n=1000000 variant=b0 cold=1 reps=7 changes=1000000 ns_med=16374000 ns_min=14742000 ns_max=16922584 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b1 cold=1 reps=7 changes=1000000 ns_med=16190250 ns_min=14585542 ns_max=16266250 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b2 cold=1 reps=7 changes=1000000 ns_med=16426041 ns_min=14727500 ns_max=16995709 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b3 cold=1 reps=7 changes=1000000 ns_med=20465292 ns_min=18111833 ns_max=37322042 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b0 cold=0 reps=7 changes=1000000 ns_med=10182333 ns_min=10039250 ns_max=16576792 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b1 cold=0 reps=7 changes=1000000 ns_med=10158875 ns_min=10033250 ns_max=16965416 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b2 cold=0 reps=7 changes=1000000 ns_med=10637167 ns_min=10067250 ns_max=15687625 apply_ms=372
+R difftime main scen=del100 n=1000000 variant=b3 cold=0 reps=7 changes=1000000 ns_med=13378709 ns_min=12542708 ns_max=18851667 apply_ms=372
+R difflimit main scen=del100 n=1000000 limit=100 reported=100 more=1 cold=1 ns_med=2833
+R difflimit main scen=del100 n=1000000 limit=10000 reported=10000 more=1 cold=1 ns_med=145417

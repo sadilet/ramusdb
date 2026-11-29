@@ -1,0 +1,30 @@
+test
++- run test 276 pass, 8 fail (284 total)
+error: 'tests.branch_test.test.every branch owns exactly one root reference' failed:
+       expected 3, found 5
+error: 'tests.memory_test.test.branches share the tables of their common ancestor, counted exactly' failed:
+       expected 3, found 5
+error: 'tests.inplace_del_test.test.a snapshot branch never changes while the other branch deletes everything' failed:
+       [7a copy] in_place_updates=702 in_place_fallbacks=1278
+       [7a copy] in_place_updates=646 in_place_fallbacks=1289
+       [7a copy] in_place_updates=644 in_place_fallbacks=1198
+       [7a copy] in_place_updates=2008 in_place_fallbacks=3725
+       expected 500, found 390
+error: 'tests.inplace_del_test.test.a DEL on a fork regains exclusivity when the parent branch is dropped' failed:
+       expected 1, found 0
+error: 'tests.inplace_del_test.test.entry shared with another version is released once and survives there' failed:
+       expected 1, found 2
+error: 'tests.inplace_insert_test.test.an insert on a fork regains exclusivity when the parent branch is dropped' failed:
+       expected 1, found 0
+error: 'tests.suffix_set_test.test.Engine.set on a fork: after the first write the root table is never replaced again' failed:
+       expected 2, found 3
+error: 'tests.suffix_del_test.test.Engine.del on a fork: after the first DEL the root table is never replaced again' failed:
+       expected 2, found 3
+failed command: ./.zig-cache/o/703d4dc95ff4d4727b237b68f436592b/test --cache-dir=./.zig-cache --seed=0x3aa1c57d --listen=-
+
+Build Summary: 2/4 steps succeeded (1 failed); 276/284 tests passed (8 failed)
+test transitive failure
++- run test 276 pass, 8 fail (284 total)
+   +- compile test safe native success 14s MaxRSS:681M
+      +- options cached
+

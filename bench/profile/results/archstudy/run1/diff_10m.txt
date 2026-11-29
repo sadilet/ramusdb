@@ -1,0 +1,62 @@
+# archstudy_profile: optimize=fast libc=true engine=ledger key=16B value=64B
+R difftime eng=ledger scen=untouched n=10000000 variant=lg cold=1 reps=3 changes=0 records=0 ns_med=250 ns_min=41 ns_max=292 writes=0 apply_ns_per_write=41.0 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=untouched n=10000000 variant=lgg cold=1 reps=3 changes=0 records=0 ns_med=542 ns_min=41 ns_max=959 writes=0 apply_ns_per_write=41.0 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=untouched n=10000000 variant=lg cold=0 reps=3 changes=0 records=0 ns_med=17 ns_min=17 ns_max=17 writes=0 apply_ns_per_write=41.0 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=untouched n=10000000 variant=lgg cold=0 reps=3 changes=0 records=0 ns_med=18 ns_min=17 ns_max=18 writes=0 apply_ns_per_write=41.0 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=upd01 n=10000000 variant=lg cold=1 reps=3 changes=10000 records=10000 ns_med=208167 ns_min=172958 ns_max=224916 writes=10000 apply_ns_per_write=1284.5 pinned=0 ledger_bytes=540696
+R difftime eng=ledger scen=upd01 n=10000000 variant=lgg cold=1 reps=3 changes=10000 records=10000 ns_med=1239625 ns_min=1215250 ns_max=1384750 writes=10000 apply_ns_per_write=1284.5 pinned=0 ledger_bytes=540696
+R difftime eng=ledger scen=upd01 n=10000000 variant=lg cold=0 reps=3 changes=10000 records=10000 ns_med=34480 ns_min=32299 ns_max=41117 writes=10000 apply_ns_per_write=1284.5 pinned=0 ledger_bytes=540696
+R difftime eng=ledger scen=upd01 n=10000000 variant=lgg cold=0 reps=3 changes=10000 records=10000 ns_med=316942 ns_min=306617 ns_max=323278 writes=10000 apply_ns_per_write=1284.5 pinned=0 ledger_bytes=540696
+R difftime eng=ledger scen=upd1 n=10000000 variant=lg cold=1 reps=3 changes=100000 records=100000 ns_med=1488875 ns_min=1391625 ns_max=1502875 writes=100000 apply_ns_per_write=1052.5 pinned=0 ledger_bytes=4325400
+R difftime eng=ledger scen=upd1 n=10000000 variant=lgg cold=1 reps=3 changes=100000 records=100000 ns_med=15914916 ns_min=13711125 ns_max=17916917 writes=100000 apply_ns_per_write=1052.5 pinned=0 ledger_bytes=4325400
+R difftime eng=ledger scen=upd1 n=10000000 variant=lg cold=0 reps=3 changes=100000 records=100000 ns_med=378750 ns_min=352052 ns_max=404163 writes=100000 apply_ns_per_write=1052.5 pinned=0 ledger_bytes=4325400
+R difftime eng=ledger scen=upd1 n=10000000 variant=lgg cold=0 reps=3 changes=100000 records=100000 ns_med=9189417 ns_min=8803542 ns_max=9808875 writes=100000 apply_ns_per_write=1052.5 pinned=0 ledger_bytes=4325400
+R difftime eng=ledger scen=upd10 n=10000000 variant=lg cold=1 reps=3 changes=1000000 records=1000000 ns_med=15792917 ns_min=14094334 ns_max=21185375 writes=1000000 apply_ns_per_write=1240.9 pinned=0 ledger_bytes=69206040
+R difftime eng=ledger scen=upd10 n=10000000 variant=lgg cold=1 reps=3 changes=1000000 records=1000000 ns_med=209921208 ns_min=203868250 ns_max=292405208 writes=1000000 apply_ns_per_write=1240.9 pinned=0 ledger_bytes=69206040
+R difftime eng=ledger scen=upd10 n=10000000 variant=lg cold=0 reps=3 changes=1000000 records=1000000 ns_med=34958666 ns_min=20585709 ns_max=35204667 writes=1000000 apply_ns_per_write=1240.9 pinned=0 ledger_bytes=69206040
+R difftime eng=ledger scen=upd10 n=10000000 variant=lgg cold=0 reps=3 changes=1000000 records=1000000 ns_med=285756500 ns_min=285049041 ns_max=307550916 writes=1000000 apply_ns_per_write=1240.9 pinned=0 ledger_bytes=69206040
+R difflimit eng=ledger scen=upd10 n=10000000 limit=100 reported=100 more=1 ns_med=2708
+R difflimit eng=ledger scen=upd10 n=10000000 limit=10000 reported=10000 more=1 ns_med=214250
+R difftime eng=ledger scen=noop1 n=10000000 variant=lg cold=1 reps=3 changes=0 records=0 ns_med=84 ns_min=42 ns_max=375 writes=100000 apply_ns_per_write=1672.8 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=noop1 n=10000000 variant=lgg cold=1 reps=3 changes=0 records=0 ns_med=458 ns_min=42 ns_max=500 writes=100000 apply_ns_per_write=1672.8 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=noop1 n=10000000 variant=lg cold=0 reps=3 changes=0 records=0 ns_med=17 ns_min=17 ns_max=17 writes=100000 apply_ns_per_write=1672.8 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=noop1 n=10000000 variant=lgg cold=0 reps=3 changes=0 records=0 ns_med=18 ns_min=17 ns_max=18 writes=100000 apply_ns_per_write=1672.8 pinned=0 ledger_bytes=0
+R difftime eng=ledger scen=setback1 n=10000000 variant=lg cold=1 reps=3 changes=0 records=0 ns_med=42 ns_min=42 ns_max=167 writes=200000 apply_ns_per_write=575.0 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=setback1 n=10000000 variant=lgg cold=1 reps=3 changes=0 records=0 ns_med=583 ns_min=500 ns_max=750 writes=200000 apply_ns_per_write=575.0 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=setback1 n=10000000 variant=lg cold=0 reps=3 changes=0 records=0 ns_med=17 ns_min=17 ns_max=17 writes=200000 apply_ns_per_write=575.0 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=setback1 n=10000000 variant=lgg cold=0 reps=3 changes=0 records=0 ns_med=17 ns_min=17 ns_max=19 writes=200000 apply_ns_per_write=575.0 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=churn1 n=10000000 variant=lg cold=1 reps=3 changes=0 records=0 ns_med=542 ns_min=459 ns_max=542 writes=600000 apply_ns_per_write=199.7 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=churn1 n=10000000 variant=lgg cold=1 reps=3 changes=0 records=0 ns_med=583 ns_min=291 ns_max=667 writes=600000 apply_ns_per_write=199.7 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=churn1 n=10000000 variant=lg cold=0 reps=3 changes=0 records=0 ns_med=17 ns_min=17 ns_max=18 writes=600000 apply_ns_per_write=199.7 pinned=0 ledger_bytes=288
+R difftime eng=ledger scen=churn1 n=10000000 variant=lgg cold=0 reps=3 changes=0 records=0 ns_med=17 ns_min=17 ns_max=17 writes=600000 apply_ns_per_write=199.7 pinned=0 ledger_bytes=288
+# archstudy_profile: optimize=fast libc=true engine=origin key=16B value=64B
+R difftime eng=origin scen=untouched n=10000000 variant=b0 cold=1 reps=3 changes=0 records=0 ns_med=542 ns_min=291 ns_max=750 writes=0 apply_ns_per_write=0.0 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=untouched n=10000000 variant=b2 cold=1 reps=3 changes=0 records=0 ns_med=324226750 ns_min=302974666 ns_max=324278125 writes=0 apply_ns_per_write=0.0 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=untouched n=10000000 variant=b0 cold=0 reps=3 changes=0 records=0 ns_med=18 ns_min=17 ns_max=18 writes=0 apply_ns_per_write=0.0 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=untouched n=10000000 variant=b2 cold=0 reps=3 changes=0 records=0 ns_med=365661750 ns_min=320228667 ns_max=523577375 writes=0 apply_ns_per_write=0.0 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd01 n=10000000 variant=b0 cold=1 reps=3 changes=10000 records=0 ns_med=4583041 ns_min=3351375 ns_max=4632000 writes=10000 apply_ns_per_write=1798.3 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd01 n=10000000 variant=b2 cold=1 reps=3 changes=10000 records=0 ns_med=322983375 ns_min=308470625 ns_max=323789542 writes=10000 apply_ns_per_write=1798.3 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd01 n=10000000 variant=b0 cold=0 reps=3 changes=10000 records=0 ns_med=876673 ns_min=851062 ns_max=897375 writes=10000 apply_ns_per_write=1798.3 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd01 n=10000000 variant=b2 cold=0 reps=3 changes=10000 records=0 ns_med=519280875 ns_min=517861708 ns_max=520204167 writes=10000 apply_ns_per_write=1798.3 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd1 n=10000000 variant=b0 cold=1 reps=3 changes=100000 records=0 ns_med=27927625 ns_min=20983542 ns_max=28032042 writes=100000 apply_ns_per_write=1398.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd1 n=10000000 variant=b2 cold=1 reps=3 changes=100000 records=0 ns_med=328189333 ns_min=310588042 ns_max=328411709 writes=100000 apply_ns_per_write=1398.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd1 n=10000000 variant=b0 cold=0 reps=3 changes=100000 records=0 ns_med=25951917 ns_min=25912250 ns_max=25992625 writes=100000 apply_ns_per_write=1398.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd1 n=10000000 variant=b2 cold=0 reps=3 changes=100000 records=0 ns_med=325893750 ns_min=325594292 ns_max=326598917 writes=100000 apply_ns_per_write=1398.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd10 n=10000000 variant=b0 cold=1 reps=3 changes=1000000 records=0 ns_med=148895416 ns_min=148530833 ns_max=188150584 writes=1000000 apply_ns_per_write=988.4 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd10 n=10000000 variant=b2 cold=1 reps=3 changes=1000000 records=0 ns_med=368171167 ns_min=345750458 ns_max=368396417 writes=1000000 apply_ns_per_write=988.4 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd10 n=10000000 variant=b0 cold=0 reps=3 changes=1000000 records=0 ns_med=147870166 ns_min=147605125 ns_max=148277042 writes=1000000 apply_ns_per_write=988.4 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=upd10 n=10000000 variant=b2 cold=0 reps=3 changes=1000000 records=0 ns_med=365408500 ns_min=365044750 ns_max=365659875 writes=1000000 apply_ns_per_write=988.4 pinned=0 ledger_bytes=0
+R difflimit eng=origin scen=upd10 n=10000000 limit=100 reported=100 more=1 ns_med=26750
+R difflimit eng=origin scen=upd10 n=10000000 limit=10000 reported=10000 more=1 ns_med=1462625
+R difftime eng=origin scen=noop1 n=10000000 variant=b0 cold=1 reps=3 changes=0 records=0 ns_med=28695750 ns_min=21679375 ns_max=29045916 writes=100000 apply_ns_per_write=1418.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=noop1 n=10000000 variant=b2 cold=1 reps=3 changes=0 records=0 ns_med=328389083 ns_min=309858000 ns_max=328581208 writes=100000 apply_ns_per_write=1418.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=noop1 n=10000000 variant=b0 cold=0 reps=3 changes=0 records=0 ns_med=27140667 ns_min=26979083 ns_max=27175417 writes=100000 apply_ns_per_write=1418.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=noop1 n=10000000 variant=b2 cold=0 reps=3 changes=0 records=0 ns_med=325581166 ns_min=325487208 ns_max=325688167 writes=100000 apply_ns_per_write=1418.9 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=setback1 n=10000000 variant=b0 cold=1 reps=3 changes=0 records=0 ns_med=29136416 ns_min=22266875 ns_max=29711750 writes=200000 apply_ns_per_write=470.1 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=setback1 n=10000000 variant=b2 cold=1 reps=3 changes=0 records=0 ns_med=329685958 ns_min=321301208 ns_max=332045916 writes=200000 apply_ns_per_write=470.1 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=setback1 n=10000000 variant=b0 cold=0 reps=3 changes=0 records=0 ns_med=27144666 ns_min=26900875 ns_max=27420917 writes=200000 apply_ns_per_write=470.1 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=setback1 n=10000000 variant=b2 cold=0 reps=3 changes=0 records=0 ns_med=326936291 ns_min=326036042 ns_max=327759625 writes=200000 apply_ns_per_write=470.1 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=churn1 n=10000000 variant=b0 cold=1 reps=3 changes=0 records=0 ns_med=28671625 ns_min=21899667 ns_max=28728709 writes=600000 apply_ns_per_write=298.2 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=churn1 n=10000000 variant=b2 cold=1 reps=3 changes=0 records=0 ns_med=328585542 ns_min=310870625 ns_max=330205833 writes=600000 apply_ns_per_write=298.2 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=churn1 n=10000000 variant=b0 cold=0 reps=3 changes=0 records=0 ns_med=26981125 ns_min=26877709 ns_max=27176000 writes=600000 apply_ns_per_write=298.2 pinned=0 ledger_bytes=0
+R difftime eng=origin scen=churn1 n=10000000 variant=b2 cold=0 reps=3 changes=0 records=0 ns_med=326253209 ns_min=326133167 ns_max=531053583 writes=600000 apply_ns_per_write=298.2 pinned=0 ledger_bytes=0

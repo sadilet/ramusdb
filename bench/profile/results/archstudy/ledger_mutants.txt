@@ -1,0 +1,13 @@
+revert_record_not_dropped: CAUGHT selftest: error: LedgerInvariant; sweep: error: LedgerInvariant
+kind_not_updated_after_remove: CAUGHT selftest: error: LedgerInvariant; sweep: error: LedgerInvariant
+insert_delete_not_dropped: CAUGHT selftest: error: LedgerInvariant; sweep: error: LedgerInvariant
+baseline_not_retained: CAUGHT selftest: error: RefcountMismatch; sweep: exit -6
+baseline_read_after_write: CAUGHT selftest: mismatch on b1: expected 1 got 0; sweep: state changed by a failed call: .{ .live_bytes = 762, .live_allocs = 30, .root_refs = 3, .
+drop_does_not_release: CAUGHT selftest: exit -6; sweep: exit -6
+no_undo_on_hamt_failure_set: CAUGHT selftest: exit -6; sweep: exit -6
+no_undo_on_hamt_failure_del: CAUGHT selftest: exit -6; sweep: exit -6
+reserve_after_hamt_write: CAUGHT selftest: state changed by a failed call: .{ .live_bytes = 376, .live_allocs = 16, .root_refs = 4, .; sweep: state changed by a failed call: .{ .live_bytes = 762, .live_allocs = 30, .root_refs = 3, .
+owned_key_leaked_on_failure: CAUGHT selftest: exit -6; sweep: exit -6
+ledger_not_freed_on_delete_branch: CAUGHT selftest: exit -6; sweep: exit -6
+limit_off_by_one: CAUGHT selftest: error: LimitCount; sweep: error: LimitCount
+caught 12 / 12
